@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anime Heroine Makeup Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Noto+Serif+KR:wght@300;500;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 레이아웃: 검은 공지 띠 → 어두운 히어로 위 투명 헤더 → 겹쳐 올라오는 흰 카테고리 알약 → 블러시 핑크 바탕에 왼쪽 컬렉션 사이드바 + 흰 상품 카드. 모바일 우선, 768·1100에서 확장. */
+:root{
+  --ink:#231719;
+  --sub:#6a5a5e;
+  --muted:#9b8a8e;
+  --bg:#f8eaee;
+  --card:#ffffff;
+  --line:#efd9df;
+  --dark:#140e10;
+  --dark2:#21171a;
+  --orange:#ff7a30;
+  --rose:#d24f75;
+  --sale:#e0334c;
+  --gold:#e8b98c;
+  --ok:#1f9d6b;--bad:#e03a3a;
+  --script:"Pinyon Script","Playfair Display",serif;
+  --serif:"Playfair Display","Noto Serif KR",serif;
+  --hand:"Nanum Pen Script",cursive;
+  --body:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+body{font-family:var(--body);color:var(--ink);background:var(--bg);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+h1,h2,h3,h4{margin:0;line-height:1.25;text-wrap:balance}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+.wrap{width:100%;max-width:1360px;margin:0 auto;padding:0 16px}
+@media (min-width:768px){.wrap{padding:0 28px}}
+.only-d{display:none}
+@media (min-width:1100px){.only-d{display:initial}.only-m{display:none!important}}
+
+/* 공지 띠 */
+.ann{background:#0d0809;color:#f4e6e9;font-size:12.5px;border-bottom:1px solid rgba(255,255,255,.08)}
+.ann .wrap{display:flex;justify-content:center;gap:40px;height:34px;align-items:center;overflow:hidden;white-space:nowrap}
+.ann span:not(:first-child){display:none}
+@media (min-width:1100px){.ann .wrap{justify-content:space-between}.ann span:not(:first-child){display:inline}}
+.ann i{color:var(--orange);font-style:normal}
+
+/* 헤더 */
+.hd{position:sticky;top:0;z-index:60;background:rgba(20,14,16,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;transition:background .25s}
+body[data-view=home] .hd.top{background:linear-gradient(180deg,rgba(10,6,8,.75),rgba(10,6,8,0));-webkit-backdrop-filter:none;backdrop-filter:none}
+body[data-view=home] .hd{position:fixed;left:0;right:0;top:34px}
+body[data-view=home] .hd.scrolled{top:0}
+.hd-in{display:flex;align-items:center;gap:10px;height:62px}
+@media (min-width:1100px){.hd-in{height:96px;gap:30px}}
+.logo{display:grid;justify-items:center;line-height:.82;font-family:var(--script);color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.4)}
+.logo .bow{width:26px;height:14px;margin-bottom:2px}
+.logo b{font-weight:400;font-size:22px;white-space:nowrap}
+@media (min-width:1100px){.logo b{font-size:34px}.logo .bow{width:34px;height:18px}}
+.logo small{font-family:var(--body);font-size:9px;letter-spacing:.3em;opacity:.65;margin-top:6px}
+.nav{display:none;gap:6px;margin:0 auto}
+@media (min-width:1100px){.nav{display:flex}}
+.nav>div{position:relative}
+.nav a,.nav button{display:flex;align-items:center;gap:4px;padding:9px 18px;border-radius:999px;font-size:16px;color:#f6eaee;white-space:nowrap}
+.nav a:hover,.nav button:hover{color:var(--orange)}
+.nav .on{background:#fff;color:var(--ink)!important}
+.dd{position:absolute;top:100%;left:0;min-width:220px;background:#fff;color:var(--ink);border-radius:14px;padding:10px;box-shadow:0 20px 40px -16px rgba(0,0,0,.5);display:none}
+.nav>div:hover .dd,.nav>div:focus-within .dd{display:block}
+.dd a{color:var(--ink);padding:10px 12px;border-radius:10px;font-size:14.5px;display:flex;gap:10px;align-items:center}
+.dd a:hover{background:var(--bg);color:var(--ink)}
+.dd img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.hd-ic{display:flex;gap:2px;align-items:center;margin-left:auto}
+.ib{position:relative;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;color:#fff}
+.ib:hover{background:rgba(255,255,255,.1)}
+.badge{position:absolute;top:2px;right:0;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--orange);color:#fff;font-size:10.5px;font-weight:700;display:grid;place-items:center}
+.hd .menu{margin-right:2px}
+@media (min-width:1100px){.hd .menu{display:none}}
+.srchbar{position:absolute;left:0;right:0;top:100%;background:#fff;color:var(--ink);padding:14px 0;box-shadow:0 20px 30px -20px rgba(0,0,0,.4);display:none}
+.srchbar.open{display:block}
+.srchbar form{display:flex;gap:10px;align-items:center}
+.srchbar input{flex:1;height:48px;border:2px solid var(--ink);border-radius:999px;padding:0 20px;font-size:15px;outline:0;min-width:0}
+.kws{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:13px}
+.kws button{background:var(--bg);border-radius:999px;padding:5px 12px}
+.kws b{color:var(--orange)}
+
+/* 히어로 */
+.hero{position:relative;background:#2a1d20;color:#fff;overflow:hidden}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track>.sl{flex:0 0 100%;scroll-snap-align:start;position:relative}
+.hero .sl{min-height:620px;display:flex;align-items:flex-end}
+@media (min-width:768px){.hero .sl{min-height:640px;align-items:center}}
+@media (min-width:1100px){.hero .sl{min-height:720px}}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,9,11,.82) 0%,rgba(14,9,11,.35) 38%,rgba(14,9,11,0) 62%)}
+@media (min-width:768px){.hero .shade{background:linear-gradient(90deg,rgba(14,9,11,.78) 0%,rgba(14,9,11,.45) 30%,rgba(14,9,11,0) 55%),linear-gradient(0deg,rgba(14,9,11,.4),transparent 26%)}}
+.hero .bg.right{left:auto;width:100%}
+@media (min-width:768px){.hero .bg.right{width:74%;right:0;left:auto;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%)}}
+.hero .cp{position:relative;z-index:2;padding:0 0 120px;max-width:560px}
+@media (min-width:768px){.hero .cp{padding:120px 0 120px}}
+.hand{font-family:var(--hand);font-size:34px;line-height:1.18;transform:rotate(-6deg);transform-origin:left bottom;color:#fff}
+@media (min-width:1100px){.hand{font-size:52px}}
+.hand em{font-style:normal;color:var(--orange)}
+.shop{display:inline-flex;align-items:center;gap:14px;margin-top:34px;height:54px;padding:0 30px;border:1.5px solid rgba(255,255,255,.85);border-radius:999px;font-family:var(--serif);letter-spacing:.06em;font-size:17px}
+.shop:hover{background:#fff;color:var(--ink)}
+.spark{position:absolute;z-index:2;color:#fff;text-shadow:0 0 10px #fff,0 0 20px rgba(255,170,120,.8);animation:tw 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes tw{50%{transform:scale(.55) rotate(25deg);opacity:.45}}
+.dots{position:absolute;right:16px;bottom:96px;z-index:3;display:flex;gap:8px}
+@media (min-width:768px){.dots{right:28px;bottom:110px}}
+.dots button{width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);color:#fff;font-size:13px;font-family:var(--serif)}
+.dots button.on{background:#fff;color:var(--ink)}
+.heart-badge{position:absolute;right:6%;top:24%;z-index:2;font-family:var(--script);font-size:26px;line-height:.9;text-align:center;color:#fff;padding:36px 30px;display:none}
+@media (min-width:1100px){.heart-badge{display:none}}
+.heart-badge svg{position:absolute;inset:0;width:100%;height:100%}
+.colrow{position:relative;z-index:2;display:flex;gap:10px;margin-top:22px}
+.colrow img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.8)}
+@media (min-width:1100px){.colrow img{width:86px;height:86px}}
+
+/* 카테고리 알약 */
+.catbar{position:relative;z-index:5;margin-top:-62px}
+.catbar .pill{background:#fff;border-radius:28px;box-shadow:0 16px 40px -18px rgba(160,60,90,.5);border:2px solid #f6d3de;display:flex;overflow-x:auto;scrollbar-width:none;padding:8px}
+.catbar .pill::-webkit-scrollbar{display:none}
+.catbar a{flex:1 0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:20px;font-size:14px;white-space:nowrap;position:relative}
+.catbar a:hover{background:var(--bg)}
+.catbar a+a::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:1px;background:var(--line)}
+.catbar img.ci{width:48px;height:48px;object-fit:cover;border-radius:50%;box-shadow:0 4px 12px -6px rgba(0,0,0,.5)}
+@media (min-width:1100px){.catbar a{padding:12px 20px;font-size:15.5px}.catbar img.ci{width:58px;height:58px}}
+.catbar small{display:block;color:var(--muted);font-size:12.5px}
+.allstar{width:46px;height:46px;display:grid;place-items:center;position:relative;font-family:var(--serif);font-size:11px;color:#fff;font-weight:700}
+.allstar svg{position:absolute;inset:0}
+.allstar span{position:relative}
+
+/* 메인 레이아웃 */
+.main-lay{display:grid;gap:24px;padding-top:30px}
+@media (min-width:1100px){.main-lay{grid-template-columns:200px 1fr;gap:30px;padding-top:40px}}
+.side{min-width:0}
+@media (min-width:1100px){.side{position:sticky;top:110px;align-self:start}}
+.side h3{font-family:var(--serif);color:#e7a5b8;font-size:24px;line-height:1;letter-spacing:.02em}
+.side h3 small{display:block;font-size:17px;color:#f0c3d0}
+.side .cols{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin-top:14px}
+@media (min-width:1100px){.side .cols{flex-direction:column;overflow:visible}}
+.side .cols::-webkit-scrollbar{display:none}
+.colc{display:flex;align-items:center;gap:10px;flex:0 0 auto;font-size:12.5px;line-height:1.35;color:var(--ink)}
+.colc img{width:84px;height:84px;object-fit:cover;border-radius:10px;transition:transform .2s}
+@media (min-width:1100px){.colc img{width:104px;height:100px}}
+.colc:hover img{transform:scale(1.04)}
+.colc.on img{outline:3px solid var(--orange);outline-offset:2px}
+.colc b{display:block;font-family:var(--serif);font-weight:500}
+
+.sec{padding:20px 0 40px}
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.sec-h h2{font-family:var(--serif);font-weight:700;font-size:24px;display:flex;align-items:center;gap:8px}
+@media (min-width:1100px){.sec-h h2{font-size:28px}}
+.sec-h h2 .ko{font-family:var(--body);font-weight:900;letter-spacing:-.04em}
+.sec-h a{color:var(--muted);font-size:14px}
+.star4{color:var(--orange)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (min-width:768px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+@media (min-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}}
+.grid.g5{}
+@media (min-width:1300px){.grid.g5{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* 상품 카드 */
+.pc{background:var(--card);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;box-shadow:0 10px 26px -20px rgba(120,40,70,.55);min-width:0;transition:transform .2s,box-shadow .2s}
+.pc:hover{transform:translateY(-3px);box-shadow:0 18px 34px -20px rgba(120,40,70,.7)}
+.pc .im{position:relative;aspect-ratio:1;overflow:hidden;background:#3a2a2e}
+.pc .im img{width:100%;height:100%;object-fit:cover;transition:transform .5s,opacity .25s}
+.pc:hover .im img{transform:scale(1.05)}
+.fs{position:absolute;left:10px;top:10px;width:42px;height:42px;border-radius:50%;background:rgba(232,116,150,.92);color:#fff;font-size:10.5px;line-height:1.15;font-weight:700;display:grid;place-items:center;text-align:center}
+.lk{position:absolute;right:10px;top:10px;width:36px;height:36px;display:grid;place-items:center;color:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+.rk{position:absolute;left:0;bottom:0;background:var(--dark);color:#fff;font-family:var(--serif);font-weight:700;font-size:18px;min-width:38px;height:38px;display:grid;place-items:center;border-top-right-radius:12px}
+.rk.top{background:var(--orange)}
+.pc .bd{padding:12px 12px 14px;display:grid;gap:3px}
+@media (min-width:768px){.pc .bd{padding:14px 16px 16px}}
+.pc .cn{font-weight:700;font-size:14.5px}
+@media (min-width:1100px){.pc .cn{font-size:16px}}
+.pc .nm{font-size:14px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (min-width:1100px){.pc .nm{font-size:15.5px}}
+.pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 7px;margin-top:6px}
+.pr s{color:#a2959a;font-size:13.5px}
+.pr em{font-style:normal;color:var(--sale);font-weight:700;font-size:16px}
+.pr b{font-size:17px;font-weight:700}
+@media (min-width:1100px){.pr s{font-size:16px}.pr em,.pr b{font-size:19px}}
+.rv{font-size:12.5px;color:var(--muted)}
+.rv i{font-style:normal;color:#f2a33a}
+.swr{display:flex;gap:5px;margin-top:6px}
+.swr button{width:18px;height:18px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #dccbd0}
+.swr button.on{box-shadow:0 0 0 2px var(--ink)}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.cp-t{font-size:11.5px;padding:2px 9px;border-radius:5px;background:#eef1fb;color:#3e57a8;font-weight:500}
+.cp-t.b{background:#f3ece7;color:#7a5a46}
+.cp-t.o{background:#fff0e5;color:#d0581b}
+
+/* 공통 버튼·폼 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border:1px solid #d9c5cb;border-radius:999px;background:#fff;font-weight:700;font-size:15px;white-space:nowrap;transition:.15s}
+.btn:hover{border-color:var(--ink)}
+.btn.dark{background:var(--dark);color:#fff;border-color:var(--dark)}
+.btn.or{background:var(--orange);color:#fff;border-color:var(--orange)}
+.btn.naver{background:#03c75a;color:#fff;border-color:#03c75a}
+.btn.sm{height:36px;padding:0 14px;font-size:13px}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.npay{display:inline-block;background:#fff;color:#03c75a;font-weight:900;font-size:11px;padding:0 5px;border-radius:3px;line-height:17px}
+.chip{height:36px;padding:0 15px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13.5px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+.chip.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.chip i{width:12px;height:12px;border-radius:50%}
+.box{background:#fff;border-radius:16px;padding:20px;display:grid;gap:12px;box-shadow:0 10px 26px -22px rgba(120,40,70,.6)}
+.box h3{font-size:17px;font-weight:900}
+.fld{display:grid;gap:5px}
+.fld label{font-size:13px;font-weight:700}
+.fld input,.fld select,.fld textarea{height:48px;border:1px solid #dccbd0;border-radius:10px;padding:0 13px;background:#fff;width:100%}
+.fld textarea{height:auto;padding:10px 13px}
+.fld .err{color:var(--bad);font-size:12px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,30px);opacity:0;background:rgba(20,14,16,.94);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;z-index:400;transition:.25s;pointer-events:none;text-align:center;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 홈 섹션들 */
+.coltabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:18px}
+.coltabs::-webkit-scrollbar{display:none}
+.showcase{background:#2a1d20;color:#fff;border-radius:22px;overflow:hidden;display:grid}
+@media (min-width:1100px){.showcase{grid-template-columns:1.05fr 1fr}}
+.showcase .ph{position:relative;min-height:300px}
+.showcase .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.showcase .tx{padding:28px;display:grid;gap:14px;align-content:center}
+@media (min-width:1100px){.showcase .tx{padding:44px}}
+.showcase h3{font-family:var(--script);font-weight:400;font-size:48px;line-height:1}
+.showcase p{color:#d9c8cd}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mini a{display:grid;gap:6px;font-size:12px;color:#e9dade}
+.mini img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.banners{display:grid;gap:16px}
+@media (min-width:768px){.banners{grid-template-columns:1.4fr 1fr}}
+.bnr{position:relative;overflow:hidden;border-radius:20px;min-height:260px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:26px;background:var(--dark)}
+.bnr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.bnr:hover img{transform:scale(1.04)}
+.bnr::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,9,11,.78),rgba(14,9,11,0) 58%)}
+.bnr>*:not(img){position:relative;z-index:2}
+.bnr small{font-family:var(--serif);letter-spacing:.14em;color:var(--gold)}
+.bnr b{font-size:24px;font-weight:900;letter-spacing:-.04em;display:block;margin:4px 0}
+.split{display:grid;gap:22px}
+@media (min-width:1100px){.split{grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}}
+.cmp{position:relative;overflow:hidden;border-radius:18px;touch-action:pan-y;background:#2a1c1f}
+.cmp canvas{display:block;width:100%;height:auto;aspect-ratio:8/5}
+.cmp .cmp-before{position:absolute;inset:0;clip-path:inset(0 60% 0 0)}
+.cmp-line{position:absolute;top:0;bottom:0;left:40%;width:2px;background:#fff;box-shadow:0 0 10px rgba(0,0,0,.4)}
+.cmp-lab{position:absolute;top:12px;font-size:11px;font-family:var(--serif);letter-spacing:.14em;background:rgba(0,0,0,.55);color:#fff;padding:3px 12px;border-radius:999px}
+.cmp-lab.l{left:12px}.cmp-lab.r{right:12px}
+input[type=range]{width:100%;accent-color:var(--orange)}
+.eyebrow{font-family:var(--serif);letter-spacing:.18em;color:var(--orange);font-size:13px}
+.big-t{font-size:clamp(26px,3.4vw,38px);font-weight:900;letter-spacing:-.05em}
+.moodsec{background:linear-gradient(120deg,#1a1114,#2b1a1f);color:#fff;border-radius:22px;padding:28px;display:grid;gap:20px}
+@media (min-width:1100px){.moodsec{grid-template-columns:1fr 1.3fr;padding:44px;align-items:center}}
+.avs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.avs a{display:grid;gap:8px;text-align:center;font-family:var(--serif);font-size:13px}
+.avs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:2px solid rgba(255,255,255,.7)}
+.perks{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:1100px){.perks{grid-template-columns:repeat(4,1fr)}}
+.perk{background:#fff;border-radius:16px;padding:18px;display:grid;gap:4px}
+.perk b{font-size:15px}
+.perk span{font-size:13px;color:var(--muted)}
+.perk i{font-style:normal;font-family:var(--serif);color:var(--orange);font-size:22px}
+
+/* 목록 */
+.page-h{padding:30px 0 14px}
+.page-h h1{font-family:var(--serif);font-size:30px}
+@media (min-width:1100px){.page-h{padding:46px 0 18px}.page-h h1{font-size:40px}}
+.page-h p{color:var(--muted);margin-top:4px}
+.crumb{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.lhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.sorts{display:flex;gap:4px;flex-wrap:wrap}
+.sorts button{font-size:13.5px;color:var(--muted);padding:4px 8px;border-radius:999px}
+.sorts button.on{background:var(--dark);color:#fff}
+.fbar{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:12px}
+.fbar::-webkit-scrollbar{display:none}
+
+/* 상세 */
+.pd{display:grid;gap:26px;padding-top:24px}
+@media (min-width:1100px){.pd{grid-template-columns:1.05fr 1fr;gap:56px;padding-top:40px}}
+.gal-main{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#2a1c1f}
+.gal-main img,.gal-main canvas{width:100%;height:100%;object-fit:cover;display:block}
+.gal-th{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}
+.gal-th button{aspect-ratio:1;border-radius:10px;overflow:hidden;border:2px solid transparent}
+.gal-th button.on{border-color:var(--ink)}
+.gal-th img,.gal-th canvas{width:100%;height:100%;object-fit:cover;display:block}
+.pinfo{display:grid;gap:14px;align-content:start}
+.pinfo .cn{font-family:var(--serif);font-size:18px;color:var(--rose)}
+.pinfo h1{font-size:24px;font-weight:900;letter-spacing:-.05em}
+@media (min-width:1100px){.pinfo h1{font-size:30px}}
+.pinfo .pr em,.pinfo .pr b{font-size:28px}
+.ptbl{display:grid;gap:10px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px}
+.ptbl div{display:grid;grid-template-columns:72px 1fr;gap:10px}
+.ptbl span:first-child{color:var(--muted)}
+.colsel{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.colsel button{display:grid;justify-items:center;gap:6px;padding:10px 4px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:12px;font-family:var(--serif)}
+.colsel button.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.colsel button[disabled]{opacity:.35;cursor:not-allowed}
+.colsel img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.selbox{background:#fff;border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+.qty{display:inline-flex;align-items:center;border:1px solid #dccbd0;border-radius:999px;background:#fff;overflow:hidden}
+.qty button{width:34px;height:34px;font-size:16px}
+.qty span{min-width:28px;text-align:center;font-weight:700}
+.ptotal{display:flex;justify-content:space-between;align-items:baseline}
+.ptotal b{font-size:28px;font-weight:900;color:var(--sale)}
+.pbtns{display:grid;grid-template-columns:54px 1fr 1fr;gap:8px}
+.pbtns .lkb{border:1px solid #d9c5cb;border-radius:999px;display:grid;place-items:center;height:54px;background:#fff}
+.pbtns .btn{height:54px;font-size:16px}
+.dtabs{position:sticky;top:62px;z-index:20;background:var(--bg);display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #d9c5cb;margin-top:50px}
+@media (min-width:1100px){.dtabs{top:96px}}
+.dtabs a{text-align:center;padding:15px 0;font-size:14px;color:var(--muted);font-weight:700}
+.dtabs a.on{color:var(--ink);box-shadow:inset 0 -3px 0 var(--ink)}
+.dsec{padding:40px 0;border-bottom:1px solid var(--line);scroll-margin-top:170px}
+.dsec h3{font-size:20px;font-weight:900;margin-bottom:18px;letter-spacing:-.04em}
+.dhero{max-width:820px;margin:0 auto;background:var(--dark);color:#fff;border-radius:22px;overflow:hidden;text-align:center}
+.dhero .t{padding:40px 24px}
+.dhero .t span{font-family:var(--script);font-size:44px;display:block;line-height:1}
+.dhero .t p{color:#d9c8cd;margin-top:14px;line-height:1.8}
+.dhero img{width:100%}
+.dgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+@media (min-width:1100px){.mbar{display:none}}
+.mbar .btn{height:52px}
+.setimg{display:grid;grid-template-columns:1fr 1fr;width:100%;height:100%}
+.setimg img{width:100%;height:100%;object-fit:cover}
+
+/* 장바구니·주문 */
+.steps{display:flex;justify-content:center;gap:10px;font-family:var(--serif);font-size:13px;color:#c2b1b6;margin:4px 0 24px}
+.steps b{color:var(--ink)}
+.cart-lay{display:grid;gap:22px;padding-bottom:50px}
+@media (min-width:1100px){.cart-lay{grid-template-columns:1fr 380px;gap:36px;align-items:start}}
+.ctop{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;font-size:14px}
+.ctop label{display:flex;gap:8px;align-items:center;font-weight:700}
+.citem{display:grid;grid-template-columns:auto 86px 1fr;gap:14px;align-items:start;padding:16px;background:#fff;border-radius:16px;margin-bottom:10px}
+.citem .th{width:86px;height:86px;border-radius:12px;overflow:hidden;background:#2a1c1f}
+.citem .th img,.citem .th .setimg{width:100%;height:100%;object-fit:cover}
+.citem .n{font-size:14.5px;font-weight:500}
+.citem .o{font-size:12.5px;color:var(--muted)}
+.citem .p{font-weight:900;font-size:17px;margin-top:4px}
+.citem .row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.chk{appearance:none;-webkit-appearance:none;width:22px;height:22px;border:1.5px solid #c9b3ba;border-radius:6px;background:#fff;display:inline-grid;place-items:center;margin:0;cursor:pointer;flex:none}
+.chk:checked{background:var(--dark);border-color:var(--dark)}
+.chk:checked::after{content:"";width:10px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.rad{appearance:none;-webkit-appearance:none;width:22px;height:22px;border:1.5px solid #c9b3ba;border-radius:50%;background:#fff;display:inline-grid;place-items:center;margin:0;flex:none}
+.rad:checked{border-color:var(--orange)}
+.rad:checked::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--orange)}
+.del{color:#a2959a;padding:6px}
+.sumc{background:#fff;border-radius:18px;padding:22px;display:grid;gap:10px;font-size:14.5px;box-shadow:0 14px 30px -22px rgba(120,40,70,.7)}
+@media (min-width:1100px){.sumc{position:sticky;top:120px}}
+.sumc h3{font-size:17px;font-weight:900}
+.sumc .r{display:flex;justify-content:space-between}
+.sumc .t{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:14px;margin-top:4px;font-weight:700}
+.sumc .t b{font-size:24px;color:var(--sale);font-weight:900}
+.cpin{display:flex;gap:8px}
+.cpin input{flex:1;min-width:0;height:44px;border:1px solid #dccbd0;border-radius:10px;padding:0 12px}
+.payopt{display:flex;align-items:center;gap:12px;padding:14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:#fff}
+.payopt.on{border-color:var(--orange);background:#fff8f3}
+.acct{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);padding:12px 14px;border-radius:12px;font-size:14px}
+.empty{text-align:center;padding:70px 0;color:var(--muted);display:grid;gap:14px;justify-items:center}
+.done{max-width:560px;margin:0 auto;text-align:center;padding:40px 0 60px;display:grid;gap:14px}
+.done .ok{width:76px;height:76px;border-radius:50%;background:var(--orange);display:grid;place-items:center;margin:0 auto}
+.done h1{font-size:28px;font-weight:900;letter-spacing:-.05em}
+.ord{background:#fff;border-radius:16px;text-align:left;font-size:14px;padding:6px 18px}
+.ord div{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.ord div:last-child{border:0}
+.ord span:first-child{color:var(--muted)}
+
+/* 진단 */
+.mood{max-width:820px;margin:0 auto;padding-bottom:50px}
+.qcard{background:#fff;border-radius:18px;padding:24px;display:grid;gap:10px}
+.qcard h3{font-size:22px;font-weight:900;letter-spacing:-.04em}
+.opt{text-align:left;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px;background:#fff}
+.opt:hover{border-color:var(--ink)}
+.prog{height:5px;border-radius:9px;background:#f1dfe4;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--orange);transition:width .3s}
+
+/* 마이·운영 */
+.my{display:grid;gap:26px;padding-bottom:50px}
+@media (min-width:1100px){.my{grid-template-columns:220px 1fr;gap:40px}}
+.mynav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+@media (min-width:1100px){.mynav{display:grid;gap:4px;align-content:start}}
+.mynav a{white-space:nowrap;font-size:14px;padding:10px 14px;border-radius:12px;background:#fff}
+.myhead{background:var(--dark);color:#fff;border-radius:18px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.myhead b{font-size:20px}
+.oitem{display:grid;gap:4px;padding:16px;background:#fff;border-radius:14px;font-size:14px;margin-bottom:8px}
+.st{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.st.wait{background:#fff1c4}.st.paid{background:#d3f4e7}.st.ship{background:#dbeaff}.st.ss{background:#d9f7e4}.st.cancel{background:#eee;color:#999}
+.tiers{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:768px){.tiers{grid-template-columns:repeat(4,1fr)}}
+.tier{background:#fff;border-radius:14px;padding:16px;font-size:13px;display:grid;gap:4px}
+.tier b{font-family:var(--serif);font-size:17px}
+details.faq{background:#fff;border-radius:14px;padding:16px 18px;margin-bottom:8px}
+details.faq summary{font-weight:700;cursor:pointer}
+details.faq p{color:var(--sub);margin-top:8px;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:768px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:#fff;border-radius:14px;padding:14px}.kpi span{font-size:12px;color:var(--muted);font-weight:700}.kpi b{display:block;font-size:22px;font-weight:900}
+.kpi.good b{color:var(--ok)}.kpi.bad b{color:var(--bad)}
+.adm-grid{display:grid;gap:16px;margin-top:14px}
+@media (min-width:1100px){.adm-grid{grid-template-columns:340px 1fr;align-items:start}}
+.sim{background:#fff;border-radius:16px;padding:16px;display:grid;gap:9px}
+.sim .row{display:grid;grid-template-columns:1fr 110px;gap:8px;align-items:center;font-size:13px}
+.sim .row input{border:1px solid #dccbd0;border-radius:8px;padding:6px 8px;text-align:right;width:100%}
+.sim .grp{font-weight:900;color:var(--orange);font-size:13px;margin-top:4px}
+.bars{display:grid;gap:9px}
+.hbar{display:grid;grid-template-columns:110px 1fr 100px;gap:10px;align-items:center;font-size:13px}
+.hbar .tr{height:16px;background:#f3e4e8;border-radius:6px;overflow:hidden}
+.hbar .tr i{display:block;height:100%}
+.hbar .v{text-align:right;font-weight:700}
+.pl{width:100%;border-collapse:collapse;font-size:13.5px}
+.pl td{padding:7px 4px;border-bottom:1px solid var(--line)}
+.pl td:last-child{text-align:right;font-weight:700}
+.pl tr.t td{border-top:2px solid var(--ink);border-bottom:0;font-size:15px}
+.streams{display:grid;gap:10px}
+@media (min-width:768px){.streams{grid-template-columns:repeat(3,1fr)}}
+.stream{background:#fff;border-radius:14px;padding:14px;font-size:13px;display:grid;gap:4px}
+.stream b{font-size:15px}
+.tbl-wrap{overflow-x:auto}
+.orders{width:100%;border-collapse:collapse;font-size:13px;min-width:720px}
+.orders th,.orders td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.orders th{font-size:12px;color:var(--muted)}
+.orders select{border:1px solid #dccbd0;padding:3px 6px;background:#fff;font-size:12px}
+.evt{display:grid;gap:16px}
+@media (min-width:768px){.evt{grid-template-columns:repeat(3,1fr)}}
+.ev{background:#fff;border-radius:18px;overflow:hidden;display:grid}
+.ev .ph{aspect-ratio:16/10;position:relative;overflow:hidden;background:var(--dark)}
+.ev .ph img{width:100%;height:100%;object-fit:cover}
+.ev .b{padding:18px;display:grid;gap:8px}
+.ev small{color:var(--orange);font-family:var(--serif);letter-spacing:.12em}
+
+/* 푸터·하단 */
+footer{background:var(--dark);color:#bfaeb3;margin-top:40px;padding:40px 0 110px;font-size:12.5px;line-height:1.9}
+@media (min-width:1100px){footer{padding-bottom:50px}}
+footer .fl{font-family:var(--script);font-size:34px;color:#fff;line-height:1}
+footer .links{display:flex;gap:16px;flex-wrap:wrap;color:#fff;font-weight:700;margin:16px 0;font-size:13px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:65;display:grid;grid-template-columns:repeat(6,1fr);background:rgba(20,14,16,.96);color:#cbb9be;padding:7px 0 calc(7px + env(safe-area-inset-bottom))}
+.tabbar a,.tabbar button{display:grid;justify-items:center;gap:2px;font-size:10.5px;color:inherit;position:relative}
+.tabbar .on{color:#fff}
+.tabbar .badge{top:-3px;right:calc(50% - 20px)}
+@media (min-width:1100px){.tabbar{display:none}}
+body.pdview .tabbar{display:none}
+.totop{position:fixed;right:16px;bottom:84px;z-index:60;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 8px 20px -10px rgba(0,0,0,.4);display:grid;place-items:center;opacity:0;pointer-events:none;transition:.2s}
+.totop.show{opacity:1;pointer-events:auto}
+@media (min-width:1100px){.totop{bottom:30px;right:30px}}
+.botfab{position:fixed;right:16px;bottom:140px;z-index:60;height:48px;padding:0 18px 0 6px;border-radius:999px;background:var(--orange);color:#fff;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;box-shadow:0 10px 24px -10px rgba(255,122,48,.8)}
+.botfab span.av{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--orange)}
+@media (min-width:1100px){.botfab{bottom:96px;right:30px}}
+body.pdview .botfab,body[data-view=admin] .botfab,body[data-view=checkout] .botfab{display:none}
+
+/* 모달·드로어 */
+.scrim{position:fixed;inset:0;background:rgba(10,6,8,.55);z-index:90;display:none}
+.scrim.open{display:block}
+.modal{position:fixed;z-index:100;left:50%;bottom:0;transform:translate(-50%,105%);width:100%;max-width:520px;background:#fff;border-radius:22px 22px 0 0;padding:24px 20px calc(18px + env(safe-area-inset-bottom));transition:transform .25s;max-height:88vh;overflow:auto}
+.modal.open{transform:translate(-50%,0)}
+@media (min-width:768px){.modal{top:50%;bottom:auto;border-radius:20px;transform:translate(-50%,-44%);opacity:0;pointer-events:none;transition:.2s}.modal.open{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}}
+.modal .x{position:absolute;right:12px;top:12px;width:36px;height:36px;display:grid;place-items:center}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(86%,360px);z-index:100;background:var(--dark);color:#fff;transform:translateX(-105%);transition:transform .25s;overflow:auto;padding:22px 20px}
+.drawer.open{transform:none}
+.drawer h4{font-family:var(--serif);color:var(--gold);letter-spacing:.12em;font-size:13px;margin:20px 0 6px}
+.drawer a{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px}
+.drawer img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.bot{display:grid;gap:8px;max-height:46vh;overflow:auto;padding:10px 0}
+.msg{max-width:84%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.55}
+.msg.b{background:var(--bg);justify-self:start}
+.msg.u{background:var(--dark);color:#fff;justify-self:end}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== 프리미엄 리파인 ===== */
+:root{--bg:#f5eeec;--ink:#1c1416;--sub:#5f5357;--muted:#988a8e;--line:#e8dcd9;--orange:#e2662c;--gold:#c9a27a;--rose:#b8566f;--sale:#c9394f}
+body{background:var(--bg);letter-spacing:-.005em}
+.hand{font-family:"Noto Serif KR",var(--serif);font-weight:300;transform:none;font-size:30px;line-height:1.45;letter-spacing:-.02em}
+@media (min-width:1100px){.hand{font-size:44px}}
+.hand em{color:#ffb487;font-weight:500}
+.shop{height:50px;padding:0 28px;font-size:14px;letter-spacing:.2em;border-color:rgba(255,255,255,.6)}
+.film-btn{height:50px;font-size:13px;letter-spacing:.18em}
+.pc{border-radius:4px;box-shadow:none;background:transparent}
+.pc:hover{transform:none;box-shadow:none}
+.pc .im{border-radius:4px}
+.pc .bd{padding:14px 2px 6px;gap:4px}
+.pc .cn{font-family:var(--serif);font-weight:500;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.pc .nm{font-weight:500}
+.pr em{color:var(--sale)}
+.lk{top:8px;right:8px}
+.swr{margin-top:8px}.swr button{width:14px;height:14px;border-width:1.5px}
+.chips{gap:10px;margin-top:6px}
+.cp-t{background:none;padding:0;border-radius:0;font-family:var(--serif);font-size:11px;letter-spacing:.16em;color:var(--ink);font-weight:500}
+.cp-t.g{color:var(--muted)}
+.sec-h h2{font-weight:500;letter-spacing:.02em}
+.sec-h{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:24px}
+.star4{color:var(--gold)}
+.grid{gap:28px 14px}
+@media (min-width:1100px){.grid{gap:44px 26px}}
+.catbar .pill{border-radius:6px;border:1px solid var(--line);box-shadow:0 20px 50px -30px rgba(40,20,25,.45)}
+.catbar a{border-radius:4px}
+.side h3{color:var(--gold);font-weight:500}
+.side h3 small{color:var(--muted);letter-spacing:.2em;font-size:12px;margin-top:6px}
+.colc img{border-radius:4px;filter:saturate(1.02)}
+.colc b{font-size:14px}
+.btn{border-radius:2px;letter-spacing:.04em}
+.btn.or{background:var(--ink);border-color:var(--ink)}
+.btn.or:hover{background:var(--orange);border-color:var(--orange)}
+.chip{border-radius:2px}
+.box,.sumc,.citem,.oitem,.tier,.kpi,.sim,.stream,.qcard,details.faq,.perk,.ev,.mynav a,.selbox{border-radius:6px}
+.perk i{color:var(--gold)}
+.showcase,.bnr,.moodsec{border-radius:6px}
+.avs img{border-radius:4px;border:0;aspect-ratio:3/4}
+.colrow img{border-radius:4px;width:70px;height:90px}
+@media (min-width:1100px){.colrow img{width:92px;height:118px}}
+.botfab{width:54px;height:54px;padding:0;justify-content:center;background:var(--ink);box-shadow:0 12px 28px -12px rgba(0,0,0,.6);font-size:0}
+.botfab span.av{background:none;color:var(--gold);font-size:20px;width:auto;height:auto}
+.fs{display:none}
+.rk{border-top-right-radius:0;font-weight:500}
+.rk.top{background:var(--ink);color:var(--gold)}
+.dd{border-radius:4px}
+.nav .on{background:none;color:#fff!important;box-shadow:inset 0 -1px 0 var(--gold);border-radius:0}
+.nav a,.nav button{border-radius:0;font-size:15px;letter-spacing:.02em}
+footer{background:#120c0e}
+@media (max-width:767px){.hero .cp{padding-bottom:150px}.dots{bottom:92px}}
+
+/* ===== Deep Black · Dark Brown · Burnt Orange · Warm Ivory ===== */
+:root{--bg:#f1eadf;--ivory:#f7f2ea;--ink:#15100d;--sub:#5a4e46;--muted:#8d8075;--line:#ddd2c3;--dark:#0d0a08;--brown:#2a1e17;--brown2:#3a2a20;--orange:#b4592a;--orange2:#cf7a45;--gold:#c2a07a;--sale:#b4592a;--rose:#8a5a3e;--card:#fbf8f3}
+body{background:var(--bg);color:var(--ink)}
+.ann{background:var(--dark);color:#d9ccbb}.ann i{color:var(--orange2)}
+.hd{background:rgba(13,10,8,.94)}
+.hero{background:var(--brown)}
+.hero .shade{background:linear-gradient(0deg,rgba(13,10,8,.85) 0%,rgba(13,10,8,.35) 40%,rgba(13,10,8,0) 64%)}
+@media (min-width:768px){.hero .shade{background:linear-gradient(90deg,rgba(13,10,8,.86) 0%,rgba(13,10,8,.5) 30%,rgba(13,10,8,0) 56%),linear-gradient(0deg,rgba(13,10,8,.45),transparent 28%)}}
+.hand em{color:var(--orange2)}
+.eyebrow{color:var(--orange2);letter-spacing:.24em;font-size:12px}
+.shop:hover{background:var(--ivory);color:var(--ink)}
+.film-btn i{background:var(--orange)}
+.dots button.on{background:var(--ivory);color:var(--ink)}
+.catbar .pill{background:var(--ivory);border:1px solid var(--line);box-shadow:0 24px 50px -30px rgba(13,10,8,.55)}
+.catbar a:hover{background:#efe6d9}
+.allstar svg path{fill:var(--brown)}
+.side h3{color:var(--brown)}.side h3 small{color:var(--orange)}
+.colc img{border-radius:2px}
+.colc.on img{outline-color:var(--orange)}
+.sec-h{border-bottom-color:var(--line)}
+.sec-h h2{color:var(--ink)}
+.star4{color:var(--orange)}
+.pc .im{background:var(--brown)}
+.pc .cn{color:var(--orange)}
+.pr s{color:#a99b8f}
+.cp-t{color:var(--brown)}.cp-t.g{color:var(--muted)}
+.lk{color:var(--ivory)}
+.btn{border-color:#cbbcaa;background:var(--ivory)}
+.btn:hover{border-color:var(--ink)}
+.btn.dark,.btn.or{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
+.btn.or:hover{background:var(--orange);border-color:var(--orange)}
+.btn.ghost-d{background:transparent;border-color:rgba(241,234,223,.45);color:var(--ivory)}
+.btn.ghost-d:hover{background:var(--ivory);color:var(--ink)}
+.chip{background:var(--ivory);border-color:var(--line)}
+.chip.on{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.showcase{background:var(--brown)}
+.showcase p{color:#d2c4b4}
+.mini a{color:#e6dacb}
+.bnr{background:var(--brown)}
+.bnr small{color:var(--gold)}
+.moodsec{background:linear-gradient(120deg,var(--dark),var(--brown2))}
+.perk{background:var(--ivory)}.perk i{color:var(--orange)}
+.box,.sumc,.citem,.oitem,.tier,.kpi,.sim,.stream,.qcard,details.faq,.ev,.mynav a,.selbox{background:var(--ivory)}
+.payopt{background:var(--ivory)}.payopt.on{border-color:var(--orange);background:#f6ece0}
+.acct{background:#ebe2d5}
+.done .ok{background:var(--brown)}
+.myhead{background:var(--brown)}
+.dtabs{background:var(--bg)}
+.dhero{background:var(--brown)}
+.dhero .t{display:grid;gap:8px;justify-items:center}
+.duse{aspect-ratio:16/10;overflow:hidden}.duse img{width:100%;height:100%;object-fit:cover}
+.colsel button{background:var(--ivory)}
+.colsel button.on{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange)}
+.gal-main{background:var(--brown);border-radius:2px}
+.ptotal b{color:var(--orange)}
+.sumc .t b{color:var(--orange)}
+.badge{background:var(--orange)}
+.botfab{background:var(--brown)}
+.botfab span.av{color:var(--orange2)}
+.tabbar{background:rgba(13,10,8,.97)}
+footer{background:var(--dark);color:#a89a8c}
+footer .fl{color:var(--ivory)}
+.prog i{background:var(--orange)}
+.rad:checked{border-color:var(--orange)}.rad:checked::after{background:var(--orange)}
+.chk:checked{background:var(--brown);border-color:var(--brown)}
+.toast{background:rgba(21,16,13,.95);width:max-content;word-break:keep-all}
+.drawer{background:var(--dark)}.drawer h4{color:var(--gold)}
+.msg.u{background:var(--brown)}.msg.b{background:#ebe2d5}
+.dd a:hover{background:#efe6d9}
+.cmp{background:var(--brown);border-radius:2px}
+.cmp-lab{background:rgba(13,10,8,.6)}
+/* 에디토리얼 섹션 */
+.ed-wrap{display:grid;gap:0;margin:20px 0 30px;background:var(--brown);color:var(--ivory)}
+.ed{display:grid}
+@media (min-width:900px){.ed{grid-template-columns:1.1fr 1fr}.ed.rev .ed-ph{order:2}}
+.ed-ph{position:relative;display:block;aspect-ratio:4/3.2;overflow:hidden;background:var(--dark)}
+@media (min-width:900px){.ed-ph{aspect-ratio:auto;min-height:420px}}
+.ed-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.ed:hover .ed-ph img{transform:scale(1.04)}
+.ed-no{position:absolute;left:20px;bottom:14px;font-family:var(--serif);font-size:54px;line-height:1;color:rgba(247,242,234,.85)}
+.ed-tx{padding:30px 22px 34px;display:grid;gap:14px;align-content:center}
+@media (min-width:1100px){.ed-tx{padding:46px 50px}}
+.ed-tx h3{font-family:"Noto Serif KR",var(--serif);font-weight:300;font-size:clamp(24px,2.6vw,34px);line-height:1.4;letter-spacing:-.03em}
+.ed-tx p{color:#cdbfae;font-size:14.5px;line-height:1.8;max-width:46ch}
+.ed-items{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 4px}
+.ed-items a{display:grid;gap:6px;font-size:12.5px;color:#e6dacb}
+.ed-items img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px}
+.ed-items b{font-size:13px;color:var(--ivory)}
+.ed-tx .btn{justify-self:start}
+.ed+.ed{border-top:1px solid rgba(247,242,234,.08)}
+
+/* ===== 과제 요건 보강: 상시 메뉴 · 담기 알림 · 카드 결제 · 룩북 · 브랜드 · 약관 · QR ===== */
+.mnav{border-top:1px solid rgba(255,255,255,.08)}
+.mnav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:6px;padding-bottom:8px}
+.mnav .wrap::-webkit-scrollbar{display:none}
+.mnav a{flex:none;padding:6px 12px;border-radius:999px;font-size:13.5px;color:#eadfd6;white-space:nowrap}
+.mnav a.on{background:var(--ivory);color:var(--ink)}
+@media (min-width:1100px){.mnav{display:none}}
+@media (max-width:1360px) and (min-width:1100px){.nav a,.nav button{padding:9px 12px;font-size:15px}}
+.addtoast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:120;display:flex;align-items:center;gap:12px;width:min(420px,calc(100% - 24px));padding:10px 12px;border-radius:10px;background:var(--dark);color:var(--ivory);box-shadow:0 12px 40px rgba(0,0,0,.35);transition:.3s}
+.addtoast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.addtoast .th{width:46px;height:46px;border-radius:6px;overflow:hidden;flex:none}.addtoast .th img{width:100%;height:100%;object-fit:cover}
+.addtoast .tx{flex:1;min-width:0;display:grid;font-size:13px}.addtoast .tx span{opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.addtoast a{flex:none;padding:8px 12px;border-radius:6px;background:var(--orange);color:#fff;font-size:13px;font-weight:700}
+@media (min-width:1100px){.addtoast{bottom:28px}}
+.cardco{display:flex;flex-wrap:wrap;gap:6px}
+.pg{display:grid;justify-items:center;gap:10px;text-align:center;padding:14px 4px}
+.pg b{font-size:17px}.pgamt{font-size:26px;font-weight:900}
+.pg .ok{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:#fff}
+.spin{width:38px;height:38px;border-radius:50%;border:3px solid rgba(180,89,42,.2);border-top-color:var(--orange);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lbk{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:700px){.lbk{grid-template-columns:repeat(2,minmax(0,1fr))}.lb.wide{grid-column:1/-1}}
+.lb{position:relative;display:block;overflow:hidden;border-radius:6px;aspect-ratio:16/10;background:var(--dark);color:var(--ivory)}
+.lb.wide{aspect-ratio:16/8}
+.lb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.lb:hover img{transform:scale(1.04)}
+.lb::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,10,8,.85),rgba(13,10,8,0) 60%)}
+.lbt{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:18px 20px;display:grid;gap:4px}
+.lbt small{font-family:var(--serif);letter-spacing:.16em;color:var(--orange2)}
+.lbt b{font-family:var(--serif);font-size:clamp(22px,3vw,32px);font-weight:400}
+.lbt p{font-size:13.5px;opacity:.85;max-width:520px}.lbt span{font-size:13px;color:var(--gold);margin-top:4px}
+.ab-lead{font-size:17px;line-height:1.9;color:var(--sub)}
+.abv{display:grid;gap:12px}@media (min-width:760px){.abv{grid-template-columns:repeat(3,1fr)}}
+.abv>div{background:var(--ivory);border:1px solid rgba(42,30,23,.1);border-radius:6px;padding:22px;display:grid;gap:6px}
+.abv small{font-family:var(--serif);color:var(--orange)}.abv b{font-size:17px}.abv p{font-size:14px;color:var(--sub)}
+.abc{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}@media (min-width:900px){.abc{grid-template-columns:repeat(4,1fr)}}
+.abc a{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:6px;display:block;color:#fff}
+.abc img{width:100%;height:100%;object-fit:cover}
+.abc span{position:absolute;inset:auto 0 0 0;padding:14px;background:linear-gradient(0deg,rgba(13,10,8,.85),transparent);display:grid;gap:2px}
+.abc b{font-family:var(--serif);font-size:18px;font-weight:400}.abc em{font-style:normal;font-size:12px;opacity:.8}
+.legal{display:grid;gap:12px}.legal section{background:var(--ivory);border:1px solid rgba(42,30,23,.1);border-radius:6px;padding:18px 20px}
+.legal h3{font-size:16px;margin-bottom:6px}.legal p{font-size:14px;color:var(--sub);line-height:1.8}
+.mynav a.on{color:var(--orange);font-weight:800}
+.pc .im{position:relative}
+.qa{position:absolute;right:8px;bottom:8px;z-index:3;display:flex;align-items:center;gap:4px;height:34px;padding:0 11px;border-radius:999px;background:rgba(13,10,8,.82);color:var(--ivory);font-size:12.5px;font-weight:700;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.qa:hover{background:var(--orange)}
+.fqr{display:flex;align-items:center;gap:12px;margin:14px 0;font-size:12.5px;opacity:.9}
+.fqr img{background:#fff;padding:6px;border-radius:6px}
+
+/* ===== 쿠폰함 ===== */
+.hd-ic .ib{position:relative}
+.cpreg{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;background:var(--dark);color:var(--ivory);padding:18px;border-radius:6px;margin-bottom:14px}
+.cpreg label{font-size:13px;font-weight:800;letter-spacing:.02em;color:var(--orange2)}
+.cpreg div{display:flex;gap:8px}
+.cpreg input{flex:1;min-width:0;height:48px;border-radius:6px;border:1px solid rgba(247,242,234,.18);background:rgba(247,242,234,.06);color:var(--ivory);padding:0 14px;font-size:16px;letter-spacing:.06em;text-transform:uppercase}
+.cpreg input::placeholder{color:rgba(247,242,234,.4);letter-spacing:0;text-transform:none}
+.cpreg .btn{height:48px;padding:0 22px}
+.cpbox{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+#ms-coupon{min-width:0}
+@media (min-width:760px){.cpbox{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cpc{min-width:0;position:relative;display:grid;grid-template-columns:96px minmax(0,1fr) auto;align-items:center;gap:14px;background:var(--ivory);border:1px solid rgba(42,30,23,.12);border-radius:8px;padding:14px 14px 14px 0;overflow:hidden}
+.cpc::before,.cpc::after{content:"";position:absolute;left:96px;width:18px;height:18px;border-radius:50%;background:var(--bg);transform:translateX(-50%)}
+.cpc::before{top:-9px}.cpc::after{bottom:-9px}
+.cpv{align-self:stretch;display:grid;place-content:center;justify-items:center;background:linear-gradient(160deg,var(--brown),var(--dark));color:var(--ivory);margin:-14px 0;border-right:2px dashed rgba(247,242,234,.25)}
+.cpv b{font-size:24px;font-weight:900;color:var(--orange2);letter-spacing:-.03em}
+.cpv small{font-family:var(--serif);font-size:10px;letter-spacing:.2em;opacity:.7}
+.cpt{display:grid;gap:3px;min-width:0}.cpt b{font-size:15.5px}.cpt span{font-size:13px;color:var(--sub)}.cpt em{font-style:normal;font-size:11.5px;color:var(--muted)}
+.cpc .btn{white-space:nowrap;padding:0 14px}
+@media (max-width:420px){.cpc{grid-template-columns:82px minmax(0,1fr);row-gap:10px}.cpc::before,.cpc::after{left:82px}.cpc .btn{grid-column:2;justify-self:start}.cpv b{font-size:21px}}
+.cpc.on{outline:2px solid var(--orange)}
+.cpc.used{opacity:.5;filter:grayscale(.6)}
+</style>
+</head>
+<body data-view="home">
+<div class="ann"><div class="wrap"><span><i>✦</i> 애니 여주인공들의 메이크업을, 이제 현실에서도 <i>✦</i></span><span>전 상품 무료배송 (일부 상품 제외) ♡</span><span><i>✦</i> 신규 회원 가입 시 10% 쿠폰 지급! <i>✦</i></span></div></div>
+<header class="hd top" id="hd">
+  <div class="wrap hd-in">
+    <button class="ib menu" id="menuBtn" aria-label="전체 메뉴 열기"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="logo" href="#home" aria-label="Anime Heroine Makeup Lab 홈"><svg class="bow" viewBox="0 0 60 30" aria-hidden="true"><path d="M30 14 C22 2 6 4 8 13 C10 21 24 19 30 14Z M30 14 C38 2 54 4 52 13 C50 21 36 19 30 14Z" fill="none" stroke="#f3b9a0" stroke-width="2.4"/><path d="M28 16 L22 28 M32 16 L38 28" stroke="#f3b9a0" stroke-width="2.4" stroke-linecap="round"/></svg><b>Anime Heroine</b><b>Makeup Lab</b></a>
+    <nav class="nav" aria-label="주 메뉴">
+      <div><a href="#home" data-nav="home">홈</a></div>
+      <div><a href="#about" data-nav="about">브랜드</a></div>
+      <div><button aria-haspopup="true">카테고리 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd" id="ddCat"></div></div>
+      <div><button aria-haspopup="true">컬렉션 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd" id="ddCol"></div></div>
+      <div><a href="#lookbook" data-nav="lookbook">룩북</a></div>
+      <div><a href="#special" data-nav="special">기획전</a></div>
+      <div><a href="#event" data-nav="event">이벤트</a></div>
+      <div><a href="#help" data-nav="help">고객센터</a></div>
+    </nav>
+    <div class="hd-ic">
+      <button class="ib" id="srchBtn" aria-label="검색"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4" stroke-linecap="round"/></svg></button>
+      <a class="ib only-d" href="#my" aria-label="마이페이지"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5" stroke-linecap="round"/></svg></a>
+      <a class="ib" href="#my-coupon" aria-label="쿠폰함"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6.5v11" stroke-dasharray="2 2"/></svg><span class="badge num" id="cpBadge" hidden>0</span></a>
+      <a class="ib" href="#cart" aria-label="장바구니"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 4h2.5l2.2 11h10.6L20.5 7H7"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg><span class="badge num" id="cartBadge">0</span></a>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="빠른 메뉴"><div class="wrap">
+    <a href="#home">홈</a><a href="#about">브랜드</a><a href="#list-best">베스트</a><a href="#list-eye">아이</a><a href="#list-lip">립</a><a href="#list-cheek">페이스</a><a href="#list-face">베이스</a><a href="#list-set">세트</a><a href="#col-bo">Black Orange</a><a href="#lookbook">룩북</a><a href="#special">기획전</a><a href="#event">이벤트</a><a href="#tryon">가상체험</a><a href="#mood">무드진단</a><a href="#help">고객센터</a>
+  </div></nav>
+  <div class="srchbar" id="srchBar"><div class="wrap"><form id="srchForm" role="search"><input id="gq" type="search" placeholder="어떤 여주 메이크업을 찾으세요?" aria-label="상품 검색" autocomplete="off"><button class="btn dark" type="submit">검색</button></form><div class="kws" id="kws"></div></div></div>
+</header>
+<main id="main">
+  <section class="view" data-view="home"></section>
+  <section class="view" data-view="list" hidden></section>
+  <section class="view" data-view="product" hidden></section>
+  <section class="view" data-view="tryon" hidden></section>
+  <section class="view" data-view="mood" hidden></section>
+  <section class="view" data-view="special" hidden></section>
+  <section class="view" data-view="event" hidden></section>
+  <section class="view" data-view="help" hidden></section>
+  <section class="view" data-view="lookbook" hidden></section>
+  <section class="view" data-view="about" hidden></section>
+  <section class="view" data-view="terms" hidden></section>
+  <section class="view" data-view="privacy" hidden></section>
+  <section class="view" data-view="cart" hidden></section>
+  <section class="view" data-view="checkout" hidden></section>
+  <section class="view" data-view="done" hidden></section>
+  <section class="view" data-view="my" hidden></section>
+  <section class="view" data-view="admin" hidden>
+    <div class="wrap" style="padding-top:30px;padding-bottom:50px;display:grid;gap:30px">
+      <div class="page-h" style="padding:0"><h1>Admin</h1><p>수익구조 · 주문 관리 · 결제 설정</p></div>
+      <div><h3 style="font-size:18px;font-weight:900;margin-bottom:12px">6가지 수익원</h3>
+        <div class="streams">
+          <div class="stream"><b>01 컬렉션 단품 판매</b>같은 제품을 4가지 컬렉션 컬러로 팔아 재고 종류는 적게, 선택지는 넓게.</div>
+          <div class="stream"><b>02 풀 메이크업 세트</b>컬렉션별 4종 세트로 객단가를 9만원대까지 올려요.</div>
+          <div class="stream"><b>03 한정 시그니처</b>Black Orange 전용 패키지로 희소성과 재구매를 만들어요.</div>
+          <div class="stream"><b>04 멤버십 재구매</b>등급별 적립과 쿠폰으로 광고비 없이 반복 매출을 만들어요.</div>
+          <div class="stream"><b>05 크리에이터 제휴</b>판매가 일어날 때만 10%를 지급하는 성과형 마케팅.</div>
+          <div class="stream"><b>06 결제 채널 이원화</b>스마트스토어는 유입·신뢰, 계좌이체는 수수료 0원. 2% 할인으로 이체를 유도해요.</div>
+        </div></div>
+      <div><h3 style="font-size:18px;font-weight:900;margin-bottom:12px">월 손익 시뮬레이터</h3>
+        <div class="kpis" id="kpis"></div>
+        <div class="adm-grid"><div class="sim" id="sim"></div>
+          <div style="display:grid;gap:16px"><div class="box"><h3>수익원별 월 매출</h3><div class="bars" id="bars"></div></div>
+          <div class="box"><h3>손익 계산서 (월)</h3><table class="pl num" id="pl"></table><p style="font-size:12.5px;color:var(--muted)">입력값은 예시예요. 스마트스토어 수수료율은 스마트스토어센터의 실제 요율로 바꿔 넣으세요.</p></div></div></div></div>
+      <div class="box"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3>주문 관리</h3><div style="display:flex;gap:6px"><button class="btn sm" id="copyCsv">CSV 복사</button><button class="btn sm" id="clearOrders">테스트 주문 삭제</button></div></div>
+        <p style="font-size:13px;color:var(--muted)" id="orderSummary"></p><div class="tbl-wrap"><table class="orders" id="orders"></table></div>
+        <p style="font-size:12.5px;color:var(--muted)">이 목록은 지금 브라우저에 저장된 주문만 보여 줘요. 실제 운영에는 주문 알림(서버, 구글폼, 카카오 알림톡 등) 연결이 필요해요.</p></div>
+      <div class="box"><h3>결제 설정</h3>
+        <div class="fld"><label for="setSS">네이버 스마트스토어 주소</label><input id="setSS" type="url"></div>
+        <div class="r2"><div class="fld"><label for="setBank">은행명</label><input id="setBank"></div><div class="fld"><label for="setAcct">계좌번호</label><input id="setAcct"></div></div>
+        <div class="r2"><div class="fld"><label for="setHolder">예금주</label><input id="setHolder"></div><div class="fld"><label for="setHours">입금 기한 (시간)</label><input id="setHours" type="number" min="1" max="168"></div></div>
+        <button class="btn or" id="saveSettings">설정 저장</button>
+        <p style="font-size:12.5px;color:var(--muted)">여기서 바꾼 값은 이 브라우저에만 저장돼요. 모든 손님에게 적용하려면 코드 맨 위 STORE 설정을 바꿔 주세요.</p></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fl">Anime Heroine Makeup Lab</div>
+    <div style="font-family:var(--serif);font-style:italic;color:var(--gold);margin-top:6px">— Make your own story</div>
+    <div class="links"><a href="#about">브랜드 스토리</a><a href="#terms">이용약관</a><a href="#privacy">개인정보처리방침</a><a href="#help">고객센터</a><a href="#my-creator">크리에이터 제휴</a><a href="#admin">운영자</a></div>
+    <div class="fqr"><img src="qr_site.png" alt="홈페이지 QR 코드" width="92" height="92"><span>휴대폰 카메라로 찍으면<br>모바일 쇼핑몰이 열려요</span></div>
+    상호 애니 히로인 메이크업 랩 (여주메이크업연구소) · 대표 곽은지 · 사업자등록번호 (입력 예정) · 통신판매업신고 (입력 예정)<br>
+    고객센터 02-6952-3817 · 010-4728-1953 (평일 10:00–17:00, 점심 12:30–13:30)<br>
+    입금 계좌 <span id="footAcct"></span><br>
+    <span style="font-size:11.5px;opacity:.7">ⓒ Anime Heroine Makeup Lab. 일부 이미지는 AI로 생성했어요. 컬렉션 컬러 이미지는 실제 발색과 다를 수 있어요.</span>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="하단 메뉴">
+  <button id="tabMenu"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>카테고리</button>
+  <a href="#tryon" data-tab="tryon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z" stroke-linejoin="round"/></svg>가상체험</a>
+  <a href="#home" data-tab="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>홈</a>
+  <a href="#my" data-tab="my"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5" stroke-linecap="round"/></svg>마이</a>
+  <a href="#my-coupon" data-tab="coupon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6.5v11" stroke-dasharray="2 2"/></svg><span class="badge num" id="cpBadge2" hidden>0</span>쿠폰함</a>
+  <a href="#cart" data-tab="cart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 4h2.5l2.2 11h10.6L20.5 7H7"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg><span class="badge num" id="cartBadge2">0</span>장바구니</a>
+</nav>
+<div class="mbar" id="mbar" hidden></div>
+<button class="totop" id="toTop" aria-label="맨 위로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<button class="botfab" id="botFab" aria-label="상담 챗봇 열기"><span class="av">✦</span>여주 상담</button>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="전체 메뉴"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:var(--script);font-size:28px">Anime Heroine</span><button class="ib" data-close aria-label="닫기">✕</button></div><div id="drawerBody"></div></aside>
+<div class="modal" id="addModal" role="dialog" aria-label="장바구니 담기 완료"><button class="x" data-close aria-label="닫기">✕</button><div id="addBody"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px"><button class="btn" data-close>쇼핑 계속하기</button><a class="btn dark" href="#cart" data-close>장바구니 확인</a></div></div>
+<div class="modal" id="botModal" role="dialog" aria-label="상담 챗봇"><button class="x" data-close aria-label="닫기">✕</button><b style="font-size:17px">여주 상담 챗봇</b><div class="bot" id="botLog"></div><div class="chips" id="botQ" style="margin-top:6px"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="addtoast" id="addToast" role="status" aria-live="polite"></div>
+<div class="modal" id="pgModal" role="dialog" aria-label="카드 결제 진행"><div id="pgBody"></div></div>
+<script>
+
+
+/* ===== 스토어 설정: 실제 운영 전 여기 값을 바꿔 주세요 ===== */
+const STORE = {
+  smartstore: "https://smartstore.naver.com/animeheroine",  // 내 스마트스토어 주소
+  bank: "신한은행",
+  account: "110-482-735961",
+  holder: "곽은지(애니히로인메이크업랩)",
+  depositHours: 24,
+  freeShip: 0,
+  shipFee: 3000,
+  transferRate: 0.02
+};
+
+/* ===== 유틸 ===== */
+const $ = s=>document.querySelector(s);
+const won = n=>Math.round(n).toLocaleString("ko-KR")+"원";
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const r10 = n=>Math.round(n/10)*10;
+let S = Object.assign({}, STORE, load("ah_settings",{}));
+let cart = load("ah_cart",[]);
+let coupon = load("ah_coupon",null);
+let orders = load("ah_orders",[]);
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("show"),2200)}
+async function copy(text,msg){try{await navigator.clipboard.writeText(text);toast(msg||"복사했어요")}catch(e){toast("복사가 막혀 있어요. 길게 눌러 직접 복사해 주세요")}}
+const ssLink = p=> S.smartstore.replace(/\/$/,"") + (p ? "/products/"+p : "");
+
+/* ===== 색 유틸 ===== */
+function hex2rgb(h){const n=parseInt(h.slice(1),16);return [n>>16,(n>>8)&255,n&255]}
+function mix(h,a){let [r,g,b]=hex2rgb(h);const t=a<0?0:255,p=Math.abs(a);r=Math.round(r+(t-r)*p);g=Math.round(g+(t-g)*p);b=Math.round(b+(t-b)*p);return "#"+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1)}
+const rgba=(h,a)=>{const [r,g,b]=hex2rgb(h);return `rgba(${r},${g},${b},${a})`};
+let UID=0;
+
+/* ===== 실사풍 눈 렌더 (Canvas) ===== */
+const UP=[[205,292],[282,176],[527,148],[630,258]];
+const LO=[[630,258],[550,344],[300,354],[205,292]];
+const CR=[[210,258],[285,134],[548,104],[652,226]];
+function bez(P,t){const m=1-t;return [m*m*m*P[0][0]+3*m*m*t*P[1][0]+3*m*t*t*P[2][0]+t*t*t*P[3][0],m*m*m*P[0][1]+3*m*m*t*P[1][1]+3*m*t*t*P[2][1]+t*t*t*P[3][1]]}
+function bezT(P,t){const m=1-t;const dx=3*m*m*(P[1][0]-P[0][0])+6*m*t*(P[2][0]-P[1][0])+3*t*t*(P[3][0]-P[2][0]),dy=3*m*m*(P[1][1]-P[0][1])+6*m*t*(P[2][1]-P[1][1])+3*t*t*(P[3][1]-P[2][1]);const L=Math.hypot(dx,dy)||1;return [dx/L,dy/L]}
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function blob(x,cx,cy,rx,ry,col,a,rot){x.save();x.translate(cx,cy);x.rotate(rot||0);x.scale(rx/ry,1);const g=x.createRadialGradient(0,0,0,0,0,ry);g.addColorStop(0,rgba(col,a));g.addColorStop(.55,rgba(col,a*.55));g.addColorStop(1,rgba(col,0));x.fillStyle=g;x.beginPath();x.arc(0,0,ry,0,7);x.fill();x.restore()}
+function eyePath(x){x.beginPath();x.moveTo(UP[0][0],UP[0][1]);x.bezierCurveTo(UP[1][0],UP[1][1],UP[2][0],UP[2][1],UP[3][0],UP[3][1]);x.bezierCurveTo(LO[1][0],LO[1][1],LO[2][0],LO[2][1],LO[3][0],LO[3][1]);x.closePath()}
+function vstroke(x,P,t0,t1,wf,col,N=48){x.strokeStyle=col;x.lineCap="round";for(let k=0;k<N;k++){const a=t0+(t1-t0)*k/N,b=t0+(t1-t0)*(k+1)/N,p=bez(P,a),q=bez(P,b);x.lineWidth=wf((a+b)/2);x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke()}}
+function hair(x,bx,by,nx,ny,tx,ty,len,curl,w,col){const c1x=bx+nx*len*.6+tx*len*curl*.25,c1y=by+ny*len*.6+ty*len*curl*.25,ex=bx+nx*len*.8+tx*len*curl,ey=by+ny*len*.8+ty*len*curl-len*.22*curl;x.strokeStyle=col;x.lineCap="round";const N=7;let px=bx,py=by;for(let k=1;k<=N;k++){const s=k/N,m=1-s,qx=m*m*bx+2*m*s*c1x+s*s*ex,qy=m*m*by+2*m*s*c1y+s*s*ey;x.lineWidth=Math.max(.35,w*(1-(s-.5/N)*.9));x.beginPath();x.moveTo(px,py);x.lineTo(qx,qy);x.stroke();px=qx;py=qy}}
+function drawEye(cv,L,bare){
+  const W=800,H=500;cv.width=W;cv.height=H;const x=cv.getContext("2d");const r=rng(11);const M=(L&&L.mk)||{};
+  const skin="#eec4aa";x.fillStyle=skin;x.fillRect(0,0,W,H);
+  let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"rgba(255,236,226,.35)");g.addColorStop(.45,"rgba(255,236,226,0)");g.addColorStop(1,"rgba(170,100,80,.18)");x.fillStyle=g;x.fillRect(0,0,W,H);
+  g=x.createRadialGradient(430,260,120,430,260,560);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(120,60,45,.35)");x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.globalCompositeOperation="multiply";
+  blob(x,420,262,300,120,"#c98a72",.35,-.05);           // 눈두덩 음영
+  blob(x,250,250,90,80,"#b77a68",.35,0);                 // 눈 앞머리 쪽 깊이
+  blob(x,430,385,250,40,"#c08470",.22,-.03);             // 눈 밑 음영
+  x.globalCompositeOperation="source-over";
+  blob(x,470,120,260,46,"#fff2ea",.45,-.12);            // 브로우뼈 하이라이트
+  blob(x,430,425,220,46,"#fff0e6",.35,-.05);            // 광대 위 하이라이트
+  if(!bare&&M.blush){x.globalCompositeOperation="multiply";blob(x,600,470,230,80,M.blush,.55,-.25);x.globalCompositeOperation="source-over"}
+  // 눈썹
+  const BR=[[160,150],[400,40],[660,108]];const bq=t=>{const m=1-t;return [m*m*BR[0][0]+2*m*t*BR[1][0]+t*t*BR[2][0],m*m*BR[0][1]+2*m*t*BR[1][1]+t*t*BR[2][1]]};
+  for(let k=0;k<40;k++){const t=k/39,p=bq(t);blob(x,p[0],p[1]+4,40,16*(1-t*.6),"#7a5440",.12,-.25+t*.5)}
+  for(let k=0;k<420;k++){const t=Math.pow(r(),.85),p=bq(t),q=bq(Math.min(1,t+.01)),tx=(q[0]-p[0]),ty=(q[1]-p[1]),tl=Math.hypot(tx,ty)||1,ux=tx/tl,uy=ty/tl,th=30*(1-t*.75),off=(r()-.5)*th,bx=p[0]+uy*off*-1,by=p[1]+ux*off;const up=t<.18?.9:.3,dx=ux+0*up,dy=uy-up,dl=Math.hypot(dx,dy);x.globalAlpha=.35+r()*.45;x.strokeStyle=r()<.5?"#3e2a20":"#5c3f2f";x.lineWidth=1+r()*.9;x.beginPath();x.moveTo(bx,by);const len=12+r()*12;x.quadraticCurveTo(bx+dx/dl*len*.5,by+dy/dl*len*.5-2,bx+dx/dl*len,by+dy/dl*len+r()*3);x.stroke()}
+  x.globalAlpha=1;
+  // 섀도
+  if(!bare&&M.sh){x.globalCompositeOperation="multiply";
+    for(let k=0;k<=40;k++){const t=k/40,p=bez(UP,t),q=bez(CR,t),mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2-4,d=Math.hypot(p[0]-q[0],p[1]-q[1]);const c=t<.5?M.sh[0]:M.sh[1];blob(x,mx,my,58,d*.62+18,c,.24,0)}
+    for(let k=0;k<=16;k++){const t=.62+k/16*.38,p=bez(UP,t),q=bez(CR,t);blob(x,p[0]*.65+q[0]*.35+12,p[1]*.65+q[1]*.35,46,38,M.outer,.2,-.4)}
+    for(let k=0;k<=14;k++){const t=k/14*.55,p=bez(LO,t);blob(x,p[0],p[1]+12,34,16,M.sh[1],.16,0)}
+    x.globalCompositeOperation="source-over"}
+  // 쌍꺼풀 라인 & 눈두덩 결
+  vstroke(x,CR,.05,.95,t=>6*Math.sin(Math.PI*t)+1,"rgba(120,62,48,.07)");
+  vstroke(x,CR,.12,.9,t=>2.2*Math.sin(Math.PI*t)+.5,"rgba(110,55,42,.22)");
+  // 애교살 볼륨
+  for(let k=0;k<=20;k++){const t=.1+k/20*.75,p=bez(LO,t);blob(x,p[0],p[1]+22,40,14,"#ffeee6",.22,0)}
+  vstroke(x,LO,.12,.85,t=>2*Math.sin(Math.PI*t),"rgba(150,85,70,.14)");
+  for(let k=0;k<3;k++){x.strokeStyle="rgba(150,90,70,.08)";x.lineWidth=1.2;x.beginPath();x.moveTo(330+k*40,392+k*6);x.quadraticCurveTo(420,410+k*6,520-k*20,388+k*4);x.stroke()}
+  // 안구
+  x.save();eyePath(x);x.clip();
+  g=x.createRadialGradient(410,262,40,410,262,260);g.addColorStop(0,"#fbf8f5");g.addColorStop(.55,"#efe5df");g.addColorStop(1,"#c8a197");x.fillStyle=g;x.fillRect(150,120,520,260);
+  blob(x,222,292,36,22,"#d97f7e",.9,0);blob(x,222,292,18,12,"#e9a3a0",.9,0);
+  x.strokeStyle="rgba(200,80,80,.14)";x.lineWidth=.9;for(let k=0;k<8;k++){const sx=k<4?235:600,sy=270+r()*40;x.beginPath();x.moveTo(sx,sy);x.quadraticCurveTo(sx+(k<4?40:-40),sy+(r()-.5)*30,sx+(k<4?80:-70)*r(),sy+(r()-.5)*40);x.stroke()}
+  const ix=414,iy=256,ir=86,ic="#5a3520";
+  g=x.createRadialGradient(ix,iy,6,ix,iy,ir);g.addColorStop(0,"#2a170d");g.addColorStop(.38,mix(ic,.18));g.addColorStop(.7,ic);g.addColorStop(.92,mix(ic,-.45));g.addColorStop(1,"#1a0e08");x.fillStyle=g;x.beginPath();x.arc(ix,iy,ir,0,7);x.fill();
+  for(let k=0;k<420;k++){const a=r()*Math.PI*2,r0=ir*(.33+r()*.1),r1=ir*(.7+r()*.28),lt=r()<.55;x.strokeStyle=lt?`rgba(${190+r()*40|0},${130+r()*40|0},${80+r()*30|0},${.1+r()*.16})`:`rgba(30,15,8,${.12+r()*.18})`;x.lineWidth=.7+r()*1.1;x.beginPath();x.moveTo(ix+Math.cos(a)*r0,iy+Math.sin(a)*r0);const a2=a+(r()-.5)*.12;x.quadraticCurveTo(ix+Math.cos(a2)*(r0+r1)/2,iy+Math.sin(a2)*(r0+r1)/2,ix+Math.cos(a)*r1,iy+Math.sin(a)*r1);x.stroke()}
+  x.strokeStyle="rgba(214,160,100,.28)";x.lineWidth=2.5;x.beginPath();for(let k=0;k<=60;k++){const a=k/60*Math.PI*2,rr=ir*.42+Math.sin(a*9)*3;k?x.lineTo(ix+Math.cos(a)*rr,iy+Math.sin(a)*rr):x.moveTo(ix+Math.cos(a)*rr,iy+Math.sin(a)*rr)}x.stroke();
+  g=x.createRadialGradient(ix,iy+40,10,ix,iy+30,ir);g.addColorStop(0,"rgba(230,170,110,.35)");g.addColorStop(1,"rgba(230,170,110,0)");x.fillStyle=g;x.beginPath();x.arc(ix,iy,ir,0,7);x.fill();
+  x.strokeStyle="rgba(15,8,5,.55)";x.lineWidth=7;x.beginPath();x.arc(ix,iy,ir-3,0,7);x.stroke();
+  g=x.createRadialGradient(ix,iy,0,ix,iy,34);g.addColorStop(0,"#020101");g.addColorStop(.82,"#060302");g.addColorStop(1,"rgba(6,3,2,0)");x.fillStyle=g;x.beginPath();x.arc(ix,iy,34,0,7);x.fill();
+  g=x.createLinearGradient(0,150,0,265);g.addColorStop(0,"rgba(50,22,16,.75)");g.addColorStop(.6,"rgba(50,22,16,.18)");g.addColorStop(1,"rgba(50,22,16,0)");x.fillStyle=g;x.fillRect(150,120,520,160);
+  g=x.createLinearGradient(0,355,0,315);g.addColorStop(0,"rgba(80,40,30,.3)");g.addColorStop(1,"rgba(80,40,30,0)");x.fillStyle=g;x.fillRect(150,300,520,60);
+  // 캐치라이트
+  x.save();x.translate(386,222);x.rotate(-.35);g=x.createRadialGradient(0,0,0,0,0,26);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.6,"rgba(255,255,255,.95)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.scale(1.3,1);x.beginPath();x.arc(0,0,26,0,7);x.fill();x.restore();
+  blob(x,452,292,10,10,"#ffffff",.85,0);
+  x.fillStyle="rgba(255,255,255,.08)";x.beginPath();x.ellipse(470,250,90,30,-.4,0,7);x.fill();
+  x.restore();
+  // 눈꺼풀 테두리
+  vstroke(x,UP,0,1,t=>3+3*Math.sin(Math.PI*t),"rgba(40,22,18,.85)");
+  vstroke(x,UP,.05,.98,t=>7*Math.sin(Math.PI*t),"rgba(110,55,45,.12)");
+  vstroke(x,LO,.03,.97,t=>3.2*Math.sin(Math.PI*t)+.5,"rgba(214,128,120,.75)");
+  vstroke(x,LO,.08,.9,t=>1.2,"rgba(255,255,255,.35)");
+  // 라이너
+  if(!bare&&M.liner){
+    if(M.wing){vstroke(x,UP,.18,1,t=>2+t*10,M.liner);const a=bez(UP,.8),b=bez(UP,1);x.fillStyle=M.liner;x.beginPath();x.moveTo(a[0],a[1]-6);x.quadraticCurveTo(b[0]+10,b[1]-24,M.wing[0],M.wing[1]);x.quadraticCurveTo(b[0]+4,b[1]-4,b[0]-6,b[1]+2);x.closePath();x.fill()}
+    else vstroke(x,UP,.12,.98,t=>2+3*t,rgba(M.liner,.85));
+  }
+  // 윗속눈썹
+  const mc=bare?"#2b1c16":(M.mascara||"#1b1210");
+  for(let k=0;k<78;k++){const t=.03+.96*k/77+(r()-.5)*.006,p=bez(UP,t),[tx,ty]=bezT(UP,t);let nx=ty,ny=-tx;const len=(bare?22:30)+(bare?24:44)*Math.pow(t,1.4)+r()*8,curl=.35+t*.55;hair(x,p[0],p[1]+2,nx,ny,tx,ty,len,curl,(bare?2:2.8)+r()*.8,mc)}
+  if(!bare)for(let k=0;k<30;k++){const t=.45+.53*r(),p=bez(UP,t),[tx,ty]=bezT(UP,t);hair(x,p[0],p[1]+2,ty,-tx,tx,ty,40+44*t+r()*10,.5+t*.5,2.4,mc)}
+  // 아랫속눈썹
+  for(let k=0;k<26;k++){const t=.04+.7*k/25,p=bez(LO,t),[tx,ty]=bezT(LO,t);hair(x,p[0],p[1]+1,ty,-tx,-tx,-ty,8+16*(1-t)+r()*4,.25,1.2,bare?"rgba(50,32,24,.6)":"rgba(30,20,16,.75)")}
+  if(!bare&&M.under)[.08,.2,.32,.46].forEach(t=>{const p=bez(LO,t),[tx,ty]=bezT(LO,t);hair(x,p[0],p[1]+2,ty,-tx,-tx,-ty,26+ (1-t)*10,.15,2.6,rgba(M.liner,.8))});
+  // 글리터 & 물광
+  if(!bare&&M.tear){x.globalCompositeOperation="screen";for(let k=0;k<=18;k++){const t=.15+k/18*.65,p=bez(LO,t);blob(x,p[0],p[1]+18,34,10,"#ffffff",.28,0)}x.globalCompositeOperation="source-over"}
+  if(!bare&&M.glitter){for(let k=0;k<260;k++){const t=.15+r()*.75,p=bez(UP,t),q=bez(CR,t),s=.25+r()*.6,gx=p[0]+(q[0]-p[0])*s+(r()-.5)*20,gy=p[1]+(q[1]-p[1])*s;const col=M.glitter[k%M.glitter.length],rr=.6+r()*1.8;x.fillStyle=rgba(col,.75+r()*.25);x.beginPath();x.arc(gx,gy,rr,0,7);x.fill();if(k%22===0){blob(x,gx,gy,10,10,"#ffffff",.8,0);x.strokeStyle="rgba(255,255,255,.95)";x.lineWidth=1.2;x.beginPath();x.moveTo(gx-11,gy);x.lineTo(gx+11,gy);x.moveTo(gx,gy-11);x.lineTo(gx,gy+11);x.stroke()}}
+    for(let k=0;k<60;k++){const t=.55+r()*.35,p=bez(LO,t);x.fillStyle=rgba(M.glitter[k%M.glitter.length],.9);x.beginPath();x.arc(p[0]+(r()-.5)*10,p[1]+12+r()*14,.6+r()*1.4,0,7);x.fill()}}
+  if(!bare&&M.sticker){const st=(cx,cy,rr,rot)=>{x.save();x.translate(cx,cy);x.rotate(rot);x.shadowColor="rgba(80,40,40,.25)";x.shadowBlur=6;x.shadowOffsetY=2;const gg=x.createLinearGradient(-rr,-rr,rr,rr);gg.addColorStop(0,"#ffe5f4");gg.addColorStop(.35,"#d4efff");gg.addColorStop(.7,"#fff3b8");gg.addColorStop(1,"#e4d8ff");x.fillStyle=gg;x.beginPath();for(let k=0;k<10;k++){const a=Math.PI/5*k-Math.PI/2,q=k%2?rr*.45:rr;k?x.lineTo(Math.cos(a)*q,Math.sin(a)*q):x.moveTo(Math.cos(a)*q,Math.sin(a)*q)}x.closePath();x.fill();x.shadowColor="transparent";x.strokeStyle="rgba(255,255,255,.9)";x.lineWidth=1.5;x.stroke();x.restore()};st(560,400,18,.2);st(600,372,10,-.3);st(520,420,8,.4)}
+  // 피부 결
+  const im=x.getImageData(0,0,W,H),d=im.data;for(let k=0;k<d.length;k+=4){const n=(r()-.5)*9;d[k]+=n;d[k+1]+=n;d[k+2]+=n}x.putImageData(im,0,0);
+}
+/* ===== 모델 사진 가상 메이크업 (자연스러운 발색) ===== */
+const MODEL={src:"hero_model.jpg",crop:[5,225,480,300],
+  eyes:[{inner:[140,307],top:[100,284],outer:[64,294],low:[102,316],side:-1,sc:.72},
+        {inner:[222,334],top:[265,317],outer:[317,325],low:[275,350],side:1,sc:.74}],
+  cheeks:[[70,372,38,22,-.2],[262,400,40,24,-.2]],lips:[153,501,50,23,.18]};
+let _img=null,_imgP=null;
+function loadModel(){if(_imgP)return _imgP;_imgP=new Promise(res=>{const im=new Image();im.onload=()=>{_img=im;res(im)};im.onerror=()=>res(null);im.src=MODEL.src});return _imgP}
+function lashPt(E,t){const c=[2*E.top[0]-(E.inner[0]+E.outer[0])/2,2*E.top[1]-(E.inner[1]+E.outer[1])/2],m=1-t;return [m*m*E.inner[0]+2*m*t*c[0]+t*t*E.outer[0],m*m*E.inner[1]+2*m*t*c[1]+t*t*E.outer[1]]}
+function lashTan(E,t){const a=lashPt(E,Math.max(0,t-.02)),b=lashPt(E,Math.min(1,t+.02)),l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return [(b[0]-a[0])/l,(b[1]-a[1])/l]}
+function upN(E,t){const [tx,ty]=lashTan(E,t);let nx=ty,ny=-tx;if(ny>0){nx=-nx;ny=-ny}return [nx,ny]}
+const LOOKFX={bo:{lid:.55,depth:.18,liner:.7,wing:7,shimmer:18,twinkle:2,blush:.4,lip:.42},pr:{lid:.5,depth:.1,liner:.5,wing:5,shimmer:16,twinkle:2,blush:.42,lip:.4},bm:{lid:.5,depth:.1,liner:.55,wing:6,shimmer:18,twinkle:2,blush:.3,lip:.36},rq:{lid:.45,depth:.18,liner:.75,wing:8,shimmer:0,twinkle:0,blush:.38,lip:.48},school:{lid:.35,depth:.08,liner:.3,wing:0,shimmer:0,twinkle:0,blush:.4,lip:.25}};
+function drawTryOn(cv,L,bare,img){
+  const [cx,cy,cw,ch]=MODEL.crop,S=2;cv.width=cw*S;cv.height=ch*S;const x=cv.getContext("2d");
+  x.drawImage(img,cx,cy,cw,ch,0,0,cw*S,ch*S);
+  if(bare||!L)return;
+  const M=L.mk,F=LOOKFX[L.id]||LOOKFX.school,r=rng(5);x.setTransform(S,0,0,S,-cx*S,-cy*S);
+  const lip=(L.kit.find(k=>k.t==="tint"||k.t==="balm"||k.t==="gloss")||{}).c;
+  MODEL.eyes.forEach(E=>{
+    // 눈두덩: 색은 soft-light로 얇게, 깊이는 multiply로 살짝
+    const sc=E.sc;for(let k=0;k<=30;k++){const t=k/30,p=lashPt(E,t),[nx,ny]=upN(E,t),lift=(8+8*Math.sin(Math.PI*t))*sc,col=mix(t<.55?M.sh[0]:M.sh[1],.25),edge=Math.sin(Math.PI*Math.min(1,t*1.15));
+      x.globalCompositeOperation="soft-light";blob(x,p[0]+nx*lift,p[1]+ny*lift,15*sc,13*sc,col,F.lid*.42*edge,0);
+      x.globalCompositeOperation="multiply";blob(x,p[0]+nx*lift*.8,p[1]+ny*lift*.8,13*sc,10*sc,col,F.lid*.13*edge,0)}
+    x.globalCompositeOperation="multiply";
+    for(let k=0;k<=8;k++){const t=.65+k/8*.35,p=lashPt(E,t),[nx,ny]=upN(E,t);blob(x,p[0]+nx*5*E.sc,p[1]+ny*5*E.sc,9*E.sc,7*E.sc,M.outer,F.depth*.8,0)}
+    // 언더: 눈꼬리 쪽 1/3만
+    const lo=E.low,ou=E.outer;for(let k=0;k<=5;k++){const s=.45+k/5*.5,px=lo[0]+(ou[0]-lo[0])*s,py=lo[1]+(ou[1]-lo[1])*s+2;blob(x,px,py,6,3.5,M.sh[1],F.depth*.9,0)}
+    x.globalCompositeOperation="source-over";
+    // 라이너: 속눈썹 라인을 따라 가늘게
+    x.strokeStyle=rgba(M.liner,F.liner*.85);x.lineCap="round";
+    for(let k=0;k<20;k++){const t0=.3+k/20*.7,t1=.3+(k+1)/20*.7,a=lashPt(E,t0),b=lashPt(E,t1);x.lineWidth=(.45+1.1*t0)*E.sc;x.beginPath();x.moveTo(a[0],a[1]-.4);x.lineTo(b[0],b[1]-.4);x.stroke()}
+    if(F.wing){const o=E.outer,[tx,ty]=lashTan(E,1),[nx,ny]=upN(E,1);const wl=F.wing*E.sc,wx=o[0]+tx*wl+nx*wl*.4,wy=o[1]+ty*wl+ny*wl*.4;x.fillStyle=rgba(M.liner,F.liner*.95);x.beginPath();const b=lashPt(E,.9);x.moveTo(b[0],b[1]-1);x.quadraticCurveTo(o[0]+tx*2,o[1]+ty*2-1,wx,wy);x.lineTo(o[0],o[1]+.6);x.closePath();x.fill()}
+    // 애교살 물광
+    if(M.tear){x.globalCompositeOperation="screen";for(let k=0;k<=8;k++){const s=k/8,px=E.inner[0]+(E.outer[0]-E.inner[0])*s,py=E.low[1]+5+Math.sin(Math.PI*s)*2;blob(x,px,py,7,3,"#ffffff",.14,0)}x.globalCompositeOperation="source-over"}
+    // 미세 펄
+    if(F.shimmer){for(let k=0;k<F.shimmer;k++){const t=.25+r()*.55,p=lashPt(E,t),[nx,ny]=upN(E,t),d=4+r()*9;x.fillStyle=rgba((M.glitter||["#ffffff"])[k%(M.glitter||[1]).length],.45+r()*.35);x.beginPath();x.arc(p[0]+nx*d+(r()-.5)*3,p[1]+ny*d,.25+r()*.45,0,7);x.fill()}
+      for(let k=0;k<F.twinkle;k++){const t=.35+r()*.35,p=lashPt(E,t),[nx,ny]=upN(E,t),d=6+r()*5;blob(x,p[0]+nx*d,p[1]+ny*d,2.4,2.4,"#ffffff",.75,0)}}
+  });
+  // 홍조
+  if(M.blush)MODEL.cheeks.forEach((c,j)=>{const e=F.diag&&j===0?[c[0]-10,c[1]-8,c[2]*1.1,c[3]*.7,-.45]:c;x.globalCompositeOperation="soft-light";blob(x,e[0],e[1],e[2],e[3],M.blush,F.blush,e[4]);x.globalCompositeOperation="multiply";blob(x,e[0],e[1],e[2]*.85,e[3]*.85,M.blush,F.blush*.22,e[4])});
+  // 립
+  if(lip){const l=MODEL.lips;x.globalCompositeOperation="color";blob(x,l[0],l[1],l[2],l[3],lip[0],F.lip,l[4]);x.globalCompositeOperation="multiply";blob(x,l[0],l[1],l[2]*.75,l[3]*.7,lip[0],F.lip*.3,l[4])}
+  x.globalCompositeOperation="source-over";
+  // 스티커: 눈꼬리 아래 작게 하나
+  if(F.sticker){const e=MODEL.eyes[0],sx=e.outer[0]+2,sy=e.low[1]+14,rr=4.2;x.save();x.translate(sx,sy);x.rotate(.2);x.shadowColor="rgba(80,40,40,.25)";x.shadowBlur=2;x.shadowOffsetY=.6;const gg=x.createLinearGradient(-rr,-rr,rr,rr);gg.addColorStop(0,"#fff0f8");gg.addColorStop(.5,"#dff2ff");gg.addColorStop(1,"#fff4c4");x.fillStyle=gg;x.beginPath();for(let k=0;k<10;k++){const a=Math.PI/5*k-Math.PI/2,q=k%2?rr*.45:rr;k?x.lineTo(Math.cos(a)*q,Math.sin(a)*q):x.moveTo(Math.cos(a)*q,Math.sin(a)*q)}x.closePath();x.fill();x.restore()}
+  x.setTransform(1,0,0,1,0,0);
+}
+function paintEyes(){loadModel().then(img=>{document.querySelectorAll("canvas.eyecv:not([data-done])").forEach((cv,j)=>{cv.dataset.done="1";setTimeout(()=>{const L=LOOKS.find(l=>l.id===cv.dataset.look);if(img)drawTryOn(cv,L,cv.dataset.bare==="1",img);else drawEye(cv,L,cv.dataset.bare==="1")},30*j)})})}
+const SIM=[
+  ["유입·전환",null],
+  ["visitors","월 방문자 수 (명)",20000],
+  ["cr","구매 전환율 (%)",2.0],
+  ["aov","평균 주문 금액 (원)",42000],
+  ["repeat","재구매 주문 비율 (%)",25],
+  ["결제 채널",null],
+  ["ssShare","스마트스토어 주문 비중 (%)",60],
+  ["ssFee","스마트스토어 수수료 (%, 예시)",5.5],
+  ["bankDisc","계좌이체 할인 (%)",2],
+  ["구독·클래스",null],
+  ["subs","월간 박스 구독자 (명)",150],
+  ["subPrice","평균 구독료 (원)",29900],
+  ["vod","VOD 판매 (건)",40],
+  ["coach","1:1 코칭 (건)",15],
+  ["oneday","원데이 수강생 (명)",16],
+  ["비용",null],
+  ["cogs","상품 원가율 (%)",35],
+  ["shipCost","건당 배송·포장비 (원)",3500],
+  ["creatorShare","크리에이터 코드 매출 비중 (%)",15],
+  ["ads","광고비 (원)",3000000],
+  ["fixed","고정비: 인건비·임대·툴 (원)",2500000]
+];
+let simV=load("ah_sim",null)||Object.fromEntries(SIM.filter(x=>x[1]).map(x=>[x[0],x[2]]));
+function renderSim(){
+  $("#sim").innerHTML=`<h3>가정값 입력</h3>`+SIM.map(x=>x[1]===null?`<div class="grp">${x[0]}</div>`:`<div class="row"><label for="s_${x[0]}">${x[1]}</label><input id="s_${x[0]}" class="num" type="number" step="any" value="${simV[x[0]]}"></div>`).join("")+`<button class="btn sm" id="simReset">기본값으로</button>`;
+  SIM.filter(x=>x[1]).forEach(x=>$("#s_"+x[0]).oninput=e=>{simV[x[0]]=parseFloat(e.target.value)||0;save("ah_sim",simV);simCalc()});
+  $("#simReset").onclick=()=>{simV=Object.fromEntries(SIM.filter(x=>x[1]).map(x=>[x[0],x[2]]));save("ah_sim",simV);renderSim()};
+  simCalc();
+}
+function simCalc(){
+  const v=simV;
+  const newOrders=v.visitors*v.cr/100;
+  const orders=newOrders/(1-Math.min(.9,v.repeat/100));
+  const goods=orders*v.aov;
+  const bankPart=goods*(1-v.ssShare/100);
+  const goodsNet=goods-bankPart*v.bankDisc/100;
+  const sub=v.subs*v.subPrice;
+  const cls=v.vod*29000+v.coach*59000+v.oneday*89000;
+  const rev=goodsNet+sub+cls;
+  const cCogs=(goodsNet+sub)*v.cogs/100+v.oneday*18000;
+  const cFee=goods*v.ssShare/100*v.ssFee/100;
+  const cShip=(orders+v.subs)*v.shipCost;
+  const cCreator=goodsNet*v.creatorShare/100*0.10;
+  const gross=rev-cCogs-cFee-cShip-cCreator;
+  const op=gross-v.ads-v.fixed;
+  const margin=rev?op/rev:0;
+  const contrib=orders?(gross-(sub+cls)*(1-v.cogs/100)+0)/orders:0;
+  const perOrder=v.aov*(1-v.cogs/100)-v.shipCost-v.aov*(v.ssShare/100)*(v.ssFee/100);
+  const fixedNeed=v.ads+v.fixed-(sub*(1-v.cogs/100)-v.subs*v.shipCost)-(cls-v.oneday*18000);
+  const bep=perOrder>0?Math.max(0,Math.ceil(fixedNeed/perOrder)):Infinity;
+  $("#kpis").innerHTML=`<div class="panel kpi"><span>월 매출</span><b class="num">${won(rev)}</b></div><div class="panel kpi ${op>=0?"good":"bad"}"><span>월 영업이익</span><b class="num">${won(op)}</b></div><div class="panel kpi ${op>=0?"good":"bad"}"><span>영업이익률</span><b class="num">${(margin*100).toFixed(1)}%</b></div><div class="panel kpi"><span>손익분기 상품 주문 수</span><b class="num">${isFinite(bep)?bep.toLocaleString("ko-KR")+"건":"-"}</b><span class="note">현재 ${Math.round(orders).toLocaleString("ko-KR")}건</span></div>`;
+  const streams=[["스마트스토어 판매",goods*v.ssShare/100,"#03c75a"],["계좌이체 판매",bankPart-bankPart*v.bankDisc/100,"#241a3d"],["월간 박스 구독",sub,"#ff4f93"],["VOD 클래스",v.vod*29000,"#b49bff"],["1:1 코칭",v.coach*59000,"#6fdcc2"],["원데이 클래스",v.oneday*89000,"#ffe17a"]];
+  const mx=Math.max(...streams.map(s=>s[1]),1);
+  $("#bars").innerHTML=streams.map(s=>`<div class="hbar"><span>${s[0]}</span><div class="tr"><i style="width:${s[1]/mx*100}%;background:${s[2]}"></i></div><span class="v num">${won(s[1])}</span></div>`).join("")+`<p class="note">매출 비중: 상품 ${(goodsNet/rev*100||0).toFixed(0)}% · 구독 ${(sub/rev*100||0).toFixed(0)}% · 클래스 ${(cls/rev*100||0).toFixed(0)}%</p>`;
+  $("#pl").innerHTML=[["매출 합계",rev],["상품·구독 원가",-cCogs],["스마트스토어 수수료",-cFee],["배송·포장비",-cShip],["크리에이터 커미션",-cCreator],["매출총이익",gross,1],["광고비",-v.ads],["고정비",-v.fixed],["영업이익",op,2]].map(r=>`<tr class="${r[2]===2?"t":""}"><td>${r[2]?"<b>"+r[0]+"</b>":r[0]}</td><td style="color:${r[1]<0?"var(--bad)":r[2]===2?(r[1]>=0?"var(--ok)":"var(--bad)"):"inherit"}">${won(r[1])}</td></tr>`).join("");
+}
+
+/* ===== 운영자: 주문 ===== */
+const STATUSES=["결제완료","입금대기","입금확인","배송준비","배송중","배송완료","스마트스토어 이동","취소"];
+const mLabel=m=>({bank:"계좌이체",naver:"스마트스토어",card:"카드결제"}[m]||m);
+const stClass=s=>({"결제완료":"paid","입금대기":"wait","입금확인":"paid","배송준비":"paid","배송중":"ship","배송완료":"ship","스마트스토어 이동":"ss","취소":"cancel"}[s]||"");
+function renderOrders(){
+  const t=$("#orders");if(!t)return;
+  const wait=orders.filter(o=>o.status==="입금대기");
+  $("#orderSummary").textContent=`전체 ${orders.length}건 · 입금대기 ${wait.length}건 (${won(wait.reduce((a,b)=>a+b.total,0))})`;
+  if(!orders.length){t.innerHTML=`<tr><td class="note" style="padding:20px">아직 주문이 없어요. 스토어에서 계좌이체로 테스트 주문을 넣어 보세요.</td></tr>`;return}
+  t.innerHTML=`<thead><tr><th>주문번호 / 일시</th><th>주문자</th><th>상품</th><th>금액</th><th>결제</th><th>상태</th></tr></thead><tbody>`+orders.map((o,i)=>{const d=new Date(o.at);const late=o.status==="입금대기"&&Date.now()>new Date(o.deadline).getTime();return `<tr><td><b class="num">${o.no}</b><br><span class="note num">${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}</span></td><td>${esc(o.name)}<br><span class="note">${esc(o.phone)}</span>${o.method==="bank"?`<br><span class="note">입금자 ${esc(o.dep)}</span>`:""}</td><td style="max-width:240px">${o.items.map(x=>esc(x.name)+" ×"+x.qty).join("<br>")}</td><td class="num"><b>${won(o.total)}</b></td><td>${mLabel(o.method)}${o.receipt&&o.receipt!=="none"?`<br><span class="note">현금영수증</span>`:""}</td><td><span class="st ${stClass(o.status)}">${o.status}</span>${late?`<br><span class="note" style="color:var(--bad)">기한 초과</span>`:""}<br><select data-os="${i}" aria-label="상태 변경" style="margin-top:4px">${STATUSES.map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}</select></td></tr>`}).join("")+`</tbody>`;
+  t.querySelectorAll("[data-os]").forEach(s=>s.onchange=()=>{orders[+s.dataset.os].status=s.value;save("ah_orders",orders);renderOrders();toast("주문 상태를 바꿨어요")});
+}
+function ordersCSV(){
+  const h=["주문번호","일시","결제","상태","주문자","연락처","입금자","주소","상품","금액"];
+  const rows=orders.map(o=>[o.no,o.at,mLabel(o.method),o.status,o.name,o.phone,o.dep,o.addr,o.items.map(x=>x.name+"("+x.opt+")x"+x.qty).join(" / "),o.total]);
+  return [h,...rows].map(r=>r.map(c=>`"${String(c??"").replace(/"/g,'""')}"`).join(",")).join("\n");
+}
+
+
+/* ================= Anime Heroine Makeup Lab ================= */
+const COLL=[
+ {id:"bo",name:"Black Orange",ko:"블랙 오렌지",av:"eye_mood_bo.jpg",color:"#ff7a30",desc:"검은 리본과 번트 오렌지 음영, 시크한 흑발 여주",
+  mk:{sh:["#e3a27c","#b86a40"],outer:"#7a3d22",liner:"#2a1510",wing:[1,1],mascara:"#140c0a",glitter:["#ffd9a8","#fff1d6"],blush:"#f08a5d",tear:true},kit:[{t:"tint",c:["#e0603a"]}]},
+ {id:"pr",name:"Pink Romance",ko:"핑크 로맨스",av:"eye_mood_pr.jpg",color:"#d8a2b0",desc:"더스티 로즈와 은은한 물광, 사랑스러운 히로인",
+  mk:{sh:["#e7b6c3","#c98c9f"],outer:"#8a5466",liner:"#3e2530",wing:[1,1],mascara:"#1a1014",glitter:["#f6e2ea","#ffffff"],blush:"#e7a2b3",tear:true},kit:[{t:"tint",c:["#cf7f95"]}]},
+ {id:"bm",name:"Blue Moon",ko:"블루 문",av:"eye_mood_bm.jpg",color:"#a9b0d6",desc:"안개 낀 라벤더 블루와 달빛 펄, 신비로운 마법소녀",
+  mk:{sh:["#c9cbe6","#9aa0cc"],outer:"#5e6396",liner:"#1f2033",wing:[1,1],mascara:"#10101a",glitter:["#e9edff","#ffffff"],blush:"#d6a9be",tear:true},kit:[{t:"tint",c:["#b98399"]}]},
+ {id:"rq",name:"Red Queen",ko:"레드 퀸",av:"eye_mood_rq.jpg",color:"#9c3f4e",desc:"차분한 와인과 로즈우드, 우아한 카리스마 여주",
+  mk:{sh:["#d49a9f","#9a4a58"],outer:"#5e2230",liner:"#2a0e14",wing:[1,1],mascara:"#120808",blush:"#c97582"},kit:[{t:"tint",c:["#9a3446"]}]}
+];
+const LOOKS=COLL;
+/* 모델 화보 자리: 같은 인물의 새 화보 파일을 넣으면 해당 영역이 자동으로 바뀌어요. 없으면 제품 화보로 대신 보여 줘요. */
+const SLOT={
+  hero:"hero_front.jpg",          // 메인 배너: 시크하게 정면을 보는 모습
+  tint:"tint_hold.jpg",                    // 틴트를 손에 들고 보여 주는 모습  (예: "tint_hold.jpg")
+  blush:"blush_apply.jpg",                    // 볼에 블러셔를 바르는 모습        (예: "blush_apply.jpg")
+  eye:"eye_closeup.jpg",                    // 아이 메이크업을 강조한 클로즈업  (예: "eye_closeup.jpg")
+  event:"event_wink.jpg",event2:"event_wink2.jpg",                    // 미소 짓거나 윙크하는 모습        (예: "event_wink.jpg")
+  detail:"detail_use.jpg"                 // 화장품을 직접 사용하는 모습      (예: "detail_use.jpg")
+};
+const FALL={tint:"lip_angel_bo.jpg",blush:"cheek_lovely_bo.jpg",eye:"eye_pal15_bo.jpg",event:"flat_bo.jpg",detail:null};
+const slot=(k,f)=>SLOT[k]||f||FALL[k];
+const CN=id=>COLL.find(c=>c.id===id);
+const ALLC=["bo","pr","bm","rq"];
+const CATS={eye:"아이 메이크업",lip:"립 메이크업",cheek:"페이스 메이크업",face:"베이스",set:"풀 메이크업 세트"};
+const P=[
+ {id:"m01",img:"eye_mood",cat:"eye",name:"무드 아이섀도 팔레트",sub:"매트 4 + 쉬머 4, 8색 음영 팔레트",price:32000,sale:25600,cols:ALLC,tag:"BEST",rank:1,reg:5,desc:"부드러운 매트와 촉촉한 쉬머를 반씩 담아 데일리부터 포인트까지 한 판으로 끝내요. 12g"},
+ {id:"m02",img:"lip_angel",cat:"lip",name:"엔젤 글로우 틴트",sub:"유리알 광이 오래 남는 젤리 틴트",price:18000,sale:15300,cols:ALLC,tag:"NEW",rank:2,reg:16,desc:"얇게 펴 발리는 워터 젤리 텍스처. 리본 캡을 돌려 열어요. 4g × 2"},
+ {id:"m03",img:"cheek_lovely",cat:"cheek",name:"러블리 블러셔",sub:"리본 각인 파우더 블러셔",price:25000,sale:20500,cols:ALLC,tag:"인기",rank:3,reg:8,desc:"볼 안쪽부터 번지는 생기 홍조. 거울이 달린 리본 케이스. 6g"},
+ {id:"m04",img:"face_cushion",cat:"face",name:"메이크업 쿠션",sub:"본품 + 리필, 촉촉한 세미매트",price:34000,sale:28100,cols:ALLC,tag:"추천",rank:4,reg:7,opts:["21호 아이보리","23호 베이지"],desc:"얇게 밀착되는 커버 쿠션. 리본 퍼프 동봉. 15g × 2"},
+ {id:"m05",img:"eye_pal15",cat:"eye",name:"시그니처 15색 팔레트",sub:"Black Orange 한정 패키지",price:42000,sale:35700,cols:["bo"],tag:"한정",rank:5,reg:14,desc:"매트·쉬머·글리터 15색. 블랙 오렌지 컬렉션에서만 만날 수 있는 시그니처. 18g"},
+ {id:"m09",img:"eye_single",cat:"eye",name:"주얼 싱글 섀도 3종",sub:"보석처럼 반짝이는 글리터 싱글",price:27000,sale:22900,cols:ALLC,tag:"NEW",rank:6,reg:15,desc:"샴페인·브론즈·펄 화이트 3종 세트. 눈두덩 중앙에 톡. 1.8g × 3"},
+ {id:"m06",img:"cheek_ribbon",cat:"cheek",name:"리본 각인 블러셔",sub:"오픈 미러 케이스, 실키 파우더",price:23000,sale:19500,cols:ALLC,rank:7,reg:9,desc:"리본 각인이 그대로 남는 고운 파우더. 얇게 여러 번 올려도 뭉치지 않아요. 5g"},
+ {id:"m07",img:"face_found",cat:"face",name:"리본 리퀴드 파운데이션",sub:"Black Orange 한정 리본 보틀",price:36000,sale:30600,cols:["bo"],tag:"한정",rank:8,reg:10,opts:["17호 라이트","21호 아이보리","23호 베이지"],desc:"속광은 살리고 피부결만 매끈하게. 30ml"},
+ {id:"m11",img:"eye_trio",cat:"eye",name:"미니 3구 섀도",sub:"파우치 속 데일리 팔레트",price:19000,sale:16100,cols:ALLC,rank:9,reg:12,desc:"베이스·음영·포인트 3색으로 1분 메이크업. 4.5g"},
+ {id:"m12",img:"lip_gloss",cat:"lip",name:"젤리 립 글로스",sub:"1+1 기획, 같은 컬러 2개",price:16000,sale:null,cols:ALLC,tag:"1+1",rank:10,reg:13,desc:"틴트 위에 덧바르면 젤리 광이 두 배. 5ml × 2"},
+ {id:"m10",img:"face_puff",cat:"face",name:"벨벳 퍼프 쿠션",sub:"블랙 리본 퍼프 에디션",price:32000,sale:null,cols:ALLC,rank:12,reg:6,desc:"벨벳 퍼프가 들어간 하이커버 쿠션. 15g"},
+ {id:"m13",img:"lip_duo",cat:"lip",name:"듀오 틴트 세트",sub:"[2EA] 코랄 + 브릭",price:26000,sale:20800,cols:ALLC,rank:13,reg:4,desc:"서로 다른 두 컬러를 레이어링해 그라데이션 립을. 4g × 2"},
+ {id:"m14",img:"lip_stick",cat:"lip",name:"새틴 립스틱",sub:"매끈하게 녹아드는 새틴 립",price:22000,sale:18700,cols:ALLC,rank:14,reg:3,desc:"한 번에 발리는 선명한 발색. 3.5g"},
+ {id:"m15",img:"eye_liner",cat:"eye",name:"슬림 펜슬 & 브러시 라이너",sub:"[2EA] 점막용 펜슬 + 꼬리용 브러시",price:17000,sale:14400,cols:["bo","pr","rq"],rank:15,reg:2,desc:"번짐 없는 워터프루프. 0.3g + 0.5g"},
+ {id:"m16",img:"cheek_jelly",cat:"cheek",name:"젤리 미러 블러셔",sub:"크림 젤리 텍스처",price:21000,sale:17800,cols:ALLC,tag:"NEW",rank:16,reg:18,desc:"손가락으로 톡톡, 맑게 번지는 젤리 블러셔. 4.5g"},
+];
+COLL.forEach((c,i)=>{const items=["m01","m02","m03","m04"].map(id=>P.find(p=>p.id===id));const list=items.reduce((a,p)=>a+p.price,0);
+  P.push({id:"s0"+(i+1),cat:"set",set:items.map(p=>p.id),name:c.name+" 풀 메이크업 세트",sub:"팔레트 · 틴트 · 블러셔 · 쿠션 4종",price:list,sale:Math.round(list*0.7/100)*100,cols:[c.id],tag:"세트",rank:19+i,reg:20+i,desc:c.desc+". 컬렉션 대표 4종을 한 상자에 담았어요. 리본 박스 포장."})});
+P.forEach(p=>{p.opts=p.opts||["기본"];p.sale=p.sale||null});
+const HOTKW=["틴트","블랙 오렌지","블러셔","쿠션","팔레트","핑크 로맨스","립 글로스"];
+const img=(p,c)=>p.set?null:`${p.img}_${c||p.cols[0]}.jpg`;
+const unit=p=>p.sale||p.price;
+const offPct=p=>p.sale?Math.round((1-p.sale/p.price)*100):0;
+const fmt=n=>Math.round(n).toLocaleString("ko-KR");
+const COUPONS={HEROINE10:{label:"신규 회원 10%",calc:s=>r10(s*0.1)},BLACKORANGE:{label:"블랙 오렌지 기획전 5,000원",calc:s=>s>=40000?5000:0},CATCH10:{label:"미니게임 쿠폰 10%",calc:s=>r10(s*0.1)}};
+const CPINFO={HEROINE10:["10%","상품금액 10% 할인","신규 회원 전용 · 최소 금액 없음"],BLACKORANGE:["5,000원","4만원 이상 구매 시 5,000원 할인","블랙 오렌지 기획전"],CATCH10:["10%","상품금액 10% 할인","미니게임 보상 · 최소 금액 없음"]};
+const I={
+ heart:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>`,
+ heartF:`<svg width="22" height="22" viewBox="0 0 24 24" fill="#ff6b7d" stroke="#ff6b7d" stroke-width="1.7"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>`,
+ bag:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 4h2.5l2.2 11h10.6L20.5 7H7"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>`,
+ trash:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>`,
+ check:`<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`,
+ star4:`<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/></svg>`
+};
+function pimg(p,c,cls){if(p.set)return `<div class="setimg">${p.set.map(id=>`<img src="${img(P.find(x=>x.id===id),p.cols[0])}" alt="" loading="lazy">`).join("")}</div>`;return `<img src="${img(p,c)}" alt="${esc(p.name)}" loading="lazy"${cls?` class="${cls}"`:""}>`}
+function tagChips(p){const t=[];if(p.tag)t.push(`<span class="cp-t">${p.tag==="인기"?"HOT":p.tag==="추천"?"PICK":p.tag==="한정"?"LIMITED":p.tag==="세트"?"SET":p.tag}</span>`);t.push(`<span class="cp-t g">FREE DELIVERY</span>`);return t.join("")}
+function card(p,opt={}){const c=opt.col&&p.cols.includes(opt.col)?opt.col:p.cols[0],off=offPct(p),liked=wish.includes(p.id);
+  return `<div class="pc" data-go="${p.id}" data-col="${c}" tabindex="0" role="link" aria-label="${esc(p.name)}"><div class="im">${pimg(p,c,"pimg")}<button class="lk" data-like="${p.id}" aria-label="찜하기" aria-pressed="${liked}">${liked?I.heartF:I.heart}</button><button class="qa" data-add="${p.id}" aria-label="${esc(p.name)} 장바구니 담기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3 4h2.5l2.2 11h10.6L20.5 7H7"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg><span>담기</span></button>${opt.rank?`<span class="rk num ${opt.rank<=3?"top":""}">${opt.rank}</span>`:""}</div>
+  <div class="bd"><div class="cn">${p.set?"Full Makeup Set":CN(c).name}</div><div class="nm">${esc(p.name)}</div><div class="pr">${off?`<s class="num">${fmt(p.price)}원</s><em class="num">${off}%</em>`:""}<b class="num">${fmt(unit(p))}원</b></div>${!p.set&&p.cols.length>1?`<div class="swr">${p.cols.map(x=>`<button data-sw="${x}" class="${x===c?"on":""}" style="background:${CN(x).color}" aria-label="${CN(x).ko} 컬러 보기"></button>`).join("")}</div>`:""}<div class="chips">${tagChips(p)}</div></div></div>`}
+
+/* ===== 상태 ===== */
+let wish=load("ah_wish",[]),info=load("ah_info",{}),gift=null,lastOrder=null,payMethod="card",cardCo=null,cardInst="0";
+const sel=()=>cart.filter(x=>x.sel!==false);
+const V={};document.querySelectorAll(".view").forEach(v=>V[v.dataset.view]=v);
+
+/* ===== 장바구니 ===== */
+function addCart(id,col,opt,qty,silent){
+  const p=P.find(x=>x.id===id);if(!p)return;qty=qty||1;col=col&&p.cols.includes(col)?col:p.cols[0];opt=opt||p.opts[0];
+  const key=[id,col,opt].join("|");const ex=cart.find(x=>x.key===key);
+  const item=ex||{key,id,col,opt,name:p.name,price:unit(p),list:p.price,qty:0,sel:true};
+  item.qty=Math.min(20,item.qty+qty);item.sel=true;if(!ex)cart.push(item);
+  persist();if(!silent)showAdded(item);
+}
+function persist(){save("ah_cart",cart);save("ah_coupon",coupon);const n=cart.reduce((a,b)=>a+b.qty,0);["#cartBadge","#cartBadge2"].forEach(s=>{const b=$(s);b.textContent=n;b.hidden=!n})}
+function calc(method){
+  const L=sel(),sub=L.reduce((a,b)=>a+b.price*b.qty,0),listSum=L.reduce((a,b)=>a+b.list*b.qty,0);
+  const cDisc=coupon&&COUPONS[coupon]?Math.min(sub,COUPONS[coupon].calc(sub)):0;
+  const ship=0;const pDisc=method==="bank"?r10((sub-cDisc)*S.transferRate):0;
+  const total=Math.max(0,sub-cDisc-pDisc+ship);
+  return {sub,listSum,cDisc,pDisc,ship,total,points:Math.floor(total*0.01),saved:listSum-sub};
+}
+const optLabel=it=>{const p=P.find(x=>x.id===it.id);return [p&&!p.set?CN(it.col).name:"",it.opt==="기본"?"":it.opt].filter(Boolean).join(" · ")||"기본 구성"};
+function thumb(it){const p=P.find(x=>x.id===it.id);return p?pimg(p,it.col):""}
+
+/* ===== 모달·드로어 ===== */
+function openM(id){closeM();$("#"+id).classList.add("open");$("#scrim").classList.add("open")}
+function closeM(){document.querySelectorAll(".modal,.drawer").forEach(m=>m.classList.remove("open"));$("#scrim").classList.remove("open");$("#srchBar").classList.remove("open")}
+function showAdded(it){const t=$("#addToast");t.innerHTML=`<div class="th">${thumb(it)}</div><div class="tx"><b>장바구니에 담았어요 ♡</b><span>${esc(it.name)}</span></div><a href="#cart">장바구니 보기</a>`;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2800)}
+function showAddedModal(it){$("#addBody").innerHTML=`<b style="font-size:18px">장바구니에 담았어요 ♡</b><div style="display:flex;gap:14px;align-items:center;margin-top:16px"><div style="width:80px;height:80px;border-radius:12px;overflow:hidden;flex:none">${thumb(it)}</div><div><div style="font-size:15px">${esc(it.name)}</div><div style="font-size:12.5px;color:var(--muted)">${esc(optLabel(it))}</div><b class="num">${won(it.price)}</b></div></div>`;openM("addModal")}
+const catLinks=()=>Object.entries(CATS).map(([k,v])=>`<a href="#list-${k}">${v}</a>`).join("");
+const colLinks=()=>COLL.map(c=>`<a href="#col-${c.id}"><img src="${c.av}" alt="">${c.name}</a>`).join("");
+$("#ddCat").innerHTML=`<a href="#list-all">전체보기</a>`+catLinks();$("#ddCol").innerHTML=colLinks();
+$("#drawerBody").innerHTML=`<h4>SHOP</h4><a href="#home">홈</a><a href="#list-all">전체보기</a><a href="#list-best">베스트</a><a href="#list-new">신상</a><h4>CATEGORY</h4>${catLinks()}<h4>COLLECTION</h4>${colLinks()}<h4>SPECIAL</h4><a href="#about">브랜드 스토리</a><a href="#lookbook">룩북</a><a href="#special">기획전</a><a href="#event">이벤트</a><a href="#tryon">가상 메이크업</a><a href="#mood">여주 무드 진단</a><a href="#help">고객센터</a><a href="#my">마이페이지</a><a href="#" id="replayIntro2">✦ 브랜드 인트로 다시 보기</a>`;
+$("#menuBtn").onclick=$("#tabMenu").onclick=()=>{closeM();$("#drawer").classList.add("open");$("#scrim").classList.add("open")};
+$("#srchBtn").onclick=()=>{$("#srchBar").classList.toggle("open");setTimeout(()=>$("#gq").focus(),50)};
+$("#kws").innerHTML=`<span style="color:var(--muted)">인기 검색어</span>`+HOTKW.map((k,i)=>`<button data-kw="${k}"><b class="num">${i+1}</b> ${k}</button>`).join("");
+let listQ="";
+$("#srchForm").onsubmit=e=>{e.preventDefault();listQ=$("#gq").value.trim();if(!listQ)return;closeM();if(location.hash==="#list-search")route();else location.hash="#list-search"};
+
+/* ===== 슬라이더 ===== */
+function initHero(root){
+  const tr=root.querySelector(".track"),n=tr.children.length,dots=root.querySelectorAll("[data-dot]");let i=0,timer;
+  const go=k=>{i=(k+n)%n;tr.scrollTo({left:tr.clientWidth*i,behavior:"smooth"})};
+  tr.addEventListener("scroll",()=>{i=Math.round(tr.scrollLeft/tr.clientWidth);dots.forEach((d,j)=>d.classList.toggle("on",j===i))},{passive:true});
+  dots.forEach((d,j)=>d.onclick=()=>{go(j);run()});
+  const run=()=>{clearInterval(timer);if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;timer=setInterval(()=>{if(document.body.dataset.view==="home"&&!document.body.classList.contains("intro"))go(i+1)},6000)};run();
+}
+
+/* ===== 홈 ===== */
+let showCol="bo",homeLook="bo";
+const byRank=()=>[...P].sort((a,b)=>a.rank-b.rank);
+function renderHome(){
+  if(renderHome.done){paintEyes();return}renderHome.done=1;
+  const best=byRank().filter(p=>!p.set).slice(0,8),news=[...P].filter(p=>!p.set).sort((a,b)=>b.reg-a.reg).slice(0,4);
+  V.home.innerHTML=`
+  <section class="hero" id="heroS"><div class="track">
+    <div class="sl"><img class="bg right" src="${slot("hero")}" alt="블랙 오렌지 컬렉션 모델" style="object-position:72% 30%"><div class="shade"></div>
+      <span class="spark" style="left:7%;top:30%;font-size:26px">✦</span><span class="spark" style="left:40%;top:22%;font-size:18px;animation-delay:1s">✦</span><span class="spark" style="left:22%;top:62%;font-size:14px;animation-delay:2s">✦</span>
+      <div class="heart-badge"><svg viewBox="0 0 160 150" aria-hidden="true"><path d="M80 140 C10 95 0 55 22 30 C44 6 72 18 80 40 C88 18 116 6 138 30 C160 55 150 95 80 140Z" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2"/></svg><span style="position:relative">Anime<br>Heroine<br>Makeup Lab</span></div>
+      <div class="wrap"><div class="cp"><p class="hand">애니 여주인공이<br>선택한 바로 그 메이크업,<br><em>지금, 현실에서 만나보세요 ♥</em></p><a class="shop" href="#col-bo">SHOP NOW <span aria-hidden="true">→</span></a><button class="film-btn" id="replayIntro"><i>▶</i>BRAND FILM</button></div></div></div>
+    <div class="sl"><img class="bg" src="flat_bo.jpg" alt="블랙 오렌지 컬렉션 제품들" style="object-position:40% 50%"><div class="shade"></div>
+      <div class="wrap"><div class="cp"><span class="eyebrow">NEW COLLECTION</span><p style="font-family:var(--script);font-size:clamp(52px,7vw,96px);line-height:.95;margin-top:10px">Black Orange</p><p style="color:#e6d3d8;margin-top:14px;font-size:16px;line-height:1.8">깊은 블랙에 번트 오렌지 한 방울.<br>시크한 흑발 여주의 컬렉션 18종 공개</p><a class="shop" href="#col-bo">컬렉션 보기 <span aria-hidden="true">→</span></a></div></div></div>
+    <div class="sl"><img class="bg" src="brand_sign.jpg" alt="Anime Heroine Makeup Lab 사인" style="object-position:30% 40%;filter:brightness(.8)"><div class="shade"></div>
+      <div class="wrap"><div class="cp"><span class="eyebrow">4 HEROINE COLLECTIONS</span><p class="hand" style="margin-top:14px">당신은 어떤 여주인공인가요?</p><div class="colrow">${COLL.map(c=>`<a href="#col-${c.id}" aria-label="${c.name}"><img src="${c.av}" alt=""></a>`).join("")}</div><a class="shop" href="#mood">무드 진단하기 <span aria-hidden="true">→</span></a></div></div></div>
+  </div><div class="dots">${[1,2,3].map((n,j)=>`<button data-dot="${j}" class="${j?"":"on"}" aria-label="${n}번 슬라이드">${n}</button>`).join("")}</div></section>
+  <div class="wrap catbar"><div class="pill">
+    <a href="#list-all"><span class="allstar"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2l6 15 16 2-12 11 4 16-14-8-14 8 4-16L2 19l16-2z" fill="#231719"/></svg><span>ALL</span></span>전체보기</a>
+    <a href="#list-eye"><img class="ci" src="eye_pal15_bo.jpg" alt="">아이 메이크업<small>(섀도/아이라이너)</small></a>
+    <a href="#list-lip"><img class="ci" src="lip_angel_bo.jpg" alt="">립 메이크업<small>(틴트/립스틱)</small></a>
+    <a href="#list-cheek"><img class="ci" src="cheek_lovely_bo.jpg" alt="">페이스 메이크업<small>(블러셔)</small></a>
+    <a href="#list-face"><img class="ci" src="face_cushion_bo.jpg" alt="">베이스<small>(쿠션/파운데이션)</small></a>
+    <a href="#list-set"><img class="ci" src="eye_single_bo.jpg" alt="">풀 메이크업 세트<small>(컬렉션 30%)</small></a>
+  </div></div>
+  <div class="wrap main-lay">
+    <aside class="side"><h3>BEST<small>COLLECTION ♡</small></h3><div class="cols">${COLL.map(c=>`<a class="colc" href="#col-${c.id}"><img src="${c.av}" alt=""><span><b>${c.name.split(" ")[0]}<br>${c.name.split(" ")[1]}</b>Collection ›</span></a>`).join("")}</div></aside>
+    <div style="min-width:0">
+      <section class="sec" style="padding-top:0"><div class="sec-h"><h2>BEST SELLER <span class="star4">${I.star4}</span></h2><a href="#list-best">더보기 ›</a></div><div class="grid">${best.map(p=>card(p)).join("")}</div></section>
+      <section class="ed-wrap">${[
+        ["eye","EYE","눈매에 깊이를 더하는<br>번트 오렌지 음영","시그니처 15색 팔레트와 주얼 싱글 섀도로 매트부터 글리터까지. 눈꼬리만 진하게 빼면 시크한 여주 눈매가 완성돼요.",["m05","m09","m01"],"#list-eye"],
+        ["tint","LIP","유리알처럼 맑게<br>번지는 글로우 틴트","리본 캡을 돌려 한 번, 입술 안쪽에 톡. 젤리 광이 오래 남는 엔젤 글로우 틴트와 1+1 립 글로스.",["m02","m12","m14"],"#list-lip"],
+        ["blush","CHEEK","볼 안쪽부터<br>은은하게 피어나는 홍조","리본 각인 블러셔를 브러시에 가볍게 묻혀 광대 위로 둥글게. 얇게 여러 번 올려도 뭉치지 않아요.",["m03","m06","m16"],"#list-cheek"]
+      ].map(([k,lab,t,d,ids,href],i)=>`<article class="ed ${i%2?"rev":""}"><a class="ed-ph" href="${href}"><img src="${slot(k)}" alt="${lab} 화보" loading="lazy" style="object-position:${({tint:"58% 40%",blush:"48% 40%",eye:"50% 50%"})[k]||"50% 50%"}"><span class="ed-no">0${i+1}</span></a><div class="ed-tx"><span class="eyebrow">${lab} EDIT</span><h3>${t}</h3><p>${d}</p><div class="ed-items">${ids.map(id=>{const p=P.find(x=>x.id===id);return `<a href="#${id}"><img src="${img(p)}" alt=""><span>${esc(p.name)}</span><b class="num">${fmt(unit(p))}원</b></a>`}).join("")}</div><a class="btn ghost-d" href="${href}">${lab} 전체 보기 ›</a></div></article>`).join("")}</section>
+      <section class="sec"><div class="sec-h"><h2>COLLECTION <span class="ko" style="font-size:.7em;color:var(--muted)">컬렉션별 컬러</span></h2><a href="#col-${showCol}" id="colMore">컬렉션 전체 ›</a></div>
+        <div class="coltabs" id="colTabs"></div><div class="showcase" id="showcase"></div></section>
+      <section class="sec"><div class="sec-h"><h2>NEW ARRIVAL <span class="star4">${I.star4}</span></h2><a href="#list-new">더보기 ›</a></div><div class="grid">${news.map(p=>card(p)).join("")}</div></section>
+      <section class="sec"><div class="banners">
+        <a class="bnr" href="#special"><img src="flat_bo.jpg" alt=""><small>SPECIAL</small><b>Black Orange 기획전 최대 30%</b><span>풀 메이크업 세트 + 쿠폰 BLACKORANGE 5,000원</span></a>
+        <a class="bnr" href="#event"><img src="${slot("event")}" alt="" style="object-position:52% 35%"><small>EVENT</small><b>신규 회원 10% 쿠폰</b><span>가입 즉시 HEROINE10 발급</span></a></div></section>
+      <section class="sec"><div class="split">
+        <div><div class="cmp" id="hcmp"><canvas class="eyecv" id="hAfter" data-look="bo" aria-label="컬렉션 메이크업 적용"></canvas><canvas class="eyecv cmp-before" id="hBefore" data-look="bo" data-bare="1" aria-label="원본"></canvas><div class="cmp-line" id="hLine"></div><span class="cmp-lab l">BEFORE</span><span class="cmp-lab r">AFTER</span></div><input type="range" id="hRange" min="0" max="100" value="40" aria-label="원본과 비교" style="margin-top:12px"></div>
+        <div style="display:grid;gap:14px"><span class="eyebrow">VIRTUAL TRY-ON</span><h2 class="big-t">여주 무드, 내 얼굴에<br>먼저 입혀 보세요</h2><p style="color:var(--sub)">컬렉션을 고르면 섀도·라이너·홍조·립 컬러가 모델 사진 위에 그대로 입혀져요. 슬라이더로 원본과 나란히 비교해 보세요.</p><div class="coltabs" id="hChips" style="margin:0"></div><a class="btn dark" href="#tryon" style="justify-self:start">가상 메이크업 전체 보기 ›</a></div>
+      </div></section>
+      <section class="sec"><div class="moodsec"><div style="display:grid;gap:12px"><span class="eyebrow">HEROINE MOOD TEST</span><h2 class="big-t">나는 어떤<br>애니 여주인공일까?</h2><p style="color:#d9c8cd">4문항이면 끝! 어울리는 컬렉션과 세트를 추천해 드려요.</p><a class="btn or" href="#mood" style="justify-self:start">테스트 시작하기 ›</a></div><div class="avs">${COLL.map(c=>`<a href="#mood" data-pick="${c.id}"><img src="${c.av}" alt="">${c.name}</a>`).join("")}</div></div></section>
+      <section class="sec"><div class="sec-h"><h2>FULL MAKEUP SET <span class="ko" style="font-size:.7em;color:var(--muted)">컬렉션 세트 30%</span></h2><a href="#list-set">더보기 ›</a></div><div class="grid">${P.filter(p=>p.set).map(p=>card(p)).join("")}</div></section>
+      <section class="sec"><div class="perks"><div class="perk"><i>Free</i><b>전 상품 무료배송</b><span>일부 상품 제외</span></div><div class="perk"><i>10%</i><b>신규 회원 쿠폰</b><span>코드 HEROINE10</span></div><div class="perk"><i>N Pay</i><b>스마트스토어 결제</b><span>네이버페이 포인트 적립</span></div><div class="perk"><i>2%</i><b>계좌이체 추가 할인</b><span>무통장 입금 시 자동 적용</span></div></div></section>
+    </div>
+  </div>`;
+  initHero($("#heroS"));drawShowcase();drawHomeTry();initCompare("h");paintEyes();
+}
+function drawShowcase(){
+  $("#colTabs").innerHTML=COLL.map(c=>`<button class="chip ${c.id===showCol?"on":""}" data-sc="${c.id}"><i style="background:${c.color}"></i>${c.name}</button>`).join("");
+  $("#colTabs").querySelectorAll("[data-sc]").forEach(b=>b.onclick=()=>{showCol=b.dataset.sc;drawShowcase()});
+  const c=CN(showCol),items=P.filter(p=>!p.set&&p.cols.includes(showCol)).slice(0,4);$("#colMore").href="#col-"+showCol;
+  $("#showcase").innerHTML=`<div class="ph"><img src="flat_${showCol}.jpg" alt="${c.name} 컬렉션 제품"></div><div class="tx"><span class="eyebrow">${c.ko} 컬렉션</span><h3>${c.name}</h3><p>${c.desc}</p><div class="mini">${items.map(p=>`<a href="#${p.id}" data-col="${showCol}"><img src="${img(p,showCol)}" alt="">${esc(p.name)}</a>`).join("")}</div><a class="btn or" href="#col-${showCol}" style="justify-self:start">${c.name} 쇼핑하기 ›</a></div>`;
+}
+function drawHomeTry(){
+  ["hAfter","hBefore"].forEach(id=>{const cv=$("#"+id);cv.dataset.look=homeLook;delete cv.dataset.done});paintEyes();
+  $("#hChips").innerHTML=COLL.map(c=>`<button class="chip ${c.id===homeLook?"on":""}" data-hc="${c.id}"><i style="background:${c.color}"></i>${c.name}</button>`).join("");
+  $("#hChips").querySelectorAll("[data-hc]").forEach(b=>b.onclick=()=>{homeLook=b.dataset.hc;drawHomeTry()});
+}
+function initCompare(px){
+  const before=$("#"+px+"Before"),line=$("#"+px+"Line"),range=$("#"+px+"Range"),cmp=$("#"+px+"cmp");
+  const set=v=>{before.style.clipPath=`inset(0 ${100-v}% 0 0)`;line.style.left=v+"%"};range.oninput=e=>set(+e.target.value);set(40);
+  let drag=false;const mv=e=>{if(!drag)return;const rc=cmp.getBoundingClientRect();const v=Math.max(0,Math.min(100,(e.clientX-rc.left)/rc.width*100));range.value=v;set(v)};
+  cmp.addEventListener("pointerdown",e=>{drag=true;mv(e)});addEventListener("pointermove",mv);addEventListener("pointerup",()=>drag=false);
+}
+
+/* ===== 목록 ===== */
+const LT={all:["전체보기","Anime Heroine의 모든 아이템"],best:["Best Seller","지금 가장 많이 담긴 아이템"],new:["New Arrival","새로 들어온 아이템"],search:["Search",""],...Object.fromEntries(Object.entries(CATS).map(([k,v])=>[k,[v,""]]))};
+let lSort=null,lCol=null,lKind=null,lPrice=null;
+function renderList(kind,colId){
+  const key=kind+(colId||"");if(key!==lKind){lSort=null;lCol=colId||null;lPrice=null;lKind=key}
+  const isCol=!!colId,c=isCol?CN(colId):null;
+  const sort=lSort||(kind==="new"?"new":"pop");
+  let L=P.filter(p=>{
+    if(isCol&&!p.cols.includes(colId))return false;
+    if(CATS[kind]&&p.cat!==kind)return false;
+    if(kind==="new"&&p.reg<12)return false;
+    if(kind==="search"&&listQ&&!(p.name+" "+p.sub+" "+(CATS[p.cat]||"")+" "+p.cols.map(x=>CN(x).name+" "+CN(x).ko).join(" ")).toLowerCase().includes(listQ.toLowerCase()))return false;
+    if(!isCol&&lCol&&!p.cols.includes(lCol))return false;
+    if(lPrice==="u20"&&unit(p)>=20000)return false;if(lPrice==="2030"&&(unit(p)<20000||unit(p)>30000))return false;if(lPrice==="o30"&&unit(p)<=30000)return false;
+    return true});
+  const SORT={pop:(a,b)=>a.rank-b.rank,new:(a,b)=>b.reg-a.reg,low:(a,b)=>unit(a)-unit(b),high:(a,b)=>unit(b)-unit(a),off:(a,b)=>offPct(b)-offPct(a)};L.sort(SORT[sort]);
+  const showC=isCol?colId:lCol;
+  const t=isCol?[c.name,c.desc]:kind==="search"?[`'${esc(listQ)}' 검색 결과`,""]:LT[kind]||LT.all;
+  V.list.innerHTML=`${isCol?`<section class="hero" style="min-height:0"><div class="sl" style="min-height:340px;display:flex;align-items:flex-end"><img class="bg" src="flat_${colId}.jpg" alt=""><div class="shade"></div><div class="wrap" style="position:relative;z-index:2;padding-bottom:30px;padding-top:110px"><span class="eyebrow">${c.ko} 컬렉션</span><p style="font-family:var(--script);font-size:clamp(50px,7vw,88px);line-height:1">${c.name}</p><p style="color:#e6d3d8">${c.desc}</p></div></div></section>`:""}
+  <div class="wrap">${isCol?"":`<div class="page-h" style="padding-top:${document.body.dataset.view==="list"?30:30}px"><div class="crumb">홈 › ${t[0]}</div><h1>${t[0]}</h1>${t[1]?`<p>${t[1]}</p>`:""}</div>`}
+  <div class="fbar" style="margin-top:${isCol?24:0}px">${[["all","전체"],...Object.entries(CATS)].map(([k,v])=>`<a class="chip ${(k===kind)||(k==="all"&&!CATS[kind])?"on":""}" href="${isCol?`#col-${colId}${k==="all"?"":"-"+k}`:`#list-${k}`}">${v}</a>`).join("")}</div>
+  ${isCol?"":`<div class="fbar">${COLL.map(x=>`<button class="chip ${lCol===x.id?"on":""}" data-lc="${x.id}"><i style="background:${x.color}"></i>${x.name}</button>`).join("")}</div>`}
+  <div class="lhead"><span>총 <b class="num">${L.length}</b>개 <span class="fbar" style="display:inline-flex;margin:0 0 0 8px;vertical-align:middle">${[["u20","2만원 미만"],["2030","2~3만원"],["o30","3만원 이상"]].map(([k,v])=>`<button class="chip ${lPrice===k?"on":""}" data-lp="${k}" style="height:30px;font-size:12.5px">${v}</button>`).join("")}</span></span><div class="sorts">${[["pop","인기순"],["new","신상품순"],["low","낮은가격순"],["high","높은가격순"],["off","할인율순"]].map(([k,v])=>`<button class="${k===sort?"on":""}" data-so="${k}">${v}</button>`).join("")}</div></div>
+  <div class="grid g5">${L.length?L.map((p,i)=>card(p,{col:showC,rank:kind==="best"&&sort==="pop"?i+1:0})).join(""):`<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 0">조건에 맞는 상품이 없어요. 필터를 바꿔 보세요.</p>`}</div>
+  <div style="height:30px"></div></div>`;
+  V.list.querySelectorAll("[data-lc]").forEach(b=>b.onclick=()=>{lCol=lCol===b.dataset.lc?null:b.dataset.lc;renderList(kind,colId)});
+  V.list.querySelectorAll("[data-lp]").forEach(b=>b.onclick=()=>{lPrice=lPrice===b.dataset.lp?null:b.dataset.lp;renderList(kind,colId)});
+  V.list.querySelectorAll("[data-so]").forEach(b=>b.onclick=()=>{lSort=b.dataset.so;renderList(kind,colId)});
+}
+
+/* ===== 상세 ===== */
+let pdCol=null;
+function renderPD(id){
+  const p=P.find(x=>x.id===id);if(!p){location.hash="#list-all";return}
+  let col=pdCol&&p.cols.includes(pdCol)?pdCol:p.cols[0];pdCol=null;let opt=p.opts[0],q=1;
+  const gal=()=>p.set?[`<div class="setimg">${p.set.map(sid=>`<img src="${img(P.find(x=>x.id===sid),col)}" alt="">`).join("")}</div>`,...p.set.map(sid=>`<img src="${img(P.find(x=>x.id===sid),col)}" alt="">`),`<canvas class="eyecv" data-look="${col}"></canvas>`]
+    :[`<img src="${img(p,col)}" alt="${esc(p.name)} ${CN(col).name}">`,...p.cols.filter(x=>x!==col).map(x=>`<img src="${img(p,x)}" alt="${CN(x).name}">`),`<canvas class="eyecv" data-look="${col}"></canvas>`,`<img src="flat_${col}.jpg" alt="">`];
+  const off=offPct(p),liked=wish.includes(p.id),c=()=>CN(col);
+  V.product.innerHTML=`<div class="wrap"><div class="pd">
+   <div><div class="gal-main" id="gm"></div><div class="gal-th" id="gth"></div></div>
+   <div class="pinfo">
+    <div class="crumb">홈 › ${CATS[p.cat]}</div>
+    <div class="cn" id="pcn"></div><h1>${esc(p.name)}</h1><p style="color:var(--sub)">${esc(p.sub)}</p>
+    <div class="rv">☆ 아직 리뷰가 없어요 · 첫 리뷰 작성 시 2,000P</div>
+    <div class="pr">${off?`<s class="num">${fmt(p.price)}원</s><em class="num">${off}%</em>`:""}<b class="num">${fmt(unit(p))}원</b></div>
+    <div class="chips" style="margin:0">${tagChips(p)}</div>
+    <div class="ptbl"><div><span>배송</span><span>무료배송 · 평일 오후 2시 전 결제 시 당일 출고</span></div><div><span>적립</span><span>구매 금액의 1% (멤버십 최대 7%)</span></div><div><span>결제</span><span><span class="npay" style="background:#03c75a;color:#fff">N Pay</span> 스마트스토어 · 계좌이체 2% 추가 할인</span></div><div><span>쿠폰</span><span>신규 회원 10% (HEROINE10)</span></div></div>
+    ${p.set?"":`<div><b style="font-size:14px">컬렉션 컬러</b><div class="colsel" style="margin-top:8px">${COLL.map(x=>`<button data-pc="${x.id}" ${p.cols.includes(x.id)?"":"disabled"} aria-label="${x.name}"><img src="${img(p,p.cols.includes(x.id)?x.id:p.cols[0])}" alt="" style="${p.cols.includes(x.id)?"":"filter:grayscale(1)"}">${x.name}</button>`).join("")}</div>${p.cols.length===1?`<p style="font-size:12.5px;color:var(--muted);margin-top:6px">${CN(p.cols[0]).name} 컬렉션 한정 상품이에요.</p>`:""}</div>`}
+    ${p.opts.length>1?`<div class="fld"><label for="optSel">옵션</label><select id="optSel">${p.opts.map(o=>`<option>${esc(o)}</option>`).join("")}</select></div>`:""}
+    <div class="selbox"><span id="selName"></span><div class="qty"><button id="qm" aria-label="수량 줄이기">−</button><span class="num" id="qv">1</span><button id="qp" aria-label="수량 늘리기">+</button></div></div>
+    <div class="ptotal"><span>총 상품금액</span><b class="num" id="ptot">${won(unit(p))}</b></div>
+    <div class="pbtns"><button class="lkb" id="likeBtn" aria-label="찜하기" aria-pressed="${liked}">${liked?I.heartF:I.heart}</button><button class="btn" id="toCart">장바구니</button><button class="btn dark" id="buyNow">바로구매</button></div>
+    <div class="r2"><button class="btn" id="giftBtn">🎀 선물하기</button><a class="btn naver" href="${ssLink(p.id)}" target="_blank" rel="noopener"><span class="npay">N Pay</span> 구매</a></div>
+   </div></div>
+   <nav class="dtabs"><a href="#${p.id}" data-dt="d1" class="on">상세정보</a><a href="#${p.id}" data-dt="d2">${p.set?"구성품":"사용법"}</a><a href="#${p.id}" data-dt="d3">배송·교환</a><a href="#${p.id}" data-dt="d4">리뷰 (0)</a></nav>
+   <div class="dsec" id="d1"><div class="dhero"><div class="t"><span class="eyebrow">HOW TO USE</span><span id="dname"></span><p>${esc(p.desc)}</p></div><div class="duse"><img id="duseImg" src="" alt="사용 화보"></div><div class="dgrid" id="dgrid"></div><div style="padding:30px 20px"><canvas class="eyecv" id="dTry" data-look="${col}" style="width:100%;aspect-ratio:8/5;border-radius:14px;display:block"></canvas><p style="color:#d9c8cd;font-size:13px;margin-top:10px">모델 가상 메이크업 · <span id="dTryN"></span> 컬렉션 무드</p></div></div></div>
+   <div class="dsec" id="d2"><h3>${p.set?"구성품":"사용법"}</h3>${p.set?`<div class="grid">${p.set.map(sid=>card(P.find(x=>x.id===sid),{col:p.cols[0]})).join("")}</div>`:`<p style="color:var(--sub);line-height:1.9">${esc(p.desc)}<br>처음 쓰는 제품은 팔 안쪽에 먼저 발라 보고, 이상이 있으면 사용을 멈춰 주세요.</p>`}</div>
+   <div class="dsec" id="d3"><h3>배송·교환·환불</h3><p style="color:var(--sub);line-height:1.9;font-size:14px">무료배송 · 평일 오후 2시 전 결제(입금 확인) 시 당일 출고, 보통 1~2일 안에 도착해요.<br>미개봉 상품은 받은 날부터 7일 안에 교환·환불할 수 있어요. 개봉한 색조 제품은 위생상 단순 변심 반품이 어렵고, 불량은 왕복 배송비를 저희가 부담해요.</p></div>
+   <div class="dsec" id="d4" style="border:0"><h3>리뷰 (0)</h3><div class="box" style="text-align:center;color:var(--muted);padding:34px">아직 리뷰가 없어요. 구매 후 첫 리뷰를 남기면 2,000P를 드려요.</div></div>
+  </div>`;
+  const draw=()=>{const items=gal();$("#gm").innerHTML=items[0];$("#gth").innerHTML=items.slice(0,6).map((h,i)=>`<button class="${i?"":"on"}" data-gi="${i}" aria-label="${i+1}번째 이미지">${h}</button>`).join("");
+    $("#gth").querySelectorAll("[data-gi]").forEach(b=>b.onclick=()=>{$("#gm").innerHTML=items[+b.dataset.gi];$("#gth").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));paintEyes()});
+    $("#pcn").textContent=p.set?"Full Makeup Set":c().name+" Collection";$("#duseImg").src=slot("detail","flat_"+(p.set?p.cols[0]:col)+".jpg");$("#dname").textContent=p.set?c().name:c().name;$("#dTryN").textContent=c().name;
+    $("#selName").textContent=p.name+(p.set?"":" · "+c().name)+(p.opts.length>1?" · "+opt:"");
+    $("#dgrid").innerHTML=(p.set?p.set.map(sid=>`<img src="${img(P.find(x=>x.id===sid),col)}" alt="">`):[`<img src="${img(p,col)}" alt="">`,`<img src="flat_${col}.jpg" alt="" style="object-fit:cover;aspect-ratio:1">`]).join("");
+    V.product.querySelectorAll("[data-pc]").forEach(b=>b.classList.toggle("on",b.dataset.pc===col));
+    const dt=$("#dTry");dt.dataset.look=col;delete dt.dataset.done;paintEyes()};
+  draw();
+  V.product.querySelectorAll("[data-pc]").forEach(b=>b.onclick=()=>{col=b.dataset.pc;draw()});
+  if($("#optSel"))$("#optSel").onchange=e=>{opt=e.target.value;draw()};
+  const upd=()=>{$("#qv").textContent=q;$("#ptot").textContent=won(unit(p)*q)};
+  $("#qm").onclick=()=>{q=Math.max(1,q-1);upd()};$("#qp").onclick=()=>{q=Math.min(20,q+1);upd()};
+  $("#likeBtn").onclick=()=>{toggleWish(p.id);const on=wish.includes(p.id);$("#likeBtn").innerHTML=on?I.heartF:I.heart;$("#likeBtn").setAttribute("aria-pressed",on)};
+  const toCart=()=>addCart(p.id,col,opt,q),buy=()=>{cart.forEach(x=>x.sel=false);addCart(p.id,col,opt,q,true);gift=null;location.hash="#checkout"};
+  $("#toCart").onclick=toCart;$("#buyNow").onclick=buy;
+  $("#giftBtn").onclick=()=>{cart.forEach(x=>x.sel=false);addCart(p.id,col,opt,q,true);gift={on:true};location.hash="#checkout"};
+  V.product.querySelectorAll("[data-dt]").forEach(a=>a.onclick=e=>{e.preventDefault();const el=document.getElementById(a.dataset.dt);window.scrollTo({top:el.getBoundingClientRect().top+scrollY-160,behavior:"smooth"});V.product.querySelectorAll("[data-dt]").forEach(x=>x.classList.toggle("on",x===a))});
+  $("#mbar").innerHTML=`<button class="btn" id="mCart">장바구니</button><button class="btn dark" id="mBuy">구매하기</button>`;$("#mbar").hidden=false;$("#mCart").onclick=toCart;$("#mBuy").onclick=buy;
+}
+function toggleWish(id){const i=wish.indexOf(id);if(i<0){wish.push(id);toast("찜 목록에 담았어요 ♡")}else{wish.splice(i,1);toast("찜을 해제했어요")}save("ah_wish",wish)}
+
+/* ===== 가상 메이크업 ===== */
+let tryCur="bo";
+function renderTryon(){
+  if(!renderTryon.done){renderTryon.done=1;
+  V.tryon.innerHTML=`<div class="wrap"><div class="page-h"><div class="crumb">홈 › 가상 메이크업</div><h1>Virtual Try-on</h1><p>컬렉션을 고르고 슬라이더를 밀어 원본과 비교해 보세요</p></div>
+   <div class="split"><div><div class="cmp" id="tcmp"><canvas class="eyecv" id="tAfter" data-look="bo" aria-label="메이크업 적용"></canvas><canvas class="eyecv cmp-before" id="tBefore" data-look="bo" data-bare="1" aria-label="원본"></canvas><div class="cmp-line" id="tLine"></div><span class="cmp-lab l">BEFORE</span><span class="cmp-lab r">AFTER</span></div><input type="range" id="tRange" min="0" max="100" value="40" aria-label="원본과 비교" style="margin-top:12px"></div>
+   <div style="display:grid;gap:14px;align-content:start"><div class="coltabs" id="tChips" style="margin:0"></div><div id="tInfo"></div></div></div>
+   <section class="sec"><div class="sec-h"><h2>4 COLLECTIONS</h2></div><div class="grid">${COLL.map(c=>`<a class="pc" href="#col-${c.id}"><div class="im"><canvas class="eyecv" data-look="${c.id}" style="width:100%;height:100%;object-fit:cover"></canvas></div><div class="bd"><div class="cn">${c.name}</div><div class="nm">${c.desc}</div></div></a>`).join("")}</div></section>
+   <p style="font-size:12px;color:var(--muted);padding-bottom:30px">가상 메이크업 이미지는 색감 참고용이에요. 실제 발색은 피부톤과 바르는 양에 따라 달라요.</p></div>`;
+  initCompare("t");}
+  drawTry();
+}
+function drawTry(){
+  ["tAfter","tBefore"].forEach(id=>{const cv=$("#"+id);cv.dataset.look=tryCur;delete cv.dataset.done});paintEyes();
+  const c=CN(tryCur),items=P.filter(p=>!p.set&&p.cols.includes(tryCur)).slice(0,4),set=P.find(p=>p.set&&p.cols[0]===tryCur);
+  $("#tChips").innerHTML=COLL.map(x=>`<button class="chip ${x.id===tryCur?"on":""}" data-tc="${x.id}"><i style="background:${x.color}"></i>${x.name}</button>`).join("");
+  $("#tChips").querySelectorAll("[data-tc]").forEach(b=>b.onclick=()=>{tryCur=b.dataset.tc;drawTry()});
+  $("#tInfo").innerHTML=`<p style="font-family:var(--script);font-size:52px;line-height:1">${c.name}</p><p style="color:var(--sub)">${c.desc}</p><div class="grid" style="grid-template-columns:repeat(4,1fr);gap:8px">${items.map(p=>`<a href="#${p.id}" data-col="${tryCur}" style="display:grid;gap:4px;font-size:12px"><img src="${img(p,tryCur)}" alt="" style="border-radius:10px;aspect-ratio:1;object-fit:cover">${esc(p.name)}</a>`).join("")}</div><div class="box" style="grid-template-columns:1fr auto;align-items:center"><div><b>${set.name}</b><div class="pr" style="margin:2px 0 0"><s class="num">${fmt(set.price)}원</s><em class="num">${offPct(set)}%</em><b class="num">${fmt(set.sale)}원</b></div></div><button class="btn dark" data-add="${set.id}">세트 담기</button></div>`;
+}
+
+/* ===== 무드 진단 ===== */
+const QZ=[
+ {q:"애니 속 내가 등장하는 장면은?",a:[["비 오는 밤, 옥상 위에서 조용히",{bo:2,rq:1}],["벚꽃 길에서 첫사랑과 마주친 순간",{pr:2}],["달빛 아래 변신하는 클라이맥스",{bm:2}],["무도회장에 붉은 드레스로 등장",{rq:2}]]},
+ {q:"평소 끌리는 아이템은?",a:[["블랙 리본, 가죽, 실버 액세서리",{bo:2}],["레이스, 진주, 파스텔 니트",{pr:2}],["별 모양 핀, 홀로그램 소품",{bm:2}],["레드 립, 골드 귀걸이",{rq:2}]]},
+ {q:"친구들이 말하는 나의 첫인상은?",a:[["다가가기 어려운데 알고 보면 다정",{bo:2,bm:1}],["보자마자 웃음이 나는 사랑스러움",{pr:2}],["어딘가 신비로운 분위기",{bm:2}],["존재감이 확실한 카리스마",{rq:2,bo:1}]]},
+ {q:"메이크업에서 제일 중요한 건?",a:[["음영으로 깊어지는 눈매",{bo:2}],["물광 피부와 생기 블러셔",{pr:2}],["반짝이는 하이라이트",{bm:2}],["또렷한 립 컬러",{rq:2}]]}
+];
+let mood={step:"intro",qi:0,score:{},pick:null};
+function renderMood(){
+  const st=mood;let body;
+  if(st.step==="intro")body=`<div class="avs" style="margin-top:20px">${COLL.map(c=>`<a href="#mood" data-mp="${c.id}" style="color:var(--ink)"><img src="${c.av}" alt="">${c.name}</a>`).join("")}</div><button class="btn or block" id="qStart" style="margin-top:26px;height:56px;font-size:17px">테스트 시작하기 ✦</button><p style="text-align:center;color:var(--muted);font-size:13px;margin-top:10px">캐릭터를 누르면 그 컬렉션 결과를 바로 볼 수 있어요</p>`;
+  else if(st.step==="quiz"){const Q=QZ[st.qi];body=`<div class="qcard" style="margin-top:22px"><span class="eyebrow">Q${st.qi+1} / ${QZ.length}</span><div class="prog"><i style="width:${st.qi/QZ.length*100}%"></i></div><h3>${Q.q}</h3>${Q.a.map((a,i)=>`<button class="opt" data-qa="${i}">${esc(a[0])}</button>`).join("")}</div>`}
+  else{const c=CN(st.pick),set=P.find(p=>p.set&&p.cols[0]===c.id);body=`<div style="margin-top:22px;display:grid;gap:16px"><div class="moodsec" style="grid-template-columns:1fr"><span class="eyebrow">당신의 여주 무드</span><div style="display:flex;gap:16px;align-items:center"><img src="${c.av}" alt="" style="width:90px;height:90px;border-radius:50%;object-fit:cover;border:2px solid #fff"><div><p style="font-family:var(--script);font-size:48px;line-height:1">${c.name}</p><p style="color:#d9c8cd">${c.desc}</p></div></div><canvas class="eyecv" data-look="${c.id}" style="width:100%;aspect-ratio:8/5;border-radius:14px;display:block"></canvas></div><h3 style="font-size:20px;font-weight:900">추천 세트</h3><div class="grid">${card(set)}${set.set.slice(0,3).map(id=>card(P.find(x=>x.id===id),{col:c.id})).join("")}</div><div class="r2"><a class="btn dark" href="#col-${c.id}">${c.name} 컬렉션 보기</a><button class="btn" id="qAgain">다시 진단하기</button></div></div>`}
+  V.mood.innerHTML=`<div class="wrap mood"><div class="page-h" style="text-align:center"><div class="crumb">홈 › 여주 무드 진단</div><h1>Heroine Mood Test</h1><p>나는 어떤 애니 여주인공일까?</p></div>${body}</div>`;
+  V.mood.querySelectorAll("[data-mp]").forEach(a=>a.onclick=e=>{e.preventDefault();mood={step:"result",qi:0,score:{},pick:a.dataset.mp};renderMood()});
+  if($("#qStart"))$("#qStart").onclick=()=>{mood={step:"quiz",qi:0,score:{},pick:null};renderMood()};
+  V.mood.querySelectorAll("[data-qa]").forEach(b=>b.onclick=()=>{const w=QZ[st.qi].a[+b.dataset.qa][1];for(const k in w)st.score[k]=(st.score[k]||0)+w[k];st.qi++;if(st.qi>=QZ.length){st.pick=Object.entries(st.score).sort((a,b)=>b[1]-a[1])[0][0];st.step="result"}renderMood()});
+  if($("#qAgain"))$("#qAgain").onclick=()=>{mood={step:"intro",qi:0,score:{},pick:null};renderMood()};
+  paintEyes();
+}
+
+/* ===== 기획전·이벤트·고객센터 ===== */
+function renderSpecial(){
+  V.special.innerHTML=`<section class="hero"><div class="sl" style="min-height:420px;display:flex;align-items:flex-end"><img class="bg" src="flat_bo.jpg" alt=""><div class="shade"></div><div class="wrap" style="position:relative;z-index:2;padding:120px 16px 40px"><span class="eyebrow">SPECIAL EXHIBITION</span><p style="font-family:var(--script);font-size:clamp(48px,7vw,90px);line-height:1">Black Orange Week</p><p style="color:#e6d3d8;margin-top:8px">풀 메이크업 세트 30% + 4만원 이상 쿠폰 5,000원 (BLACKORANGE)</p><button class="btn or" id="spCoupon" style="margin-top:18px">쿠폰 받기</button></div></div></section>
+  <div class="wrap"><section class="sec" style="padding-top:34px"><div class="sec-h"><h2>FULL MAKEUP SET</h2></div><div class="grid">${P.filter(p=>p.set).map(p=>card(p)).join("")}</div></section>
+  <section class="sec"><div class="sec-h"><h2>SIGNATURE <span class="ko" style="font-size:.7em;color:var(--muted)">Black Orange 한정</span></h2></div><div class="grid">${P.filter(p=>!p.set&&p.cols.length===1&&p.cols[0]==="bo").map(p=>card(p)).join("")}</div></section>
+  <section class="sec"><div class="sec-h"><h2>UNDER 20,000</h2></div><div class="grid">${P.filter(p=>!p.set&&unit(p)<20000).sort((a,b)=>unit(a)-unit(b)).map(p=>card(p)).join("")}</div></section></div>`;
+  $("#spCoupon").onclick=()=>{if(!cpBox.some(x=>x.code==="BLACKORANGE")){cpBox.unshift({code:"BLACKORANGE",at:new Date().toISOString(),used:false});saveBox()}coupon="BLACKORANGE";persist();toast("BLACKORANGE 쿠폰을 받았어요. 장바구니에 자동 적용돼요")};
+}
+function renderEvent(){
+  V.event.innerHTML=`<div class="wrap"><div class="page-h"><div class="crumb">홈 › 이벤트</div><h1>Event</h1><p>지금 참여할 수 있는 이벤트</p></div><div class="evt" style="padding-bottom:50px">
+   <div class="ev"><div class="ph"><img src="brand_sign.jpg" alt=""></div><div class="b"><small>WELCOME</small><b style="font-size:18px">신규 회원 10% 쿠폰</b><p style="color:var(--sub);font-size:14px">가입 즉시 HEROINE10 쿠폰을 드려요. 첫 주문에 바로 쓰세요.</p><button class="btn dark" id="evCp">쿠폰 받기</button></div></div>
+   <div class="ev"><div class="ph"><img src="${slot("event2",slot("event"))}" alt="" style="object-position:58% 40%"></div><div class="b"><small>REVIEW</small><b style="font-size:18px">포토 리뷰 2,000P</b><p style="color:var(--sub);font-size:14px">구매 후 사진과 함께 리뷰를 남기면 적립금 2,000P를 드려요. 매달 베스트 리뷰 3명에게 세트 증정.</p><a class="btn" href="#my">주문 내역 보기</a></div></div>
+   <div class="ev"><div class="ph"><img src="flat_pr.jpg" alt=""></div><div class="b"><small>MOOD TEST</small><b style="font-size:18px">무드 진단 인증 이벤트</b><p style="color:var(--sub);font-size:14px">진단 결과를 SNS에 공유하고 @animeheroine_lab을 태그하면 추첨으로 컬렉션 세트를 보내 드려요.</p><a class="btn or" href="#mood">진단하러 가기</a></div></div>
+  </div></div>`;
+  $("#evCp").onclick=()=>{if(!cpBox.some(x=>x.code==="HEROINE10")){cpBox.unshift({code:"HEROINE10",at:new Date().toISOString(),used:false});saveBox()}coupon="HEROINE10";persist();toast("HEROINE10 쿠폰을 받았어요. 장바구니에 자동 적용돼요")};
+}
+function renderHelp(){
+  V.help.innerHTML=`<div class="wrap" style="max-width:900px;padding-bottom:50px"><div class="page-h"><div class="crumb">홈 › 고객센터</div><h1>Help Center</h1><p>평일 10:00–17:00 · 02-6952-3817 · 010-4728-1953</p></div>
+   <div class="r2" style="margin-bottom:22px"><button class="btn dark" id="hpBot">✦ 상담 챗봇 열기</button><a class="btn" href="#my">주문 내역 확인</a></div><p style="font-size:13px;color:var(--muted);margin:-8px 0 18px">약관은 <a href="#terms" style="text-decoration:underline">이용약관</a>, 개인정보는 <a href="#privacy" style="text-decoration:underline">개인정보처리방침</a>에서 확인하세요.</p>
+   ${[["스마트스토어 결제와 계좌이체 중 뭐가 좋아요?","네이버페이 포인트·카드 결제는 스마트스토어, 2% 추가 할인은 계좌이체가 유리해요. 같은 상품, 같은 배송이에요."],["입금 기한이 있나요?",`주문 후 ${S.depositHours}시간 안에 입금해 주세요. 기한이 지나면 주문이 자동 취소돼요. 입금 확인 후 1~2영업일 안에 출고해요.`],["컬렉션 컬러가 사진과 똑같나요?","컬렉션 이미지는 같은 제품의 컬러만 바꿔 보여 드리는 이미지예요. 실제 발색은 피부톤과 바르는 양에 따라 달라질 수 있어요."],["선물하기는 어떻게 하나요?","상품 상세에서 '선물하기'를 누르고 받는 분 이름·연락처·메시지를 적어 주세요. 가격표 없이 리본 박스로 포장해 보내 드려요."],["교환·환불 기준은요?","미개봉 상품은 받은 날부터 7일 안에 교환·환불할 수 있어요. 개봉한 색조 제품은 위생상 단순 변심 반품이 어렵고, 불량은 왕복 배송비를 저희가 부담해요."],["이용약관 · 개인정보처리방침","주문·배송 안내를 위해 이름, 연락처, 주소를 수집하고 5년간 보관해요. 자세한 약관은 사업자 정보 등록 후 이 자리에 게시할 예정이에요."]].map(([q,a])=>`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join("")}</div>`;
+  $("#hpBot").onclick=openBot;
+}
+
+/* ===== 장바구니·주문 ===== */
+const stepsH=n=>`<div class="steps">${["01 CART","02 ORDER","03 COMPLETE"].map((s,i)=>i===n?`<b>${s}</b>`:`<span>${s}</span>`).join(`<span>›</span>`)}</div>`;
+function renderCart(){
+  if(!cart.length){V.cart.innerHTML=`<div class="wrap"><div class="page-h" style="text-align:center"><h1>Cart</h1></div>${stepsH(0)}<div class="empty"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#c9b3ba" stroke-width="1.3" stroke-linejoin="round"><path d="M3 4h2.5l2.2 11h10.6L20.5 7H7"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg><b style="color:var(--ink);font-size:17px">장바구니가 비어 있어요</b><a class="btn dark" href="#list-best">베스트 상품 보러가기</a></div></div>`;return}
+  const L=sel(),all=L.length===cart.length,t=calc(payMethod);
+  V.cart.innerHTML=`<div class="wrap"><div class="page-h" style="text-align:center"><h1>Cart</h1></div>${stepsH(0)}<div class="cart-lay"><div>
+   <div class="ctop"><label><input type="checkbox" class="chk" id="selAll" ${all?"checked":""}> 전체선택 (${L.length}/${cart.length})</label><button id="delSel" style="font-size:13.5px;color:var(--sub)">선택삭제</button></div>
+   ${cart.map((it,i)=>`<div class="citem"><input type="checkbox" class="chk" data-sel="${i}" ${it.sel!==false?"checked":""} aria-label="${esc(it.name)} 선택"><div class="th">${thumb(it)}</div><div><div class="n">${esc(it.name)}</div><div class="o">${esc(optLabel(it))}</div><div class="p num">${won(it.price*it.qty)}</div><div class="row"><div class="qty"><button data-q="${i}" data-d="-1" aria-label="줄이기">−</button><span class="num">${it.qty}</span><button data-q="${i}" data-d="1" aria-label="늘리기">+</button></div><button class="del" data-rm="${i}" aria-label="삭제">${I.trash}</button></div></div></div>`).join("")}
+  </div>
+  <aside class="sumc"><h3>결제 예정 금액</h3><div class="cpin"><input id="cpIn" placeholder="쿠폰 코드 (HEROINE10)" value="${coupon||""}" aria-label="쿠폰 코드"><button class="btn sm" id="cpBtn" style="height:44px">${coupon?"해제":"적용"}</button></div>
+   <div class="r num"><span>총 상품금액</span><span>${won(t.listSum)}</span></div>${t.saved?`<div class="r num"><span>상품 할인</span><span>-${won(t.saved)}</span></div>`:""}${t.cDisc?`<div class="r num"><span>쿠폰 (${COUPONS[coupon].label})</span><span>-${won(t.cDisc)}</span></div>`:""}<div class="r num"><span>배송비</span><span>무료</span></div>
+   <div class="t num"><span>결제 예정 금액</span><b>${won(t.total)}</b></div>
+   <a href="#my-coupon" style="font-size:13px;color:var(--orange);font-weight:700">내 쿠폰함에서 고르기 ›</a><p style="font-size:12.5px;color:var(--muted)">계좌이체로 결제하면 ${won(calc("bank").pDisc)} 추가 할인돼요</p>
+   <button class="btn or block" id="orderBtn" ${L.length?"":"disabled"} style="height:56px;font-size:16px">${L.length}개 상품 주문하기</button>
+   <a class="btn naver block" href="${ssLink(L.length===1?L[0].id:"")}" target="_blank" rel="noopener" id="ssBtn"><span class="npay">N Pay</span> 네이버 스마트스토어 구매하기</a></aside></div></div>`;
+  $("#selAll").onchange=e=>{cart.forEach(x=>x.sel=e.target.checked);persist();renderCart()};
+  $("#delSel").onclick=()=>{if(!sel().length){toast("삭제할 상품을 선택해 주세요");return}cart=cart.filter(x=>x.sel===false);persist();renderCart()};
+  V.cart.querySelectorAll("[data-sel]").forEach(c=>c.onchange=()=>{cart[+c.dataset.sel].sel=c.checked;persist();renderCart()});
+  V.cart.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const it=cart[+b.dataset.q];it.qty=Math.max(1,Math.min(20,it.qty+(+b.dataset.d)));persist();renderCart()});
+  V.cart.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.rm,1);persist();renderCart()});
+  $("#cpBtn").onclick=()=>{if(coupon){coupon=null;persist();renderCart();return}const v=$("#cpIn").value.trim().toUpperCase();if(COUPONS[v]){coupon=v;persist();renderCart();toast("쿠폰을 적용했어요")}else toast("쿠폰 코드를 다시 확인해 주세요")};
+  $("#orderBtn").onclick=()=>{gift=null;location.hash="#checkout"};
+  $("#ssBtn").onclick=()=>{if(sel().length)recordOrder("naver",calc("naver"),{},true)};
+}
+function renderCO(){
+  const L=sel();if(!L.length){location.hash="#cart";return}
+  const t=calc(payMethod),f=info;
+  V.checkout.innerHTML=`<div class="wrap"><div class="page-h" style="text-align:center"><h1>Order</h1></div>${stepsH(1)}<div class="cart-lay"><div style="display:grid;gap:16px">
+   <div class="box"><h3>주문 상품 ${L.length}개</h3>${L.map(it=>`<div style="display:flex;gap:12px;align-items:center;font-size:14px"><div style="width:58px;height:58px;border-radius:10px;overflow:hidden;flex:none">${thumb(it)}</div><span style="flex:1">${esc(it.name)}<br><span style="color:var(--muted);font-size:12.5px">${esc(optLabel(it))} · ${it.qty}개</span></span><b class="num">${won(it.price*it.qty)}</b></div>`).join("")}</div>
+   ${gift?`<div class="box" style="outline:2px solid var(--rose)"><h3>🎀 선물 받는 분</h3><div class="r2"><div class="fld"><label for="gName">이름</label><input id="gName" value="${esc(f.gName||"")}"></div><div class="fld"><label for="gPhone">휴대폰</label><input id="gPhone" inputmode="tel" value="${esc(f.gPhone||"")}"></div></div><div class="fld"><label for="gMsg">선물 메시지</label><textarea id="gMsg" rows="2" placeholder="오늘은 네가 주인공이야 ♡">${esc(f.gMsg||"")}</textarea></div><p style="font-size:12.5px;color:var(--muted)">가격표 없이 리본 박스로 포장해 보내 드려요. 받는 분 주소를 아래에 적어 주세요.</p></div>`:""}
+   <form class="box" id="coForm" novalidate><h3>${gift?"보내는 분 · 배송지":"주문자 · 배송지"}</h3>
+    <div class="r2"><div class="fld"><label for="oName">이름</label><input id="oName" autocomplete="name" value="${esc(f.name||"")}"><span class="err" id="eName"></span></div><div class="fld"><label for="oPhone">휴대폰</label><input id="oPhone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" value="${esc(f.phone||"")}"><span class="err" id="ePhone"></span></div></div>
+    <div class="fld"><label for="oAddr">주소</label><input id="oAddr" autocomplete="street-address" value="${esc(f.addr||"")}"><span class="err" id="eAddr"></span></div><div class="fld"><label for="oAddr2">상세 주소</label><input id="oAddr2" value="${esc(f.addr2||"")}"></div><div class="fld"><label for="oMemo">배송 메모</label><select id="oMemo"><option>문 앞에 놓아 주세요</option><option>경비실에 맡겨 주세요</option><option>배송 전 연락 주세요</option><option>택배함에 넣어 주세요</option></select></div>
+   </form>
+   <div class="box"><h3>결제 수단</h3>
+    <label class="payopt ${payMethod==="card"?"on":""}"><input type="radio" class="rad" name="pm" value="card" ${payMethod==="card"?"checked":""}><span><b>신용·체크카드</b><br><span style="font-size:12.5px;color:var(--muted)">이 페이지에서 바로 결제 · 결제 즉시 주문 확정</span></span></label>
+    ${payMethod==="card"?`<div class="fld"><label>카드사 선택</label><div class="cardco" id="cardCo">${["신한","KB국민","삼성","현대","롯데","하나","우리","BC","NH농협"].map(c=>`<button type="button" class="chip ${cardCo===c?"on":""}" data-cc="${c}">${c}</button>`).join("")}</div></div><div class="fld"><label for="cardInst">할부</label><select id="cardInst">${["0","2","3","6"].map(m=>`<option value="${m}" ${cardInst===m?"selected":""} ${m!=="0"&&t.total<50000?"disabled":""}>${m==="0"?"일시불":m+"개월"+(m==="2"||m==="3"?" (무이자)":"")}</option>`).join("")}</select><span style="font-size:12px;color:var(--muted)">할부는 5만원 이상부터 가능해요</span></div>`:""}
+    <label class="payopt ${payMethod==="bank"?"on":""}"><input type="radio" class="rad" name="pm" value="bank" ${payMethod==="bank"?"checked":""}><span><b>무통장 계좌이체</b><br><span style="font-size:12.5px;color:var(--muted)">수수료 0원 · 2% 추가 할인 · 주문 후 ${S.depositHours}시간 안에 입금</span></span></label>
+    <label class="payopt ${payMethod==="naver"?"on":""}"><input type="radio" class="rad" name="pm" value="naver" ${payMethod==="naver"?"checked":""}><span><b><span class="npay" style="background:#03c75a;color:#fff">N Pay</span> 네이버 스마트스토어</b><br><span style="font-size:12.5px;color:var(--muted)">카드 · 네이버페이 포인트 적립</span></span></label>
+    ${payMethod==="bank"?`<div class="acct"><span class="num">${esc(S.bank)} ${esc(S.account)}<br><span style="color:var(--muted);font-size:12.5px">예금주 ${esc(S.holder)}</span></span><button type="button" class="btn sm" id="cpAcct">복사</button></div><div class="fld"><label for="dep">입금자명</label><input id="dep" value="${esc(f.dep||f.name||"")}" placeholder="주문자와 다르면 꼭 적어 주세요"></div><div class="fld"><label>현금영수증</label><div class="chips" id="rcChips"><button type="button" class="chip on" data-rc="none">신청 안 함</button><button type="button" class="chip" data-rc="personal">소득공제</button><button type="button" class="chip" data-rc="biz">지출증빙</button></div><input id="rcNo" hidden placeholder="휴대폰 번호 또는 사업자번호" style="height:46px;border:1px solid #dccbd0;border-radius:10px;padding:0 12px"></div>`:`<p style="font-size:13px;color:var(--muted)">스마트스토어 상품 페이지로 이동해 네이버페이로 결제해요. 홈페이지 쿠폰은 스마트스토어에서 쓸 수 없어요.</p>`}
+   </div></div>
+   <aside class="sumc"><h3>최종 결제 금액</h3><div class="r num"><span>총 상품금액</span><span>${won(t.listSum)}</span></div>${t.saved?`<div class="r num"><span>상품 할인</span><span>-${won(t.saved)}</span></div>`:""}${t.cDisc?`<div class="r num"><span>쿠폰 할인</span><span>-${won(t.cDisc)}</span></div>`:""}${t.pDisc?`<div class="r num"><span>계좌이체 할인</span><span>-${won(t.pDisc)}</span></div>`:""}<div class="r num"><span>배송비</span><span>무료</span></div><div class="t num"><span>최종 결제 금액</span><b>${won(t.total)}</b></div><div class="r num" style="font-size:13px;color:var(--muted)"><span>적립 예정</span><span>${won(t.points)}</span></div>
+    <label style="display:flex;gap:8px;align-items:flex-start;font-size:13px"><input type="checkbox" class="chk" id="agree"><span>주문 내용을 확인했고 개인정보 수집·이용(배송·주문 안내, 5년 보관)${payMethod==="bank"?`과 ${S.depositHours}시간 내 미입금 시 자동 취소`:""}에 동의해요.</span></label>
+    <button class="btn or block" id="payBtn" style="height:56px;font-size:17px">${payMethod==="bank"?`${won(t.total)} 주문하기`:payMethod==="card"?`${won(t.total)} 결제하기`:"스마트스토어에서 결제하기"}</button></aside></div></div>`;
+  if(f.memo)$("#oMemo").value=f.memo;
+  V.checkout.querySelectorAll("[name=pm]").forEach(r=>r.onchange=()=>{saveInfo();payMethod=r.value;renderCO()});
+  if($("#cpAcct"))$("#cpAcct").onclick=()=>copy(`${S.bank} ${S.account}`,"계좌번호를 복사했어요");
+  V.checkout.querySelectorAll("[data-cc]").forEach(b=>b.onclick=()=>{cardCo=b.dataset.cc;V.checkout.querySelectorAll("[data-cc]").forEach(x=>x.classList.toggle("on",x===b))});
+  if($("#cardInst"))$("#cardInst").onchange=e=>cardInst=e.target.value;
+  let rc="none";V.checkout.querySelectorAll("[data-rc]").forEach(b=>b.onclick=()=>{rc=b.dataset.rc;V.checkout.querySelectorAll("[data-rc]").forEach(x=>x.classList.toggle("on",x===b));$("#rcNo").hidden=rc==="none"});
+  $("#payBtn").onclick=()=>{
+    saveInfo();const g=id=>($("#"+id)?$("#"+id).value.trim():"");let ok=true;
+    $("#eName").textContent=g("oName")?"":"이름을 입력해 주세요";if(!g("oName"))ok=false;
+    const ph=/^01[0-9]-?\d{3,4}-?\d{4}$/.test(g("oPhone"));$("#ePhone").textContent=ph?"":"010-1234-5678 형식으로 입력해 주세요";if(!ph)ok=false;
+    $("#eAddr").textContent=g("oAddr")?"":"주소를 입력해 주세요";if(!g("oAddr"))ok=false;
+    if(gift&&!g("gName")){toast("선물 받는 분 이름을 적어 주세요");ok=false}
+    if(!ok){window.scrollTo({top:$("#coForm").getBoundingClientRect().top+scrollY-130,behavior:"smooth"});return}
+    if(!$("#agree").checked){toast("주문 동의에 체크해 주세요");return}
+    if(payMethod==="bank"&&rc!=="none"&&!g("rcNo")){toast("현금영수증 번호를 입력해 주세요");return}
+    if(payMethod==="card"){if(!cardCo){toast("카드사를 선택해 주세요");$("#cardCo").scrollIntoView({block:"center",behavior:"smooth"});return}
+      const ex={card:cardCo,inst:cardInst,approval:String(Math.floor(10000000+Math.random()*89999999)),gift:gift?{name:g("gName"),phone:g("gPhone"),msg:g("gMsg")}:null};
+      $("#pgBody").innerHTML=`<div class="pg"><b>${esc(cardCo)}카드 결제</b><div class="pgamt num">${won(t.total)}</div><div class="spin"></div><p>결제를 승인하고 있어요…</p></div>`;openM("pgModal");
+      setTimeout(()=>{$("#pgBody").innerHTML=`<div class="pg"><div class="ok">${I.check}</div><b>결제가 승인되었어요</b><p class="num">승인번호 ${ex.approval}</p></div>`;setTimeout(()=>{closeM();recordOrder("card",t,ex)},900)},1500);return}
+    if(payMethod==="naver")window.open(ssLink(L.length===1?L[0].id:""),"_blank","noopener");
+    recordOrder(payMethod,t,{receipt:payMethod==="bank"?rc:"",receiptNo:g("rcNo"),gift:gift?{name:g("gName"),phone:g("gPhone"),msg:g("gMsg")}:null});
+  };
+}
+function saveInfo(){const g=id=>($("#"+id)?$("#"+id).value.trim():undefined);["name:oName","phone:oPhone","addr:oAddr","addr2:oAddr2","memo:oMemo","dep:dep","gName:gName","gPhone:gPhone","gMsg:gMsg"].forEach(x=>{const [k,id]=x.split(":");const v=g(id);if(v!==undefined)info[k]=v});save("ah_info",info)}
+function recordOrder(method,t,extra,stay){
+  const d=new Date(),L=sel();
+  const no="AH-"+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+  const o={no,method,at:d.toISOString(),deadline:new Date(d.getTime()+S.depositHours*3600e3).toISOString(),status:method==="bank"?"입금대기":method==="card"?"결제완료":"스마트스토어 이동",items:L.map(x=>({id:x.id,name:x.name,opt:optLabel(x),qty:x.qty,price:x.price})),total:t.total,coupon,name:info.name||"",phone:info.phone||"",addr:[info.addr,info.addr2].filter(Boolean).join(" "),memo:info.memo||"",dep:info.dep||info.name||"",...extra};
+  orders.unshift(o);save("ah_orders",orders);lastOrder=o;
+  if(method!=="naver"){cart=cart.filter(x=>x.sel===false);if(coupon){const b=cpBox.find(x=>x.code===coupon);if(b){b.used=true;saveBox()}}if(coupon)coupon=null;persist()}
+  gift=null;if(!stay)location.hash="#done";
+}
+function renderDone(){
+  if(!lastOrder){location.hash="#home";return}
+  const o=lastOrder,dl=new Date(o.deadline);
+  V.done.innerHTML=`<div class="wrap">${stepsH(2)}<div class="done"><div class="ok">${I.check}</div><h1>${o.method==="bank"?"주문이 완료되었어요":o.method==="card"?"결제가 완료되었어요":"스마트스토어로 이동했어요"}</h1><p style="color:var(--sub)">Anime Heroine Makeup Lab과 함께해 주셔서 감사합니다 ♡</p>
+   <div class="ord num"><div><span>주문번호</span><b>${o.no}</b></div>${o.method==="card"?`<div><span>결제 금액</span><b style="color:var(--sale);font-size:18px">${won(o.total)}</b></div><div><span>결제 수단</span><span>${esc(o.card)}카드 · ${o.inst==="0"?"일시불":o.inst+"개월"}</span></div><div><span>승인번호</span><span>${o.approval}</span></div><div><span>배송</span><span>평일 오후 2시 전 결제 시 당일 출고</span></div>`:o.method==="bank"?`<div><span>입금 금액</span><b style="color:var(--sale);font-size:18px">${won(o.total)}</b></div><div><span>입금 계좌</span><span>${esc(S.bank)} ${esc(S.account)}</span></div><div><span>예금주</span><span>${esc(S.holder)}</span></div><div><span>입금자명</span><span>${esc(o.dep)}</span></div><div><span>입금 기한</span><b>${dl.getMonth()+1}월 ${dl.getDate()}일 ${String(dl.getHours()).padStart(2,"0")}:${String(dl.getMinutes()).padStart(2,"0")}까지</b></div>`:`<div><span>결제</span><span>새 창의 스마트스토어에서 마무리해 주세요</span></div>`}${o.gift?`<div><span>선물</span><span>${esc(o.gift.name)} 님께 리본 박스 발송</span></div>`:""}</div>
+   ${o.method==="bank"?`<button class="btn" id="cpAcct3">계좌번호·금액 복사</button>`:""}
+   <div class="r2"><a class="btn" href="#my">주문 내역 보기</a><a class="btn dark" href="#home">쇼핑 계속하기</a></div></div></div>`;
+  if($("#cpAcct3"))$("#cpAcct3").onclick=()=>copy(`${S.bank} ${S.account} ${o.total}원`,"계좌와 금액을 복사했어요");
+}
+
+/* ===== 마이 ===== */
+function renderMy(tab){myTab=tab||"orders";
+  const spent=orders.filter(o=>!["취소","입금대기","스마트스토어 이동"].includes(o.status)).reduce((a,b)=>a+b.total,0);
+  const tier=spent>=700000?"Legend Heroine":spent>=300000?"Main Heroine":spent>=100000?"Sub Heroine":"Rookie";
+  V.my.innerHTML=`<div class="wrap"><div class="page-h"><h1>My Page</h1></div><div class="my">
+   <nav class="mynav">${[["my","orders","주문 내역"],["my-coupon","coupon","쿠폰함"],["my-wish","wish","찜한 상품"],["my-tier","tier","멤버십"],["my-creator","creator","크리에이터 제휴"]].map(([h,k,l])=>`<a href="#${h}" class="${k===myTab?"on":""}">${l}</a>`).join("")}<a href="#help">고객센터</a><a href="#admin">운영자</a></nav>
+   <div style="display:grid;gap:34px;min-width:0">
+    <div class="myhead"><div><b>게스트 님</b><div style="font-size:13px;opacity:.8">${tier} · 누적 구매 ${won(spent)}</div></div><a class="btn or" href="#mood" style="height:42px">무드 진단하기</a></div>
+    <section id="ms-orders"><h3 style="font-size:19px;font-weight:900;margin-bottom:12px">주문 내역</h3>${orders.length?orders.slice(0,10).map(o=>{const d=new Date(o.at);return `<div class="oitem"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b class="num">${o.no}</b><span class="st ${stClass(o.status)}">${o.status}</span></div><span>${esc(o.items.map(x=>x.name).join(", "))}</span><div style="display:flex;justify-content:space-between;color:var(--muted);font-size:13px" class="num"><span>${d.getMonth()+1}/${d.getDate()} · ${mLabel(o.method)}</span><b style="color:var(--ink)">${won(o.total)}</b></div></div>`}).join(""):`<div class="box" style="text-align:center;color:var(--muted)">아직 주문 내역이 없어요</div>`}</section>
+    <section id="ms-coupon"><h3 style="font-size:19px;font-weight:900;margin-bottom:12px">쿠폰함 <span class="num" style="color:var(--orange);font-size:15px">${cpBox.filter(x=>!x.used).length}장</span></h3>
+     <form class="cpreg" id="cpReg"><label for="cpCode">쿠폰 코드 등록</label><div><input id="cpCode" placeholder="예: CATCH10" autocomplete="off" autocapitalize="characters" aria-label="쿠폰 코드"><button class="btn or" type="submit">등록</button></div></form>
+     <div class="cpbox">${cpBox.length?cpBox.map(x=>{const c=COUPONS[x.code],inf=CPINFO[x.code]||["",c.label,""],on=coupon===x.code,d=new Date(x.at);return `<div class="cpc ${x.used?"used":""} ${on?"on":""}"><div class="cpv"><b class="num">${inf[0]}</b><small>COUPON</small></div><div class="cpt"><b>${esc(c.label)}</b><span>${esc(inf[1])}</span><em>${esc(inf[2])} · <span class="num">${x.code}</span> · ${d.getMonth()+1}/${d.getDate()} 등록</em></div><button class="btn ${on?"":"dark"} sm" data-usecp="${x.code}" ${x.used?"disabled":""}>${x.used?"사용 완료":on?"적용 중":"사용하기"}</button></div>`}).join(""):`<div class="box" style="text-align:center;color:var(--muted)">아직 쿠폰이 없어요. 위에서 쿠폰 코드를 등록해 보세요</div>`}</div></section>
+    <section id="ms-wish"><h3 style="font-size:19px;font-weight:900;margin-bottom:12px">찜한 상품</h3>${wish.length?`<div class="grid">${wish.map(id=>P.find(p=>p.id===id)).filter(Boolean).map(p=>card(p)).join("")}</div>`:`<div class="box" style="text-align:center;color:var(--muted)">상품의 ♡를 누르면 여기에 모여요</div>`}</section>
+    <section id="ms-tier"><h3 style="font-size:19px;font-weight:900;margin-bottom:12px">멤버십 등급</h3><div class="tiers"><div class="tier"><b>Rookie</b><span style="color:var(--muted)">가입 즉시</span>적립 1% · 신규 10% 쿠폰</div><div class="tier"><b>Sub Heroine</b><span style="color:var(--muted)">누적 10만원</span>적립 3% · 신상 샘플</div><div class="tier" style="outline:2px solid var(--orange)"><b>Main Heroine</b><span style="color:var(--muted)">누적 30만원</span>적립 5% · 시크릿 세일</div><div class="tier"><b>Legend Heroine</b><span style="color:var(--muted)">누적 70만원</span>적립 7% · 생일 20% 쿠폰</div></div></section>
+    <section id="ms-creator" class="box"><h3>크리에이터 제휴</h3><p style="font-size:14px;color:var(--sub)">내 전용 코드로 팔로워가 구매하면 판매액의 10%를 매월 10일 정산해 드려요.</p>
+     <label class="fld"><span style="font-size:13px;font-weight:700">팔로워 수 <span class="num" id="cfolV"></span></span><input type="range" id="cfol" min="1000" max="200000" step="1000" value="20000"></label>
+     <label class="fld"><span style="font-size:13px;font-weight:700">코드 사용률 <span class="num" id="cconvV"></span></span><input type="range" id="cconv" min="0.1" max="3" step="0.1" value="0.8"></label>
+     <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:13px;color:var(--muted)" id="cOrders"></span><b class="num" style="font-size:24px;color:var(--orange)" id="cOut"></b></div>
+     <button class="btn dark" id="applyCreator">제휴 신청서 복사하기</button></section>
+   </div></div></div>`;
+  const cc=()=>{const f=+$("#cfol").value,cv=+$("#cconv").value,ord=Math.round(f*cv/100);$("#cfolV").textContent="· "+f.toLocaleString("ko-KR")+"명";$("#cconvV").textContent="· "+cv.toFixed(1)+"%";$("#cOut").textContent=won(ord*45000*0.10);$("#cOrders").textContent=`월 예상 주문 ${ord.toLocaleString("ko-KR")}건 · 예상 정산액`};
+  ["cfol","cconv"].forEach(id=>$("#"+id).oninput=cc);cc();
+  $("#cpReg").onsubmit=e=>{e.preventDefault();if(registerCoupon($("#cpCode").value))renderMy("coupon")};
+  V.my.querySelectorAll("[data-usecp]").forEach(b=>b.onclick=()=>useCoupon(b.dataset.usecp));
+  ["orders","coupon","wish","tier","creator"].forEach(k=>{const el=$("#ms-"+k);if(el)el.hidden=k!==myTab});
+  $("#applyCreator").onclick=()=>copy(`[Anime Heroine Makeup Lab 크리에이터 제휴 신청]\n활동명:\n채널 링크:\n팔로워 수: ${(+$("#cfol").value).toLocaleString("ko-KR")}\n주요 콘텐츠:\n희망 할인 코드:\n연락처:`,"신청서 양식을 복사했어요");
+}
+
+/* ===== 운영자 ===== */
+function renderAdmin(){renderSim();renderOrders();$("#setSS").value=S.smartstore;$("#setBank").value=S.bank;$("#setAcct").value=S.account;$("#setHolder").value=S.holder;$("#setHours").value=S.depositHours}
+$("#copyCsv").onclick=()=>orders.length?copy(ordersCSV(),"주문 CSV를 복사했어요"):toast("복사할 주문이 없어요");
+$("#clearOrders").onclick=()=>{const b=$("#clearOrders");if(b.dataset.c){orders=[];save("ah_orders",orders);renderOrders();b.textContent="테스트 주문 삭제";delete b.dataset.c;toast("주문을 모두 지웠어요")}else{b.dataset.c=1;b.textContent="한 번 더 누르면 삭제";setTimeout(()=>{b.textContent="테스트 주문 삭제";delete b.dataset.c},3000)}};
+$("#saveSettings").onclick=()=>{S.smartstore=$("#setSS").value.trim()||STORE.smartstore;S.bank=$("#setBank").value.trim();S.account=$("#setAcct").value.trim();S.holder=$("#setHolder").value.trim();S.depositHours=Math.max(1,+$("#setHours").value||24);save("ah_settings",{smartstore:S.smartstore,bank:S.bank,account:S.account,holder:S.holder,depositHours:S.depositHours});$("#footAcct").textContent=`${S.bank} ${S.account} (${S.holder})`;toast("결제 설정을 저장했어요")};
+
+/* ===== 챗봇 ===== */
+const BOT={"배송은 언제 와요?":"전 상품 무료배송이에요. 평일 오후 2시 전에 결제(입금 확인)되면 당일 출고하고, 보통 1~2일 안에 도착해요.","입금 확인은 언제 돼요?":()=>`${S.bank} ${S.account}(${S.holder})로 입금하시면 영업시간 기준 1시간 안에 확인해 드려요. 주문 후 ${S.depositHours}시간이 지나면 자동 취소돼요.`,"나한테 맞는 컬렉션은?":"여주 무드 진단으로 4문항만 답하면 어울리는 컬렉션과 세트를 추천해 드려요. 지금 열어 드릴게요!","컬렉션 컬러 차이가 궁금해요":"Black Orange는 번트 오렌지·브라운, Pink Romance는 더스티 로즈, Blue Moon은 미스티 라벤더 블루, Red Queen은 와인·로즈우드 계열이에요. 상품 상세에서 컬러를 바꿔 볼 수 있어요.","쿠폰은 어떻게 써요?":"신규 회원은 HEROINE10(10%), 기획전 기간엔 BLACKORANGE(4만원 이상 5,000원)를 장바구니 쿠폰 칸에 입력하세요.","교환·환불하고 싶어요":"미개봉 상품은 받은 날부터 7일 안에 교환·환불할 수 있어요. 마이페이지 주문 내역에서 주문번호를 확인해 고객센터로 알려 주세요.","상담원 연결":"평일 10:00~17:00에는 고객센터 02-6952-3817로 연락 주세요."};
+function botSay(who,t){const d=document.createElement("div");d.className="msg "+who;d.textContent=t;$("#botLog").appendChild(d);$("#botLog").scrollTop=1e6}
+function openBot(){if(!$("#botLog").children.length)botSay("b","안녕하세요, Anime Heroine Makeup Lab 상담 챗봇이에요 ✦ 궁금한 걸 골라 주세요.");
+  $("#botQ").innerHTML=Object.keys(BOT).map(q=>`<button class="chip" data-bq="${q}">${q}</button>`).join("");
+  $("#botQ").querySelectorAll("[data-bq]").forEach(b=>b.onclick=()=>{botSay("u",b.dataset.bq);const a=BOT[b.dataset.bq];setTimeout(()=>{botSay("b",typeof a==="function"?a():a);if(b.dataset.bq==="나한테 맞는 컬렉션은?")setTimeout(()=>{closeM();location.hash="#mood"},1300)},300)});
+  openM("botModal")}
+$("#botFab").onclick=openBot;
+
+
+/* ===== 룩북 · 브랜드 · 약관 (과제: 상세 페이지 확장) ===== */
+const LOOKS7=[
+ ["hero","LOOK 01","Chic Heroine","정면을 바라보는 시크한 눈빛. 번트 오렌지 음영과 촉촉한 코랄 립이 기본이에요.","#col-bo","Black Orange 컬렉션","72% 30%"],
+ ["tint","LOOK 02","Angel Glow Tint","리본 캡 틴트를 한 번 톡. 유리알 광이 오래 남는 글로우 립.","#list-lip","립 메이크업 보기","58% 40%"],
+ ["blush","LOOK 03","Soft Flush","브러시로 광대 위를 둥글게. 속에서 피어나는 듯한 홍조.","#list-cheek","페이스 메이크업 보기","48% 40%"],
+ ["eye","LOOK 04","Deep Gaze","눈꼬리만 진하게 빼는 오렌지 브라운 셰도. 애니 여주 눈매의 핵심.","#list-eye","아이 메이크업 보기","50% 50%"],
+ ["event","LOOK 05","Wink Moment","장난스러운 윙크와 미소. 이번 달 신규 회원 10% 이벤트 진행 중.","#event","이벤트 보기","52% 35%"],
+ ["event2","LOOK 06","Sweet Smile","4문항 무드 진단으로 나에게 맞는 여주 무드를 찾아보세요.","#mood","무드 진단하기","58% 40%"],
+ ["detail","LOOK 07","Cushion Routine","거울 앞 쿠션 퍼프로 가볍게 두드려 완성하는 물광 베이스.","#list-face","베이스 보기","55% 40%"]];
+function renderLookbook(){
+  V.lookbook.innerHTML=`<div class="wrap"><div class="page-h"><div class="crumb">홈 › 룩북</div><h1>Lookbook</h1><p>Black Orange 캠페인 화보 · 사진을 누르면 해당 제품으로 바로 이동해요</p></div>
+  <div class="lbk">${LOOKS7.map(([k,no,t,d,h,cta,pos],i)=>`<a class="lb ${i===0?"wide":""}" href="${h}"><img src="${slot(k)}" alt="${t}" loading="lazy" style="object-position:${pos}"><div class="lbt"><small>${no}</small><b>${t}</b><p>${d}</p><span>${cta} →</span></div></a>`).join("")}</div><div style="height:40px"></div></div>`;
+}
+function renderAbout(){
+  V.about.innerHTML=`<section class="hero" style="min-height:0"><div class="sl" style="min-height:440px;display:flex;align-items:flex-end"><img class="bg" src="${slot("hero")}" alt="" style="object-position:72% 30%"><div class="shade"></div><div class="wrap" style="position:relative;z-index:2;padding:130px 16px 40px"><span class="eyebrow">BRAND STORY</span><p style="font-family:var(--script);font-size:clamp(46px,7vw,86px);line-height:1">Your favorite heroine,<br>your real beauty.</p><button class="btn or" id="replayIntro3" style="margin-top:18px">▶ 브랜드 필름 보기</button></div></div></section>
+  <div class="wrap" style="max-width:1000px;padding-bottom:50px">
+   <section class="sec"><div class="sec-h"><h2>ABOUT</h2></div><p class="ab-lead">Anime Heroine Makeup Lab은 애니메이션 여주인공의 눈매와 분위기를 <b>현실에서 자연스럽게</b> 연출할 수 있도록 만든 메이크업 브랜드예요. 과하지 않은 컬러, 오래가는 제형, 리본 패키지로 ‘오늘은 내가 주인공’인 하루를 만들어요.</p></section>
+   <section class="sec"><div class="sec-h"><h2>OUR VALUES</h2></div><div class="abv">${[["01","Real, not cosplay","코스프레가 아닌 데일리. 실제 얼굴에 어울리는 채도로 조율해요."],["02","One product, four moods","같은 제품을 4가지 컬렉션 컬러로. 내 무드에 맞게 고르세요."],["03","Try before you buy","가상 메이크업과 무드 진단으로 사기 전에 먼저 체험해요."]].map(([n,t,d])=>`<div><small>${n}</small><b>${t}</b><p>${d}</p></div>`).join("")}</div></section>
+   <section class="sec"><div class="sec-h"><h2>COLLECTIONS</h2></div><div class="abc">${COLL.map(c=>`<a href="#col-${c.id}"><img src="flat_${c.id}.jpg" alt=""><span><b>${c.name}</b><em>${c.desc}</em></span></a>`).join("")}</div></section>
+  </div>`;
+}
+const LEGAL={
+ terms:["이용약관","Terms of Service",[["제1조 (목적)","이 약관은 Anime Heroine Makeup Lab(이하 ‘회사’)이 운영하는 온라인 쇼핑몰에서 제공하는 서비스의 이용 조건과 절차를 정해요."],["제2조 (주문과 결제)","이용자는 카드 결제, 무통장 계좌이체, 네이버 스마트스토어 중 하나로 결제할 수 있어요. 계좌이체는 주문 후 정해진 시간 안에 입금되지 않으면 자동 취소돼요."],["제3조 (배송)","전 상품 무료배송이며, 결제(입금) 확인 후 1~2영업일 안에 출고해요."],["제4조 (청약철회)","상품을 받은 날부터 7일 안에 교환·반품을 신청할 수 있어요. 단, 사용했거나 포장을 훼손한 화장품은 제외돼요."],["제5조 (분쟁 해결)","서비스 이용 중 문제가 생기면 고객센터로 먼저 연락해 주세요. 회사는 성실히 처리할게요."]]],
+ privacy:["개인정보처리방침","Privacy Policy",[["1. 수집 항목","이름, 휴대폰 번호, 배송 주소, 입금자명, 주문 내역"],["2. 이용 목적","주문 처리, 배송, 결제 확인, 고객 상담"],["3. 보관 기간","전자상거래법에 따라 주문·결제 기록은 5년간 보관한 뒤 파기해요."],["4. 제3자 제공","배송을 위해 택배사에 이름·연락처·주소를 제공해요. 그 밖에는 동의 없이 제공하지 않아요."],["5. 문의","개인정보 관련 문의는 고객센터(평일 10:00–17:00)로 연락해 주세요."]]]};
+function renderLegal(k){const [ko,en,items]=LEGAL[k];
+  V[k].innerHTML=`<div class="wrap" style="max-width:860px;padding-bottom:50px"><div class="page-h"><div class="crumb">홈 › ${ko}</div><h1>${en}</h1><p>${ko} · 시행일 2026년 12월 1일</p></div><div class="legal">${items.map(([t,d])=>`<section><h3>${t}</h3><p>${d}</p></section>`).join("")}</div><div class="r2" style="margin-top:22px"><a class="btn" href="#help">고객센터</a><a class="btn dark" href="#${k==="terms"?"privacy":"terms"}">${k==="terms"?"개인정보처리방침":"이용약관"} 보기</a></div></div>`}
+
+/* ===== 라우팅 ===== */
+let scrollTarget=null,myTab="orders";
+/* ===== 쿠폰함 ===== */
+let cpBox=load("ah_couponbox",[]);
+function saveBox(){save("ah_couponbox",cpBox);const n=cpBox.filter(x=>!x.used).length;["#cpBadge","#cpBadge2"].forEach(sl=>{const b=$(sl);if(b){b.textContent=n;b.hidden=!n}})}
+function registerCoupon(raw,quiet){
+  const code=String(raw||"").trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
+  if(!code){if(!quiet)toast("쿠폰 코드를 입력해 주세요");return false}
+  if(!COUPONS[code]){toast("존재하지 않는 쿠폰 코드예요");return false}
+  if(cpBox.some(x=>x.code===code)){toast("이미 쿠폰함에 있는 쿠폰이에요");return false}
+  cpBox.unshift({code,at:new Date().toISOString(),used:false});saveBox();toast("쿠폰함에 쿠폰이 들어왔어요 ♡");return true}
+function useCoupon(code){coupon=code;persist();toast(`${COUPONS[code].label} 쿠폰을 장바구니에 적용했어요`);location.hash="#cart"}
+function couponLink(){ // ?coupon=CODE 또는 #coupon=CODE 로 들어오면 자동 등록
+  let code=null;
+  try{const q=new URLSearchParams(location.search).get("coupon");if(q)code=q}catch(e){}
+  const m=location.hash.match(/^#coupon=([^&]+)/);if(m)code=decodeURIComponent(m[1]);
+  if(!code)return false;
+  registerCoupon(code,true);
+  try{if(location.search.includes("coupon=")){const u=new URL(location.href);u.searchParams.delete("coupon");history.replaceState(null,"",u.pathname+u.search+"#my-coupon")}else history.replaceState(null,"","#my-coupon")}catch(e){location.hash="#my-coupon"}
+  return true}
+function route(){
+  if(/^#coupon=/.test(location.hash)){couponLink()}
+  let h=(location.hash||"#home").slice(1)||"home",v=h,arg=null,arg2=null;
+  if(/^[ms]\d+$/.test(h)){v="product";arg=h}
+  else if(h.startsWith("list-")){v="list";arg=h.slice(5)}
+  else if(/^my-(wish|tier|creator|coupon)$/.test(h)){v="my";arg=h.slice(3)}
+  else if(h.startsWith("col-")){v="list";const parts=h.slice(4).split("-");arg2=parts[0];arg=parts[1]||"all";if(!CN(arg2)){arg2=null}}
+  if(!V[v])v="home";
+  Object.entries(V).forEach(([k,el])=>el.hidden=k!==v);
+  document.body.dataset.view=v;document.body.classList.toggle("pdview",v==="product");
+  $("#mbar").hidden=true;onScroll();
+  document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav===v));
+  document.querySelectorAll("[data-tab]").forEach(a=>a.classList.toggle("on",a.dataset.tab===(v==="my"&&arg==="coupon"?"coupon":v)));
+  ({home:renderHome,list:()=>renderList(arg||"all",arg2),product:()=>renderPD(arg),tryon:renderTryon,mood:renderMood,special:renderSpecial,event:renderEvent,help:renderHelp,cart:renderCart,checkout:renderCO,done:renderDone,my:()=>renderMy(arg),admin:renderAdmin,lookbook:renderLookbook,about:renderAbout,terms:()=>renderLegal("terms"),privacy:()=>renderLegal("privacy")}[v])();
+  const hh="#"+h;document.querySelectorAll("#mnav a").forEach(a=>{const on=a.getAttribute("href")===hh||(hh==="#my"&&false);a.classList.toggle("on",on);if(on)a.scrollIntoView({inline:"center",block:"nearest"})});
+  closeM();paintEyes();
+  if(scrollTarget){const id=scrollTarget;scrollTarget=null;setTimeout(()=>{const el=document.getElementById(id);if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-120,behavior:"smooth"})},80)}else window.scrollTo(0,0);
+}
+function onScroll(){const y=scrollY;$("#hd").classList.toggle("top",y<40);$("#hd").classList.toggle("scrolled",y>=34);$("#toTop").classList.toggle("show",y>600)}
+addEventListener("scroll",onScroll,{passive:true});
+
+/* ===== 이벤트 위임 ===== */
+document.addEventListener("click",e=>{
+  const sw=e.target.closest("[data-sw]");if(sw){e.preventDefault();e.stopPropagation();const pc=sw.closest(".pc"),p=P.find(x=>x.id===pc.dataset.go);pc.dataset.col=sw.dataset.sw;pc.querySelector(".pimg").src=img(p,sw.dataset.sw);pc.querySelector(".cn").textContent=CN(sw.dataset.sw).name;pc.querySelectorAll("[data-sw]").forEach(x=>x.classList.toggle("on",x===sw));return}
+  const add=e.target.closest("[data-add]");if(add){e.preventDefault();e.stopPropagation();const pc=add.closest(".pc");addCart(add.dataset.add,pc?pc.dataset.col:null);return}
+  const lk=e.target.closest("[data-like]");if(lk){e.preventDefault();e.stopPropagation();toggleWish(lk.dataset.like);const on=wish.includes(lk.dataset.like);lk.innerHTML=on?I.heartF:I.heart;lk.setAttribute("aria-pressed",on);return}
+  if(e.target.closest("[data-close]")){closeM()}
+  const kw=e.target.closest("[data-kw]");if(kw){listQ=kw.dataset.kw;closeM();if(location.hash==="#list-search")route();else location.hash="#list-search";return}
+  const pk=e.target.closest("[data-pick]");if(pk)mood={step:"result",qi:0,score:{},pick:pk.dataset.pick};
+  const mt=e.target.closest("[data-mytab]");if(mt){scrollTarget="ms-"+mt.dataset.mytab;if(location.hash==="#my"){e.preventDefault();route();return}}
+  const ca=e.target.closest("a[data-col]");if(ca)pdCol=ca.dataset.col;
+  if(e.target.closest("#replayIntro,#replayIntro2,#replayIntro3")){e.preventDefault();closeM();playIntro();return}
+  const go=e.target.closest(".pc[data-go]");if(go&&!e.target.closest("a,button")){pdCol=go.dataset.col;location.hash="#"+go.dataset.go;return}
+  if(e.target.closest(".drawer a"))closeM();
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeM();if(e.key==="Enter"&&e.target.matches(".pc[data-go]")){pdCol=e.target.dataset.col;location.hash="#"+e.target.dataset.go}});
+$("#scrim").onclick=closeM;
+$("#toTop").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+$("#footAcct").textContent=`${S.bank} ${S.account} (${S.holder})`;
+persist();
+try{history.scrollRestoration="manual"}catch(e){}
+addEventListener("hashchange",route);
+couponLink();saveBox();
+route();
+
+</script>
+<style>
+/* ===== 브랜드 인트로 필름 (18초) : 전체 화면 사진 + 카메라 무브, 뿌연 효과 없이 ===== */
+body.intro{overflow:hidden}
+.intro{position:fixed;inset:0;z-index:1000;background:#000;color:#fff;overflow:hidden;transition:opacity .9s}
+.intro.out{opacity:0;pointer-events:none}
+.intro canvas{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.i-sc{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;pointer-events:none;overflow:hidden}
+.intro[data-s="2"] .s2,.intro[data-s="3"] .s3,.intro[data-s="4"] .s4,.intro[data-s="5"] .s5{opacity:1}
+.kb{position:absolute;inset:0;transform-origin:50% 40%}
+.kb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.s2 .kb{transform:scale(1.14);transition:transform 5s cubic-bezier(.2,.6,.2,1)}
+.intro[data-s="2"] .s2 .kb{transform:scale(1)}
+.s2 .edge{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent 30%)}
+.glint{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;background:radial-gradient(circle,#fff 0,rgba(255,215,180,.95) 22%,transparent 62%);opacity:0;transform:scale(.2)}
+.glint::before,.glint::after{content:"";position:absolute;left:50%;top:50%;width:54px;height:1.5px;margin:-.75px 0 0 -27px;background:linear-gradient(90deg,transparent,#fff,transparent)}
+.glint::after{transform:rotate(90deg)}
+.intro[data-s="2"] .glint{animation:glint 1.3s 1.6s ease-out both}
+.intro[data-s="2"] .glint+.glint{animation-delay:1.9s}
+@keyframes glint{40%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.6) rotate(45deg)}}
+.cap{position:absolute;left:0;right:0;bottom:8%;text-align:center;font-family:var(--serif);letter-spacing:.34em;font-size:12px;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.6);z-index:3}
+@media (min-width:768px){.cap{font-size:14px}}
+.s3 .kb{transform:scale(1.16) translateX(3%);transition:transform 4.4s cubic-bezier(.3,.5,.3,1)}
+.intro[data-s="3"] .s3 .kb{transform:scale(1.02) translateX(-2%)}
+.s3 .edge{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.6),transparent 45%),linear-gradient(0deg,rgba(0,0,0,.5),transparent 30%)}
+.lbls{position:absolute;left:6%;top:50%;transform:translateY(-50%);display:grid;gap:14px;z-index:3}
+.lbls span{font-family:var(--serif);letter-spacing:.22em;font-size:clamp(11px,1.3vw,15px);opacity:0;transform:translateX(-16px);display:flex;align-items:center;gap:10px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.lbls span::before{content:"✦";color:var(--orange)}
+.intro[data-s="3"] .lbls span{animation:lbl .8s var(--d) cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes lbl{to{opacity:1;transform:none}}
+.s4 .real{position:absolute;inset:0;clip-path:inset(0 100% 0 0);transition:clip-path 1.8s 1.1s cubic-bezier(.65,0,.25,1)}
+.intro[data-s="4"] .s4 .real{clip-path:inset(0 0 0 0)}
+.s4 .real img{width:100%;height:100%;object-fit:cover;object-position:62% 25%;transform:scale(1.08);transition:transform 4s 1.1s}
+.intro[data-s="4"] .s4 .real img{transform:scale(1)}
+.s4 .k4{transform:scale(1.12);transition:transform 4s cubic-bezier(.3,.5,.3,1)}
+.intro[data-s="4"] .s4 .k4{transform:scale(1)}
+.s4 .rl{font-family:var(--serif);font-weight:400;letter-spacing:.34em;font-size:13px}
+.s4 .rl{position:absolute;left:0;right:0;bottom:9%;text-align:center;opacity:0;transition:opacity 1s 2.4s;z-index:3;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.intro[data-s="4"] .s4 .rl{opacity:1}
+.s4 .rl em{font-style:normal;color:var(--orange)}
+.s4 svg{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.s4 path{fill:none;stroke:url(#ribG);stroke-width:10;stroke-linecap:round;stroke-dasharray:2600;stroke-dashoffset:2600}
+.intro[data-s="4"] .s4 path{animation:rib 2.2s .9s cubic-bezier(.5,0,.2,1) forwards}
+@keyframes rib{70%{opacity:1}to{stroke-dashoffset:-500;opacity:0}}
+.s5{display:grid;place-items:center;text-align:center;background:#050304}
+.s5 .glow{position:absolute;width:56vmin;height:56vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,122,48,.32),rgba(255,122,48,.06) 45%,transparent 68%);transform:scale(.4);opacity:0;transition:transform 2.4s cubic-bezier(.2,.7,.2,1),opacity 1.4s}
+.intro[data-s="5"] .s5 .glow{transform:scale(1);opacity:1}
+.ilogo{position:relative;display:grid;justify-items:center;gap:6px;padding:0 20px}
+.ilogo svg{width:64px;height:32px;opacity:0;transform:translateY(10px);transition:1s .3s}
+.ilogo b{font-family:var(--serif);font-weight:500;font-size:clamp(26px,5.4vw,64px);letter-spacing:.42em;margin-right:-.42em;opacity:0;transition:opacity 1.3s,letter-spacing 2.6s cubic-bezier(.2,.7,.2,1)}
+.ilogo b:nth-of-type(2){transition-delay:.3s}
+.intro[data-s="5"] .ilogo b{opacity:1;letter-spacing:.16em;margin-right:-.16em}
+.intro[data-s="5"] .ilogo svg{opacity:1;transform:none}
+.ilogo .line{width:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:14px 0;transition:width 1.6s 1s}
+.intro[data-s="5"] .ilogo .line{width:min(70vw,520px)}
+.ilogo p{font-family:var(--serif);font-style:italic;font-size:clamp(13px,1.8vw,19px);letter-spacing:.14em;color:#f6dccb;opacity:0;transform:translateY(8px);transition:1.1s 1.5s}
+.intro[data-s="5"] .ilogo p{opacity:1;transform:none}
+.flare{position:absolute;left:50%;top:50%;width:120vw;height:1px;margin-left:-60vw;background:linear-gradient(90deg,transparent,rgba(255,220,190,.95) 50%,transparent);opacity:0}
+.intro[data-s="5"] .flare{animation:flare 1.4s 2.3s ease-out}
+@keyframes flare{30%{opacity:1}100%{opacity:0;transform:scaleX(1.25)}}
+.i-ui{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;padding-top:calc(18px + env(safe-area-inset-top));z-index:6;font-family:var(--serif);letter-spacing:.24em;font-size:11px;color:rgba(255,230,215,.85)}
+.i-ui button{color:#fff;font-family:var(--serif);letter-spacing:.2em;font-size:13px;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 16px;background:rgba(0,0,0,.25);pointer-events:auto}
+.i-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.1);z-index:6}
+.i-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--gold))}
+.film-btn{display:inline-flex;align-items:center;gap:10px;margin:34px 0 0 10px;height:54px;padding:0 22px;border-radius:999px;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-family:var(--serif);letter-spacing:.12em;font-size:14px;color:#fff;vertical-align:top}
+.film-btn i{width:28px;height:28px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-style:normal;font-size:11px}
+</style>
+<div class="intro" id="intro" hidden role="dialog" aria-label="Anime Heroine Makeup Lab 브랜드 인트로">
+  <div class="i-sc s2"><div class="kb" id="iFaceKb"><img id="iFace" src="hero_model.jpg" alt="" style="object-position:30% 28%"><span class="glint" id="g1"></span><span class="glint" id="g2"></span></div><div class="edge"></div><span class="cap">THE HEROINE APPEARS</span></div>
+  <div class="i-sc s3"><div class="kb"><img src="scene_flat.jpg" alt="" style="object-position:45% 50%"></div><div class="edge"></div>
+    <div class="lbls"><span style="--d:.5s">EYESHADOW PALETTE</span><span style="--d:.9s">GLOW LIP TINT</span><span style="--d:1.3s">RIBBON BLUSH</span><span style="--d:1.7s">JEWEL SINGLE SHADOW</span><span style="--d:2.1s">SLIM LINER</span></div>
+    <span class="cap">COSMETICS COME TO LIFE</span></div>
+  <div class="i-sc s4"><div class="kb k4"><img src="scene_flat.jpg" alt="" style="object-position:40% 60%"></div>
+    <div class="real"><img src="flat_bo.jpg" alt="" style="object-position:40% 55%"></div>
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ribG" x1="0" x2="1"><stop offset="0" stop-color="#ff7a30" stop-opacity="0"/><stop offset=".3" stop-color="#ff7a30"/><stop offset=".7" stop-color="#ffc08a"/><stop offset="1" stop-color="#ff7a30" stop-opacity="0"/></linearGradient></defs><path d="M-100 640 C 250 380, 480 820, 800 520 S 1300 180, 1700 380"/></svg>
+    <div class="rl">FROM ANIME <em>✦</em> TO REALITY</div></div>
+  <div class="i-sc s5"><div class="glow"></div><span class="flare"></span>
+    <div class="ilogo"><svg viewBox="0 0 60 30" aria-hidden="true"><path d="M30 14 C22 2 6 4 8 13 C10 21 24 19 30 14Z M30 14 C38 2 54 4 52 13 C50 21 36 19 30 14Z" fill="none" stroke="#e8b98c" stroke-width="1.6"/><path d="M28 16 L22 28 M32 16 L38 28" stroke="#e8b98c" stroke-width="1.6" stroke-linecap="round"/></svg><b>ANIME HEROINE</b><b>MAKEUP LAB</b><span class="line"></span><p>“YOUR FAVORITE HEROINE, YOUR REAL BEAUTY.”</p></div></div>
+  <canvas id="introCv"></canvas>
+  <div class="i-ui"><span>BLACK ORANGE COLLECTION</span><button id="introSkip">SKIP ›</button></div>
+  <div class="i-bar"><i id="introBar"></i></div>
+</div>
+<script>
+/* ===== 인트로 타임라인 ===== */
+let introRAF=null,introTimers=[];
+function placeGlints(){/* object-fit:cover 사진에서 눈 위치(원본 좌표)를 화면 좌표로 */
+  const kb=$("#iFaceKb"),W=kb.clientWidth,H=kb.clientHeight,w=827,h=1122,s=Math.max(W/w,H/h),ox=(W-w*s)*.30,oy=(H-h*s)*.28;
+  [[107,300,"#g1"],[280,333,"#g2"]].forEach(([x,y,id])=>{const g=$(id);g.style.left=(ox+x*s)+"px";g.style.top=(oy+y*s)+"px"})}
+function playIntro(){
+  const el=$("#intro"),cv=$("#introCv"),x=cv.getContext("2d");
+  introTimers.forEach(clearTimeout);introTimers=[];cancelAnimationFrame(introRAF);
+  el.hidden=false;el.classList.remove("out");el.dataset.s="1";document.body.classList.add("intro");placeGlints();
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const D=reduce?3500:18500,t0=performance.now(),at=(ms,f)=>introTimers.push(setTimeout(f,ms));
+  if(reduce)el.dataset.s="5";else{at(2800,()=>el.dataset.s="2");at(6600,()=>el.dataset.s="3");at(10700,()=>el.dataset.s="4");at(14700,()=>el.dataset.s="5")}
+  at(D,closeIntro);
+  const parts=[],R=Math.random;
+  const fit=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;placeGlints()};fit();addEventListener("resize",fit);
+  function frame(now){
+    const t=(now-t0)/1000,W=cv.width,H=cv.height,dpr=devicePixelRatio,s=+el.dataset.s;
+    x.clearRect(0,0,W,H);
+    if(s===1){ /* 어둠 속 작은 불빛이 점점 커지는 장면 */
+      const k=Math.min(1,t/2.6),r=Math.min(W,H)*(.006+k*.16);
+      const g=x.createRadialGradient(W/2,H/2,0,W/2,H/2,r);g.addColorStop(0,"rgba(255,236,214,1)");g.addColorStop(.18,"rgba(255,150,80,.85)");g.addColorStop(1,"rgba(255,122,48,0)");x.fillStyle=g;x.beginPath();x.arc(W/2,H/2,r,0,7);x.fill();
+      const ly=H*.72;const lg=x.createLinearGradient(0,0,W,0);lg.addColorStop(0,"rgba(255,140,70,0)");lg.addColorStop(.5,`rgba(255,170,110,${.55*k})`);lg.addColorStop(1,"rgba(255,140,70,0)");x.fillStyle=lg;x.fillRect(0,ly,W,1.5*dpr)}
+    const want=s===1?Math.min(140,t*60):s===5?90:60;
+    while(parts.length<want){const a=R()*Math.PI*2,d=R()*Math.min(W,H)*.04;parts.push({x:W/2+Math.cos(a)*d,y:H/2+Math.sin(a)*d,vx:(R()-.5)*1.6*dpr,vy:(-R()*1-.25)*dpr,r:(R()*1.3+.5)*dpr,l:R()*5+3,b:R(),tw:R()*6})}
+    for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vx*=.994;p.l-=1/60;if(p.l<=0||p.y<-10){Object.assign(p,{x:R()*W,y:H+8,vx:(R()-.5)*.6*dpr,vy:(-R()*.8-.25)*dpr,l:R()*5+3})}
+      const al=Math.min(1,p.l/1.5)*(.55+.45*Math.sin(t*3+p.tw));
+      x.fillStyle=`rgba(255,${200+p.b*55|0},${150+p.b*90|0},${al})`;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();
+      if(p.b>.86){x.strokeStyle=`rgba(255,235,215,${al*.8})`;x.lineWidth=.7*dpr;x.beginPath();x.moveTo(p.x-p.r*4,p.y);x.lineTo(p.x+p.r*4,p.y);x.moveTo(p.x,p.y-p.r*4);x.lineTo(p.x,p.y+p.r*4);x.stroke()}}
+    $("#introBar").style.width=Math.min(100,(now-t0)/D*100)+"%";
+    introRAF=requestAnimationFrame(frame);
+  }
+  introRAF=requestAnimationFrame(frame);
+}
+function closeIntro(){const el=$("#intro");if(el.hidden)return;el.classList.add("out");document.body.classList.remove("intro");try{localStorage.setItem("ah_intro","1")}catch(e){}introTimers.forEach(clearTimeout);setTimeout(()=>{el.hidden=true;cancelAnimationFrame(introRAF)},900)}
+$("#introSkip").onclick=closeIntro;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#intro").hidden)closeIntro()});
+let seen=false;try{seen=localStorage.getItem("ah_intro")==="1"}catch(e){}
+if(!seen&&!location.hash.slice(1).replace("home",""))playIntro();
+</script>
+
+
+</body>
+</html>
