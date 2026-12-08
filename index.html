@@ -1661,18 +1661,68 @@ body.intro{overflow:hidden}
 .i-ui button{color:#fff;font-family:var(--serif);letter-spacing:.2em;font-size:13px;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 16px;background:rgba(0,0,0,.25);pointer-events:auto}
 .i-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.1);z-index:6}
 .i-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--gold))}
+
+/* --- 인트로 v2: 비포/애프터 · 메이크업 몽타주 · 윙크 --- */
+.s2 .kb{transform:scale(1.1);transition:transform 5s cubic-bezier(.2,.6,.2,1)}
+.intro[data-s="2"] .s2 .kb{transform:scale(1)}
+.s2 img,.s2 .after img{object-position:72% 32%}
+.s2 .after{position:absolute;inset:0;clip-path:inset(0 100% 0 0);transform:scale(1.1);transition:clip-path 2.2s 1.4s cubic-bezier(.65,0,.25,1),transform 5s cubic-bezier(.2,.6,.2,1)}
+.s2 .after img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.intro[data-s="2"] .s2 .after{clip-path:inset(0 0 0 0);transform:scale(1)}
+.s2 .sweep{position:absolute;top:0;bottom:0;left:0;width:3px;margin-left:-1.5px;background:linear-gradient(180deg,transparent,#ffd9b8 20%,#fff 50%,#ffd9b8 80%,transparent);box-shadow:0 0 24px 6px rgba(255,150,80,.55);opacity:0;z-index:2}
+.intro[data-s="2"] .s2 .sweep{animation:sweep 2.2s 1.4s cubic-bezier(.65,0,.25,1) forwards}
+@keyframes sweep{0%{left:0;opacity:1}92%{opacity:1}100%{left:100%;opacity:0}}
+.ba{position:absolute;top:calc(64px + env(safe-area-inset-top));z-index:3;font-family:var(--serif);letter-spacing:.3em;font-size:12px;padding:6px 12px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(0,0,0,.3);transition:opacity .6s}
+.ba.b1{left:20px;opacity:0;transition-delay:.4s}.ba.b2{right:20px;opacity:0;transition-delay:3.4s;border-color:var(--orange);color:#ffd2b4}
+.intro[data-s="2"] .ba{opacity:1}
+.intro[data-s="2"] .ba.b1{animation:bafade 1s 3.2s forwards}
+@keyframes bafade{to{opacity:0}}
+.cap em{font-style:normal;color:var(--orange)}
+.s3 .shot{position:absolute;inset:0;opacity:0;transition:opacity .55s ease}
+.s3 .shot.on{opacity:1}
+.s3 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 2.2s cubic-bezier(.2,.6,.2,1)}
+.s3 .shot.on img{transform:scale(1)}
+.s3 .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.72),transparent 42%),linear-gradient(90deg,rgba(0,0,0,.35),transparent 50%)}
+.s3 .shot p{position:absolute;left:7%;bottom:11%;z-index:2;display:grid;gap:6px;font-size:clamp(20px,3.6vw,38px);font-weight:700;letter-spacing:-.01em;opacity:0;transform:translateY(16px);transition:opacity .6s .25s,transform .8s .25s cubic-bezier(.2,.7,.2,1);text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.s3 .shot p small{font-family:var(--serif);font-weight:400;font-size:12px;letter-spacing:.32em;color:var(--orange2)}
+.s3 .shot.on p{opacity:1;transform:none}
+.s4 .edge{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent 35%)}
+
+/* --- 인트로 v3: 메이크업 브이로그 몽타주 (비포 → 스킨케어 → 베이스 → 블러셔 → 아이 → 립 → 애프터) --- */
+.mt{background:#000}
+.mshot{position:absolute;inset:0;opacity:0;transition:opacity .6s ease;overflow:hidden}
+.mshot.on{opacity:1;z-index:1}
+.mshot .bg{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(26px) brightness(.45) saturate(1.1)}
+.mshot .fg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scale(1);transition:transform 2.4s cubic-bezier(.2,.6,.2,1);filter:contrast(1.04)}
+.mshot.on .fg{transform:scale(1.06)}
+.mshot .lb{display:none}
+@media (max-aspect-ratio:1/1){
+  .mshot .fg{inset:auto;top:46%;left:50%;height:64%;width:auto;max-width:none;object-fit:initial;transform-origin:var(--mx) 50%;transform:translate(calc(-1 * var(--mx)),-50%) scale(1);border-radius:2px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .mshot.on .fg{transform:translate(calc(-1 * var(--mx)),-50%) scale(1.07)}
+  .mshot .lb{display:block;background:none!important;padding:0!important;border-radius:0;box-shadow:none;position:absolute;left:24px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:2;font-family:var(--serif);font-style:italic;font-size:34px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55);opacity:0;transform:translateY(12px);transition:opacity .6s .3s,transform .8s .3s}
+  .mshot .lb::after{content:"";display:block;width:90px;height:1px;margin-top:6px;background:rgba(255,255,255,.7)}
+  .mshot.on .lb{opacity:1;transform:none}
+}
+.rec{position:absolute;left:20px;top:calc(62px + env(safe-area-inset-top));z-index:5;display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:12px;letter-spacing:.2em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.rec i{width:9px;height:9px;border-radius:50%;background:#ff3b30;box-shadow:0 0 10px #ff3b30;animation:recb 1s steps(2) infinite}
+@keyframes recb{50%{opacity:.2}}
+.steps{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));z-index:5;display:flex;justify-content:center;gap:8px}
+.steps b{width:22px;height:2px;background:rgba(255,255,255,.28);transition:background .4s,width .4s}
+.steps b.on{width:40px;background:var(--orange)}
 .film-btn{display:inline-flex;align-items:center;gap:10px;margin:34px 0 0 10px;height:54px;padding:0 22px;border-radius:999px;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-family:var(--serif);letter-spacing:.12em;font-size:14px;color:#fff;vertical-align:top}
 .film-btn i{width:28px;height:28px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-style:normal;font-size:11px}
 </style>
 <div class="intro" id="intro" hidden role="dialog" aria-label="Anime Heroine Makeup Lab 브랜드 인트로">
-  <div class="i-sc s2"><div class="kb" id="iFaceKb"><img id="iFace" src="hero_model.jpg" alt="" style="object-position:30% 28%"><span class="glint" id="g1"></span><span class="glint" id="g2"></span></div><div class="edge"></div><span class="cap">THE HEROINE APPEARS</span></div>
-  <div class="i-sc s3"><div class="kb"><img src="scene_flat.jpg" alt="" style="object-position:45% 50%"></div><div class="edge"></div>
-    <div class="lbls"><span style="--d:.5s">EYESHADOW PALETTE</span><span style="--d:.9s">GLOW LIP TINT</span><span style="--d:1.3s">RIBBON BLUSH</span><span style="--d:1.7s">JEWEL SINGLE SHADOW</span><span style="--d:2.1s">SLIM LINER</span></div>
-    <span class="cap">COSMETICS COME TO LIFE</span></div>
-  <div class="i-sc s4"><div class="kb k4"><img src="scene_flat.jpg" alt="" style="object-position:40% 60%"></div>
-    <div class="real"><img src="flat_bo.jpg" alt="" style="object-position:40% 55%"></div>
-    <svg viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ribG" x1="0" x2="1"><stop offset="0" stop-color="#ff7a30" stop-opacity="0"/><stop offset=".3" stop-color="#ff7a30"/><stop offset=".7" stop-color="#ffc08a"/><stop offset="1" stop-color="#ff7a30" stop-opacity="0"/></linearGradient></defs><path d="M-100 640 C 250 380, 480 820, 800 520 S 1300 180, 1700 380"/></svg>
-    <div class="rl">FROM ANIME <em>✦</em> TO REALITY</div></div>
+  <div class="i-sc s2 mt">
+    <div class="mshot" data-n="1" style="--mx:40%"><img class="bg" src="st_before.jpg" alt=""><img class="fg" src="st_before.jpg" alt="Before"><em class="lb">Before</em></div>
+    <div class="mshot" data-n="2" style="--mx:58%"><img class="bg" src="st_skincare.jpg" alt=""><img class="fg" src="st_skincare.jpg" alt="Skin care"><em class="lb">Skin care</em></div>
+    <div class="mshot" data-n="3" style="--mx:46%"><img class="bg" src="st_base.jpg" alt=""><img class="fg" src="st_base.jpg" alt="Base Makeup"><em class="lb">Base Makeup</em></div>
+    <div class="mshot" data-n="4" style="--mx:57%"><img class="bg" src="st_blush.jpg" alt=""><img class="fg" src="st_blush.jpg" alt="Blusher"><em class="lb">Blusher</em></div>
+    <div class="mshot" data-n="5" style="--mx:47%"><img class="bg" src="st_eye.jpg" alt=""><img class="fg" src="st_eye.jpg" alt="Eye Makeup"><em class="lb">Eye Makeup</em></div>
+    <div class="mshot" data-n="6" style="--mx:40%"><img class="bg" src="st_lip.jpg" alt=""><img class="fg" src="st_lip.jpg" alt="Lip ♡"><em class="lb">Lip ♡</em></div>
+    <div class="mshot" data-n="7" style="--mx:33%"><img class="bg" src="st_after.jpg" alt=""><img class="fg" src="st_after.jpg" alt="After ♡"><em class="lb">After ♡</em></div>
+    <div class="rec"><i></i>REC <span id="recT">00:00:00</span></div><div class="steps"><b data-n="1"></b><b data-n="2"></b><b data-n="3"></b><b data-n="4"></b><b data-n="5"></b><b data-n="6"></b><b data-n="7"></b></div>
+  </div>
   <div class="i-sc s5"><div class="glow"></div><span class="flare"></span>
     <div class="ilogo"><svg viewBox="0 0 60 30" aria-hidden="true"><path d="M30 14 C22 2 6 4 8 13 C10 21 24 19 30 14Z M30 14 C38 2 54 4 52 13 C50 21 36 19 30 14Z" fill="none" stroke="#e8b98c" stroke-width="1.6"/><path d="M28 16 L22 28 M32 16 L38 28" stroke="#e8b98c" stroke-width="1.6" stroke-linecap="round"/></svg><b>ANIME HEROINE</b><b>MAKEUP LAB</b><span class="line"></span><p>“YOUR FAVORITE HEROINE, YOUR REAL BEAUTY.”</p></div></div>
   <canvas id="introCv"></canvas>
@@ -1688,13 +1738,13 @@ function placeGlints(){/* object-fit:cover 사진에서 눈 위치(원본 좌표
 function playIntro(){
   const el=$("#intro"),cv=$("#introCv"),x=cv.getContext("2d");
   introTimers.forEach(clearTimeout);introTimers=[];cancelAnimationFrame(introRAF);
-  el.hidden=false;el.classList.remove("out");el.dataset.s="1";document.body.classList.add("intro");placeGlints();
+  el.hidden=false;el.classList.remove("out");el.dataset.s="1";document.body.classList.add("intro");el.querySelectorAll(".mshot,.steps b").forEach(x=>x.classList.remove("on"));
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const D=reduce?3500:18500,t0=performance.now(),at=(ms,f)=>introTimers.push(setTimeout(f,ms));
-  if(reduce)el.dataset.s="5";else{at(2800,()=>el.dataset.s="2");at(6600,()=>el.dataset.s="3");at(10700,()=>el.dataset.s="4");at(14700,()=>el.dataset.s="5")}
+  const D=reduce?3500:19800,t0=performance.now(),at=(ms,f)=>introTimers.push(setTimeout(f,ms));
+  if(reduce)el.dataset.s="5";else{at(2200,()=>el.dataset.s="2");const sh=[...el.querySelectorAll(".mshot")],dots=[...el.querySelectorAll(".steps b")],rt=$("#recT");sh.forEach((x,i)=>at(2200+i*1900,()=>{sh.forEach(y=>y.classList.toggle("on",y===x));dots.forEach((d,j)=>d.classList.toggle("on",j===i))}));const t1=performance.now()+2200,tick=()=>{const v=Math.max(0,(performance.now()-t1)/1000|0);if(rt)rt.textContent="00:00:"+String(v).padStart(2,"0");if(el.dataset.s==="2")introTimers.push(setTimeout(tick,250))};at(2200,tick);at(2200+7*1900,()=>el.dataset.s="5")}
   at(D,closeIntro);
   const parts=[],R=Math.random;
-  const fit=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;placeGlints()};fit();addEventListener("resize",fit);
+  const fit=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio};fit();addEventListener("resize",fit);
   function frame(now){
     const t=(now-t0)/1000,W=cv.width,H=cv.height,dpr=devicePixelRatio,s=+el.dataset.s;
     x.clearRect(0,0,W,H);
@@ -1713,11 +1763,12 @@ function playIntro(){
   }
   introRAF=requestAnimationFrame(frame);
 }
-function closeIntro(){const el=$("#intro");if(el.hidden)return;el.classList.add("out");document.body.classList.remove("intro");try{localStorage.setItem("ah_intro","1")}catch(e){}introTimers.forEach(clearTimeout);setTimeout(()=>{el.hidden=true;cancelAnimationFrame(introRAF)},900)}
+function closeIntro(){const el=$("#intro");if(el.hidden)return;el.classList.add("out");document.body.classList.remove("intro");try{sessionStorage.setItem("ah_intro_s","1")}catch(e){}introTimers.forEach(clearTimeout);setTimeout(()=>{el.hidden=true;cancelAnimationFrame(introRAF)},900)}
 $("#introSkip").onclick=closeIntro;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#intro").hidden)closeIntro()});
-let seen=false;try{seen=localStorage.getItem("ah_intro")==="1"}catch(e){}
-if(!seen&&!location.hash.slice(1).replace("home",""))playIntro();
+/* 쇼핑몰에 들어올 때마다(브라우저 탭당 1번) 자동 재생 · 쿠폰 링크/다른 페이지로 바로 들어온 경우는 생략 */
+let seen=false;try{seen=sessionStorage.getItem("ah_intro_s")==="1"}catch(e){}
+if(!seen&&!location.hash.slice(1).replace("home","")&&!/coupon=/.test(location.search))playIntro();
 </script>
 
 
