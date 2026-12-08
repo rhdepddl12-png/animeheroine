@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini Game | Anime Heroine Makeup Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#0a0807; --glow:#e8692c; --rose:#d98a8f; --rose-soft:#f2c6c2; --line:rgba(255,255,255,.12); }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: "Noto Sans KR", -apple-system, sans-serif; font-weight: 300; color: #f4eeea; min-height: 100vh;
+    background:
+      radial-gradient(60% 40% at 0% 100%, rgba(232,105,44,.30), transparent 70%),
+      radial-gradient(50% 30% at 100% 10%, rgba(217,138,143,.12), transparent 70%), var(--ink);
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px 48px; }
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; }
+  .logo { font-family: "Cormorant Garamond", serif; font-size: 18px; letter-spacing: .5px; }
+  .logo i { color: var(--rose-soft); }
+  .home { font-size: 12.5px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(242,198,194,.35); }
+  .head { text-align: center; padding: 28px 0 26px; }
+  .eyebrow { font-size: 11px; letter-spacing: 5px; color: #bfb3ad; text-transform: uppercase; }
+  h1 { font-family: "Cormorant Garamond", serif; font-weight: 400; font-size: clamp(40px, 7vw, 68px); line-height: 1.05; margin-top: 10px; }
+  h1 i { color: var(--rose-soft); }
+  .lead { font-size: 14px; color: #cdbfb8; margin-top: 12px; line-height: 1.7; }
+  .lead b { color: #fff; font-weight: 500; }
+  .grid { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 760px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }
+  .g {
+    position: relative; display: flex; flex-direction: column; border-radius: 20px; overflow: hidden;
+    background: #120e0c; border: 1px solid var(--line); transition: transform .25s, border-color .25s;
+  }
+  .g:hover { transform: translateY(-4px); border-color: rgba(242,198,194,.45); }
+  .g .img { height: clamp(190px, 32vw, 280px); background-size: cover; position: relative; }
+  .g .img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #120e0c, transparent 65%); }
+  .g .no { position: absolute; top: 14px; left: 16px; z-index: 1; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 15px; color: var(--rose-soft); }
+  .g .body { padding: 0 22px 22px; margin-top: -34px; position: relative; z-index: 1; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .g h2 { font-family: "Cormorant Garamond", serif; font-weight: 400; font-size: 36px; line-height: 1; }
+  .g h2 i { color: var(--rose-soft); }
+  .g p { font-size: 13.5px; color: #cdbfb8; line-height: 1.7; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags span { font-size: 11.5px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); color: #e6dcd7; }
+  .reward { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px;
+    border: 1px dashed rgba(242,198,194,.5); background: linear-gradient(135deg, rgba(242,198,194,.08), rgba(232,105,44,.08)); font-size: 13px; }
+  .reward b { font-family: "Cormorant Garamond", serif; font-size: 24px; color: #fff; font-weight: 600; }
+  .play {
+    margin-top: auto; display: block; text-align: center; font-size: 13px; font-weight: 700; letter-spacing: 3px;
+    color: var(--ink); border-radius: 999px; padding: 15px 20px;
+    background: linear-gradient(120deg, var(--rose-soft), var(--rose) 55%, var(--glow)); box-shadow: 0 8px 30px rgba(232,105,44,.25);
+  }
+  .how { margin-top: 30px; display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 760px) { .how { grid-template-columns: repeat(3, 1fr); } }
+  .how div { padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,.02); font-size: 13px; color: #cdbfb8; line-height: 1.6; }
+  .how b { display: block; font-family: "Cormorant Garamond", serif; font-size: 22px; color: var(--rose-soft); font-weight: 400; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="logo" href="index.html">Anime Heroine <i>Makeup Lab</i></a>
+    <a class="home" href="index.html">← 쇼핑몰 홈</a>
+  </div>
+
+  <div class="head">
+    <div class="eyebrow">Black Orange Mini Game</div>
+    <h1>Choose your <i>Game</i></h1>
+    <p class="lead">게임을 하나 골라 클리어하면 <b>10% 할인 쿠폰</b>이<br>쇼핑몰 쿠폰함에 바로 들어가요.</p>
+  </div>
+
+  <div class="grid">
+    <a class="g" href="game-catch.html">
+      <div class="img" style="background-image:url('tint_hold.jpg');background-position:60% 40%"></div>
+      <span class="no">Game 01</span>
+      <div class="body">
+        <h2>Catch the <i>Gloss</i></h2>
+        <p>구멍에서 튀어나오는 코스메틱을 빠르게 터치하세요. 폭탄을 누르면 3점이 깎여요.</p>
+        <div class="tags"><span>30초</span><span>순발력</span><span>10초마다 빨라짐</span></div>
+        <div class="reward"><b>10%</b> 20점 이상이면 CATCH10 쿠폰</div>
+        <span class="play">PLAY</span>
+      </div>
+    </a>
+    <a class="g" href="game-memory.html">
+      <div class="img" style="background-image:url('event_wink.jpg');background-position:55% 35%"></div>
+      <span class="no">Game 02</span>
+      <div class="body">
+        <h2>Heroine <i>Memory</i></h2>
+        <p>처음 3초 동안 카드를 외운 뒤, 같은 그림 8쌍을 모두 찾아 맞히세요.</p>
+        <div class="tags"><span>45초</span><span>기억력</span><span>16장 카드</span></div>
+        <div class="reward"><b>10%</b> 8쌍을 모두 맞히면 MEMORY10 쿠폰</div>
+        <span class="play">PLAY</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="how">
+    <div><b>01</b>게임을 골라 플레이해요.</div>
+    <div><b>02</b>성공하면 결과 화면에서 <b style="display:inline;font-family:inherit;font-size:inherit;color:#fff">쿠폰함에서 바로 받기</b>를 눌러요.</div>
+    <div><b>03</b>쇼핑몰 쿠폰함에 쿠폰이 들어오고, ‘사용하기’로 장바구니에 바로 적용돼요.</div>
+  </div>
+</div>
+</body>
+</html>
